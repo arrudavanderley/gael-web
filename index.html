@@ -137,7 +137,7 @@ section.content h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:2rem;text-al
 .buy-wrap{display:flex;gap:2.8rem;align-items:center;flex-wrap:wrap;justify-content:center;}
 .cover-placeholder{width:210px;height:315px;border:1px dashed rgba(201,163,95,0.45);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-style:italic;font-size:0.9rem;padding:1.5rem;flex-shrink:0;box-shadow:0 20px 50px rgba(0,0,0,0.4);}
 .buy-cards{display:grid;gap:1.1rem;flex:1;min-width:230px;max-width:320px;}
-.buy-card{border:1px solid rgba(201,163,95,0.5);border-radius:4px;padding:1.2rem 1.4rem;display:flex;justify-content:space-between;align-items:center;transition:all 0.3s ease;}
+.buy-card{border:1px solid rgba(201,163,95,0.5);border-radius:4px;padding:1.2rem 1.4rem;display:flex;justify-content:space-between;align-items:center;transition:all 0.35s ease;position:relative;background:rgba(23,19,31,0.35);box-shadow:0 0 0 rgba(201,163,95,0), 0 8px 20px rgba(0,0,0,0.18);}
 .print-edition{max-width:600px;margin:2.5rem auto 0;}
 .print-edition figure{margin:0 0 1.8rem;text-align:center;}
 .print-edition img{max-width:100%;width:380px;height:auto;display:block;margin:0 auto;}
@@ -149,9 +149,10 @@ section.content h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:2rem;text-al
 .edicion-specs{list-style:none;padding:0;margin:0 0 1.5rem;}
 .edicion-specs li{padding:0.5rem 0;border-bottom:1px solid rgba(201,163,95,0.15);}
 .edicion-specs li:last-child{border-bottom:none;}
-.buy-card:hover{background:rgba(201,163,95,0.06);border-color:var(--gold);transform:translateX(4px);}
+.buy-card:hover{background:rgba(201,163,95,0.09);border-color:var(--gold-bright);transform:translateX(4px) translateY(-2px);box-shadow:0 0 22px rgba(201,163,95,0.28), 0 0 45px rgba(201,163,95,0.12), 0 12px 30px rgba(0,0,0,0.35);}
 .buy-card .lang{font-family:'Cormorant Garamond',serif;font-size:1.05rem;letter-spacing:0.04em;}
-.buy-card .arrow{color:var(--gold);}
+.buy-card .arrow{color:var(--gold);transition:all 0.35s ease;text-shadow:0 0 0 rgba(201,163,95,0);}
+.buy-card:hover .arrow{color:var(--gold-bright);transform:translateX(3px);text-shadow:0 0 8px rgba(201,163,95,0.7);}
 
 /* PIE */
 footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0.85rem;border-top:1px solid rgba(201,163,95,0.12);margin-top:1.5rem;}
@@ -185,9 +186,14 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 .cover-img{width:210px;height:auto;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,0.5);flex-shrink:0;border:1px solid rgba(201,163,95,0.55);outline:1px solid rgba(201,163,95,0.22);outline-offset:4px;}
 @media(max-width:640px){.cover-img{width:175px;}}
 .synopsis-body{max-width:600px;margin:0 auto;}
-.universo-link-line{text-align:center;margin-top:2rem;font-size:0.95rem;color:var(--muted);}
-.universo-link{color:var(--gold);text-transform:uppercase;letter-spacing:0.06em;font-weight:600;text-decoration:underline;text-underline-offset:3px;transition:color 0.3s ease;}
-.universo-link:hover{color:var(--gold-bright);}
+.universo-wrap{display:flex;justify-content:center;margin-top:2.2rem;}
+.universo-card{display:inline-flex;flex-direction:column;align-items:center;gap:0.35rem;width:fit-content;max-width:100%;border:1px solid rgba(201,163,95,0.5);border-radius:2px;padding:0.85rem 2rem;background:rgba(11,10,19,0.55);backdrop-filter:blur(6px);box-shadow:0 0 0 rgba(201,163,95,0), 0 8px 20px rgba(0,0,0,0.18);transition:all 0.35s ease;text-align:center;position:relative;}
+.universo-card:hover{background:rgba(201,163,95,0.1);border-color:var(--gold-bright);transform:translateY(-2px);box-shadow:0 0 22px rgba(201,163,95,0.28), 0 0 45px rgba(201,163,95,0.12), 0 10px 26px rgba(0,0,0,0.3);}
+.universo-lead{font-size:0.82rem;letter-spacing:0.02em;text-transform:none;color:var(--muted);font-family:'EB Garamond',Georgia,serif;font-style:italic;line-height:1.3;}
+.universo-title{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.05rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-bright);}
+.universo-link-line{display:none;}
+.universo-link{display:none;}
+
 .synopsis-body p{margin-bottom:1.2rem;color:var(--cream);}
 .synopsis-body p:last-child{margin-bottom:0;}
 .synopsis-body p.synopsis-hook{font-style:italic;font-size:1.15rem;color:var(--gold-bright);text-align:center;margin-bottom:1.5rem;}
@@ -212,6 +218,21 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 .review-quote::before{content:"\201C";font-family:'Cormorant Garamond',Georgia,serif;font-style:normal;color:var(--gold);font-size:2.4rem;line-height:0;vertical-align:-0.5rem;margin-right:0.15rem;}
 .review-quote::after{content:"\201D";font-family:'Cormorant Garamond',Georgia,serif;font-style:normal;color:var(--gold);font-size:2.4rem;line-height:0;vertical-align:-0.5rem;margin-left:0.15rem;}
 .review-meta{font-family:'Cormorant Garamond',serif;font-size:0.85rem;letter-spacing:0.04em;color:var(--muted);margin-top:1.1rem;}
+
+
+/* Evitar capitular en continuación */
+.excerpt-section.continuation p:first-of-type::first-letter{font-size:inherit;line-height:inherit;float:none;padding:0;color:inherit;font-family:inherit;font-weight:inherit;}
+
+/* CONTINUAR LEYENDO */
+.excerpt-fade{height:120px;margin-top:-120px;background:linear-gradient(to bottom, rgba(11,10,19,0) 0%, var(--void) 85%);position:relative;z-index:1;pointer-events:none;transition:opacity 0.4s ease;}
+.excerpt-fade.is-hidden{opacity:0;}
+.excerpt-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 0.7s cubic-bezier(0.4,0,0.2,1), opacity 0.5s ease;}
+.excerpt-more.expanded{grid-template-rows:1fr;opacity:1;}
+.excerpt-more-inner{overflow:hidden;}
+.btn-continue{display:block;margin:1.8rem auto 2.8rem;padding:0.9rem 2.2rem;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold-bright);background:rgba(11,10,19,0.55);backdrop-filter:blur(6px);border-radius:2px;cursor:pointer;transition:all 0.3s ease;position:relative;z-index:2;}
+.btn-continue:hover{background:rgba(201,163,95,0.1);transform:translateY(-2px);box-shadow:0 10px 26px rgba(201,163,95,0.18);border-color:var(--gold-bright);}
+@media(prefers-reduced-motion:reduce){.excerpt-more{transition:none;}.excerpt-fade{transition:none;}.btn-continue{transition:none;}}
+
 </style>
 <script type="application/ld+json">
 {
@@ -296,7 +317,12 @@ FANTASÍA</p>
   <p data-i18n="sinopsis-p1">Condenado al olvido, el joven Gael inicia una búsqueda desesperada a través de reinos donde la mentira brilla y el silencio es una sinfonía. Entre seres míticos y desafíos existenciales, esta novela nos invita a cuestionar qué es lo que realmente nos hace humanos.</p>
   <p data-i18n="sinopsis-p2">Una historia profunda y conmovedora sobre la identidad, el poder de los vínculos y la valentía que requiere ser tierno en un mundo envenenado por la ignorancia.</p>
 </div>
-  <p class="universo-link-line"><span data-i18n="universo-lead">Para más información: </span><a href="universogael.html" class="universo-link" data-i18n="universo-link-text">Universo Gael</a></p>
+  <div class="universo-wrap">
+    <a href="universogael.html" class="universo-card">
+      <span class="universo-lead" data-i18n="universo-lead">Para más información:</span>
+      <span class="universo-title" data-i18n="universo-link-text">Universo Gael</span>
+    </a>
+  </div>
 </section>
 
 <div class="divider" aria-hidden="true"><svg viewBox="0 0 56 22"><circle cx="22" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="0.8"/><circle cx="33" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="0.8"/></svg></div>
@@ -304,10 +330,8 @@ FANTASÍA</p>
 <section class="content reveal" id="fragmento">
   <h2 data-i18n="fragmento-h2">Las primeras páginas</h2>
   <div class="excerpt-body">
-  <p class="excerpt-note" id="sampleNote" data-i18n="sample-note" hidden></p>
-  <p class="chapter-label" data-i18n="chapter-label">Capítulo 1</p>
 
-  <div class="excerpt-section">
+<div class="excerpt-section">
     <h3>I. El Umbral del Silencio</h3>
     <p>Gael supo que su vida había sido arrancada de la memoria del universo el día en que su madre dejó de pronunciar su nombre.</p>
     <p>—¿Quién... quién eres tú? —Su voz era un hilo frágil de desconocimiento. La taza de té entre sus manos tembló levemente. Sus ojos, otrora cálidos como hogueras de invierno, ahora se posaban sobre él sin un ápice de reconocimiento.</p>
@@ -324,6 +348,14 @@ FANTASÍA</p>
     <p>Fue entonces cuando una sombra pequeña se interpuso entre él y el pozo. Una niña, no mayor de ocho años, con trenzas deshilachadas como nidos abandonados y un vestido remendado en tonos decolorados. En sus brazos sostenía con solemnidad una muñeca de trapo, grotescamente incompleta, sin brazos, con un ojo de botón ausente, y un hilo negro cosido torpemente donde debería estar la boca. La niña miró la muñeca con una tristeza que no pertenecía a su edad, mientras sus dedos sucios acariciaban la tela desgastada.</p>
     <p>—Duérmete, Mile —balbuceó, como un hilillo quebradizo en el silencio de la plaza. Depositó un beso en la cabeza descosida de la muñeca—. Adonde vas, el dolor ya no puede alcanzarte. Adonde vas, nadie volverá a hacerte daño.</p>
     <p>Con un movimiento suave pero irrevocable, inclinó los brazos y dejó caer a Mile al vacío. El trapo sin forma giró una vez, captando un último destello de luz ceniza antes de desaparecer en la oscuridad devoradora.</p>
+  </div>
+
+  <div class="excerpt-fade" id="excerptFade" aria-hidden="true"></div>
+  <button type="button" id="btnContinue" class="btn-continue" aria-expanded="false" aria-controls="excerptMore" data-i18n="btn-continuar">Continuar leyendo →</button>
+
+  <div id="excerptMore" class="excerpt-more" hidden>
+    <div class="excerpt-more-inner">
+  <div class="excerpt-section continuation">
     <p>Gael contuvo el aliento. Un silencio espeso, cargado de presagio, siguió la caída. Luego, desde las mismas entrañas del pozo, entre el chirriar fantasmagórico de cadenas que se movían sin manos que las tocaran, se alzó un sonido que heló la sangre en sus venas. El eco de una risa. No era una risa alegre, ni siquiera burlona. Era una risa hueca, desencajada, nacida de todos los recuerdos abandonados allí.</p>
     <p>En aquel momento el pozo respiraba su victoria. Un susurro rasposo, frío como la piedra húmeda, se alzó.</p>
     <p>—Adiós…</p>
@@ -352,8 +384,7 @@ FANTASÍA</p>
     <p>—¿Pa-padre...? —tartamudeó Gael, guardando el mapa. Pero solo el eco del pozo respondió, murmurando su último e incisivo mensaje.</p>
     <p>—...olvídanos…</p>
   </div>
-
-  <div class="excerpt-section">
+<div class="excerpt-section">
     <h3>II. El Barco de Raíces</h3>
     <p>El adiós a Maceibreth se presentó envuelto en una tormenta de pétalos secos. Restos de cerezos que su madre, en tiempos idos, había plantado como símbolo de algo inefable y perpetuo.</p>
     <p>Gael se acercó al puerto, donde un viento cómplice y silente murmuraba.</p>
@@ -413,8 +444,7 @@ FANTASÍA</p>
     <p>Ella rozó la silueta de la ballena, todavía dibujada, y el pergamino emitió un sonido submarino. Un canto lejano y triste.</p>
     <p>—No. Teje sueños liberados de su prisión. Cada estrella es una historia libre y protegida. —Su dedo ciego siguió las nueve alrededor de la ballena—. Acuérdate de que, donde hay luz que nace, hay sombras que cazan.</p>
   </div>
-
-  <div class="excerpt-section">
+<div class="excerpt-section">
     <h3>III. El Umbral de Sendanthria</h3>
     <p>Cuando el barco de raíces redujo su marcha, el amanecer rompió en múltiples tonos de ámbar. Gael, con la lágrima de Kael ahora cosida en el dobladillo de su chaqueta, se incorporó frotándose los ojos. Se acercó a la borda, sintiendo la llamada de la tierra que se extendía como un soplo de mundo recién creado. Los árboles formaban inmensidades de verdes imposibles. Esmeralda, turquesa, jade. El paisaje era enérgico. Cada colina y cada valle respiraban a su propio ritmo, obedeciendo leyes secretas que escapaban a su comprensión.</p>
     <p>Las montañas alzaban sus picos a través de la bruma en un intento de tocar el cielo. Los ríos resplandecían como venas de azul líquido en continuo movimiento. La arena, áurea y perfectamente asentada, se fundía con los bosques como dos enamorados.</p>
@@ -431,9 +461,11 @@ FANTASÍA</p>
     <p>Allí, reclinada en las raíces de un roble ancestral, sobre un manto de musgo tan vivo que parecía una alfombra de esmeraldas, una figura menuda vigilaba. Era una presencia diseñada en el paisaje, expectante. Y, aunque el silencio la envolvía, de ella emanaba una luz melancólica, la misma que atesoran los recuerdos de la infancia, aquellos que aguardan, indemnes, en lo más hondo del alma.</p>
     <p>Era una criatura de cabellos líquidos que brillaban al ritmo de la respiración del bosque.</p>
   </div>
+      <p class="excerpt-continues" data-i18n="fin-muestra">— Fin de la muestra —</p>
+    </div>
+  </div>
 
-  <p class="excerpt-continues" data-i18n="fin-muestra">— Fin de la muestra —</p>
-</div>
+  </div>
 </section>
 
 <div class="divider" aria-hidden="true"><svg viewBox="0 0 56 22"><circle cx="22" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="0.8"/><circle cx="33" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="0.8"/></svg></div>
@@ -578,7 +610,7 @@ const translations = {
     'autor-link':'Más sobre el autor en Amazon →',
     'comprar-h2':'Consigue tu ejemplar',
     'buy-paperback':'Tapa blanda (español)','buy-ebook-es':'Ebook (español)','buy-ebook-en':'Ebook (inglés)','buy-ebook-pt':'Ebook (portugués)','buy-ebook-fr':'Ebook (francés)','buy-ebook-de':'Ebook (alemán)','buy-ebook-it':'Ebook (italiano)',
-    'footer-tagline':'Sigue el viaje de Gael','share-copied':'Enlace copiado',
+    'btn-continuar':'Continuar leyendo →','btn-mostrar-menos':'Mostrar menos ↑','footer-tagline':'Sigue el viaje de Gael','share-copied':'Enlace copiado',
     'footer-a11y-text':'Esta página ha sido diseñada teniendo en cuenta principios de accesibilidad digital, buscando ofrecer una experiencia de navegación clara, cómoda e inclusiva para todas las personas.','footer-a11y-link':'Accesibilidad','footer-contact-link':'Contacto',
   },
   en: {
@@ -616,7 +648,7 @@ const translations = {
     'autor-link':'More about the author on Amazon →',
     'comprar-h2':'Get your copy',
     'buy-paperback':'Paperback (Spanish)','buy-ebook-es':'Ebook (Spanish)','buy-ebook-en':'Ebook (English)','buy-ebook-pt':'Ebook (Portuguese)','buy-ebook-fr':'Ebook (French)','buy-ebook-de':'Ebook (German)','buy-ebook-it':'Ebook (Italian)',
-    'footer-tagline':"Follow Gael's journey",'share-copied':'Link copied',
+    'btn-continuar':'Continue reading →','btn-mostrar-menos':'Show less ↑','footer-tagline':"Follow Gael's journey",'share-copied':'Link copied',
     'footer-a11y-text':'This page has been designed with digital accessibility principles in mind, aiming to offer a navigation experience that is clear, comfortable, and inclusive for everyone.','footer-a11y-link':'Accessibility','footer-contact-link':'Contact',
   },
   pt: {
@@ -654,7 +686,7 @@ const translations = {
     'autor-link':'Mais sobre o autor na Amazon →',
     'comprar-h2':'Garanta seu exemplar',
     'buy-paperback':'Capa comum (espanhol)','buy-ebook-es':'Ebook (espanhol)','buy-ebook-en':'Ebook (inglês)','buy-ebook-pt':'Ebook (português)','buy-ebook-fr':'Ebook (francês)','buy-ebook-de':'Ebook (alemão)','buy-ebook-it':'Ebook (italiano)',
-    'footer-tagline':'Acompanhe a jornada de Gael','share-copied':'Link copiado',
+    'btn-continuar':'Continuar lendo →','btn-mostrar-menos':'Mostrar menos ↑','footer-tagline':'Acompanhe a jornada de Gael','share-copied':'Link copiado',
     'footer-a11y-text':'Esta página foi desenvolvida levando em conta princípios de acessibilidade digital, buscando oferecer uma experiência de navegação clara, confortável e inclusiva para todas as pessoas.','footer-a11y-link':'Acessibilidade','footer-contact-link':'Contato',
   }
 };
@@ -703,6 +735,62 @@ shareFab.addEventListener('click', async ()=>{
     toastTimer = setTimeout(()=>{ shareToast.hidden = true; }, 2400);
   }catch(err){ /* clipboard unavailable, fail silently */ }
 });
+
+// CONTINUAR LEYENDO - despliegue del fragmento
+(function(){
+  const btn = document.getElementById('btnContinue');
+  const more = document.getElementById('excerptMore');
+  const fade = document.getElementById('excerptFade');
+  if(!btn || !more) return;
+  
+  function getContinueLabel(){
+    const lang = document.documentElement.lang || 'es';
+    const dict = translations[lang] || translations['es'];
+    return dict['btn-continuar'] || 'Continuar leyendo →';
+  }
+  function getLessLabel(){
+    const lang = document.documentElement.lang || 'es';
+    const dict = translations[lang] || translations['es'];
+    return dict['btn-mostrar-menos'] || 'Mostrar menos ↑';
+  }
+
+  btn.addEventListener('click', ()=>{
+    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+    if(!isExpanded){
+      more.hidden = false;
+      // force reflow
+      void more.offsetWidth;
+      more.classList.add('expanded');
+      if(fade) fade.classList.add('is-hidden');
+      btn.setAttribute('aria-expanded','true');
+      btn.textContent = getLessLabel();
+      btn.setAttribute('data-i18n','btn-mostrar-menos');
+      // scroll a bit to show content start
+      setTimeout(()=>{ more.scrollIntoView({behavior:'smooth', block:'start'}); }, 150);
+    } else {
+      more.classList.remove('expanded');
+      if(fade) fade.classList.remove('is-hidden');
+      btn.setAttribute('aria-expanded','false');
+      btn.textContent = getContinueLabel();
+      btn.setAttribute('data-i18n','btn-continuar');
+      // after transition, hide
+      setTimeout(()=>{
+        if(btn.getAttribute('aria-expanded') === 'false'){
+          more.hidden = true;
+          document.getElementById('fragmento').scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      }, 600);
+    }
+  });
+
+  // Actualizar etiqueta si cambia idioma
+  const observer = new MutationObserver(()=>{
+    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.textContent = isExpanded ? getLessLabel() : getContinueLabel();
+  });
+  observer.observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+})();
+
 </script>
 
 </body>
