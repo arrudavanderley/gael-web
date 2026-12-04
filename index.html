@@ -909,8 +909,7 @@ shareFab.addEventListener('click', async ()=>{
       btn.setAttribute('aria-expanded','true');
       btn.textContent = getLessLabel();
       btn.setAttribute('data-i18n','btn-mostrar-menos');
-      // scroll a bit to show content start
-      setTimeout(()=>{ more.scrollIntoView({behavior:'smooth', block:'start'}); }, 150);
+      // sin desplazamiento automático — solo expande
     } else {
       more.classList.remove('expanded');
       if(fade) fade.classList.remove('is-hidden');
@@ -921,7 +920,7 @@ shareFab.addEventListener('click', async ()=>{
       setTimeout(()=>{
         if(btn.getAttribute('aria-expanded') === 'false'){
           more.hidden = true;
-          document.getElementById('fragmento').scrollIntoView({behavior:'smooth', block:'start'});
+          // sin desplazamiento automático — se queda donde está
         }
       }, 600);
     }
