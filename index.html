@@ -270,24 +270,45 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 
 
 /* === MODO VELADA - FASE 2 PUNTO 3 === */
-.velada-trigger-wrap{display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;margin:1.8rem auto 2.8rem;}
+.velada-trigger-wrap{
+  display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;
+  margin:1.8rem auto 2.8rem;
+  width:100%;max-width:700px;
+  padding:0 1rem;box-sizing:border-box;
+}
 .btn-velada{
-  display:inline-flex;align-items:center;gap:0.5rem;
-  padding:0.9rem 2.2rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;
+  padding:0.9rem 1.6rem;
   font-family:'Cormorant Garamond',serif;font-weight:600;font-size:0.82rem;
   letter-spacing:0.12em;text-transform:uppercase;
   border:1px solid rgba(201,163,95,0.32);color:var(--gold-bright);
   background:rgba(201,163,95,0.06);backdrop-filter:blur(6px);
   border-radius:2px;cursor:pointer;
   transition:all 0.35s ease;
+  flex:0 1 auto;max-width:100%;box-sizing:border-box;
+  text-align:center;
 }
 .btn-velada:hover{background:rgba(201,163,95,0.12);border-color:var(--gold-bright);transform:translateY(-1px);}
-.btn-velada svg{width:16px;height:16px;opacity:0.9;}
+.btn-velada svg{width:16px;height:16px;opacity:0.9;flex-shrink:0;}
 
-.btn-velada-labels{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;gap:0.15rem;}
+.btn-velada-labels{display:flex;flex-direction:column;align-items:center;line-height:1.1;gap:0.15rem;}
 .btn-velada-small{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);font-weight:500;opacity:0.9;}
 .btn-velada-main{font-size:0.82rem;letter-spacing:0.12em;}
 .btn-velada:hover .btn-velada-small{color:var(--gold);}
+
+.btn-continue{flex:0 1 auto;max-width:100%;box-sizing:border-box;}
+
+/* Móvil normal: apilado y centrado, mantiene tu diseño perfecto */
+@media (max-width: 768px){
+  .velada-trigger-wrap{flex-direction:column;align-items:center;gap:0.9rem;}
+  .btn-continue, .btn-velada{width:100%;max-width:340px;margin:0 auto;}
+}
+
+/* Tablet y modo escritorio desde móvil: evita desborde a la derecha */
+@media (min-width: 769px) and (max-width: 1023px){
+  .velada-trigger-wrap{flex-direction:row;align-items:center;}
+  .btn-continue, .btn-velada{padding:0.85rem 1.4rem;}
+}
 
 
 #veladaOverlay{
@@ -355,10 +376,6 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 
 
 /* === MODO VELADA SOLO MÓVIL/TABLET === */
-@media (min-width: 1024px){
-  .btn-velada{display:none !important;}
-  #veladaOverlay{display:none !important;}
-}
 
 </style>
 <script type="application/ld+json">
