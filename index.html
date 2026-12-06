@@ -353,6 +353,13 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
   .velada-particles{display:none;}
 }
 
+
+/* === MODO VELADA SOLO MÓVIL/TABLET === */
+@media (min-width: 1024px){
+  .btn-velada{display:none !important;}
+  #veladaOverlay{display:none !important;}
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -679,6 +686,7 @@ FANTASÍA</p>
     <p>Fue entonces cuando una sombra pequeña se interpuso entre él y el pozo. Una niña, no mayor de ocho años, con trenzas deshilachadas como nidos abandonados y un vestido remendado en tonos decolorados. En sus brazos sostenía con solemnidad una muñeca de trapo, grotescamente incompleta, sin brazos, con un ojo de botón ausente, y un hilo negro cosido torpemente donde debería estar la boca. La niña miró la muñeca con una tristeza que no pertenecía a su edad, mientras sus dedos sucios acariciaban la tela desgastada.</p>
     <p>—Duérmete, Mile —balbuceó, como un hilillo quebradizo en el silencio de la plaza. Depositó un beso en la cabeza descosida de la muñeca—. Adonde vas, el dolor ya no puede alcanzarte. Adonde vas, nadie volverá a hacerte daño.</p>
     <p>Con un movimiento suave pero irrevocable, inclinó los brazos y dejó caer a Mile al vacío. El trapo sin forma giró una vez, captando un último destello de luz ceniza antes de desaparecer en la oscuridad devoradora.</p>
+  </div>
   </div>
 
     <div class="excerpt-fade" id="excerptFade" aria-hidden="true"></div>
@@ -1261,22 +1269,22 @@ shareFab.addEventListener('click', async ()=>{
   function getFullExcerptHTML(){
     const excerptBody = document.querySelector('#fragmento .excerpt-body');
     const more = document.getElementById('excerptMore');
-    const fade = document.getElementById('excerptFade');
-    // Clonar todo
     let html = '';
     if(excerptBody){
-      // incluir solo lo visible + lo oculto
       const clone = excerptBody.cloneNode(true);
-      // Si hay more hidden, incluirlo
+      // Limpieza: quitar cualquier resto de UI que no deba entrar en la inmersión
+      clone.querySelectorAll('.velada-trigger-wrap, .excerpt-fade, #btnContinue, #btnVelada, .btn-continue, .btn-velada').forEach(el=>el.remove());
       if(more){
         const moreClone = more.cloneNode(true);
         moreClone.hidden = false;
+        moreClone.removeAttribute('hidden');
         moreClone.classList.add('expanded');
         moreClone.style.display = 'block';
         moreClone.style.opacity = '1';
-        // inner
         const inner = moreClone.querySelector('.excerpt-more-inner');
         if(inner) inner.style.overflow = 'visible';
+        // Limpieza también dentro de more por si acaso
+        moreClone.querySelectorAll('.velada-trigger-wrap, .excerpt-fade, #btnContinue, #btnVelada, .btn-continue, .btn-velada').forEach(el=>el.remove());
         clone.appendChild(moreClone);
       }
       html = clone.innerHTML;
@@ -1285,6 +1293,8 @@ shareFab.addEventListener('click', async ()=>{
   }
 
   function openVelada(){
+    // Solo móvil/tablet: en escritorio no se abre
+    if(window.matchMedia('(min-width: 1024px)').matches) return;
     const fullHTML = getFullExcerptHTML();
     contentEl.innerHTML = fullHTML;
     contentEl.style.fontSize = fontSize + 'rem';
@@ -1293,7 +1303,6 @@ shareFab.addEventListener('click', async ()=>{
     document.body.style.overflow = 'hidden';
     scrollEl.scrollTop = 0;
     if(progress) progress.style.width = '0%';
-    // focus close for accessibility
     setTimeout(()=> btnClose.focus(), 300);
     if(!prefersReduced) initParticles();
   }
