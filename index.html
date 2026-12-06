@@ -87,15 +87,27 @@ nav a:hover{color:var(--gold-bright);}
   text-align:center;padding:3.5rem 1.5rem 4.5rem;
   background:radial-gradient(ellipse at 50% 45%, var(--panel) 0%, var(--void) 65%);
 }
-.geometry-bg{
+.hero-parallax-layer{
   position:absolute;top:50%;left:50%;
   width:min(150vw,880px);height:min(150vw,880px);
-  transform:translate(-50%,-50%) scale(1);
+  transform:translate(-50%,-50%) translate(var(--mx,0px), var(--my,0px));
   color:var(--gold);opacity:0.16;z-index:1;
-  animation:breathe 9s ease-in-out infinite;
+  will-change:transform;
+  transition:transform 0.9s cubic-bezier(0.22,1,0.36,1);
+  pointer-events:none;
 }
-@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.035);}}
-.hero>*:not(.geometry-bg){position:relative;z-index:2;}
+.geometry-bg{
+  width:100%;height:100%;
+  color:inherit;
+  animation:breathe 9s ease-in-out infinite;
+  display:block;
+}
+@keyframes breathe{0%,100%{transform:scale(1);}50%{transform:scale(1.035);}}
+@media(prefers-reduced-motion:reduce){
+  .hero-parallax-layer{transition:none;}
+  .geometry-bg{animation:none;}
+}
+.hero>*:not(.hero-parallax-layer){position:relative;z-index:2;}
 .eyebrow{font-family:'Cormorant Garamond',serif;font-size:0.85rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;white-space:pre-line;line-height:1.6;}
 .hero h1{font-size:clamp(3.2rem,11vw,6.5rem);font-weight:700;line-height:1;letter-spacing:0.02em;margin-bottom:1.5rem;}
 .tagline{max-width:36rem;font-size:1.05rem;font-style:italic;color:var(--cream);opacity:0.85;margin:0 auto 2rem;}
@@ -112,8 +124,12 @@ nav a:hover{color:var(--gold-bright);}
 @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,10px);}}
 
 /* DIVISORES (vesica piscis, unidad mínima del patrón del hero) */
-.divider{display:flex;justify-content:center;padding:0.25rem 0 2.5rem;color:var(--gold);opacity:0.55;}
-.divider svg{width:56px;height:22px;}
+.divider{display:flex;justify-content:center;padding:0.25rem 0 2.5rem;color:var(--gold);opacity:0.25;transition:opacity 0.8s ease;}
+.divider svg{width:56px;height:22px;overflow:visible;}
+.divider svg circle{stroke-dasharray:57;stroke-dashoffset:57;transition:stroke-dashoffset 1.4s cubic-bezier(0.4,0,0.2,1), opacity 0.6s ease;}
+.divider svg circle:nth-child(2){transition-delay:0.18s;}
+.divider.is-drawn{opacity:0.85;}
+.divider.is-drawn svg circle{stroke-dashoffset:0;}
 .divider-hero{padding-top:1.75rem;}
 
 /* SECCIONES */
@@ -143,6 +159,14 @@ section.content h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:2rem;text-al
 .print-edition{max-width:600px;margin:2.5rem auto 0;}
 .print-edition figure{margin:0 0 1.8rem;text-align:center;}
 .print-edition img{max-width:100%;width:380px;height:auto;display:block;margin:0 auto;}
+.book-tilt-scene{perspective:1200px;width:380px;max-width:100%;margin:0 auto;position:relative;}
+.book-tilt-card{position:relative;transform-style:preserve-3d;will-change:transform;transition:transform 0.15s ease-out;border-radius:4px;}
+.book-tilt-card img{border-radius:4px;box-shadow:0 22px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(201,163,95,0.18);}
+.book-glow{position:absolute;inset:0;border-radius:4px;background:radial-gradient(520px circle at var(--glow-x,50%) var(--glow-y,50%), rgba(224,192,127,0.38), rgba(201,163,95,0.06) 38%, transparent 68%);opacity:0;transition:opacity 0.45s ease;mix-blend-mode:soft-light;pointer-events:none;z-index:2;}
+.book-tilt-scene.is-hovering .book-glow{opacity:1;}
+.book-tilt-shadow{position:absolute;left:8%;right:8%;bottom:-18px;height:26px;background:radial-gradient(ellipse at center, rgba(0,0,0,0.45), transparent 70%);filter:blur(8px);transform:translateZ(-40px);transition:transform 0.15s ease-out, opacity 0.3s ease;opacity:0.7;pointer-events:none;z-index:-1;}
+@media(prefers-reduced-motion:reduce){.book-tilt-card{transition:none;}.book-glow{display:none;}}
+@media(max-width:640px){.book-tilt-scene{perspective:none;}.book-tilt-card{transform:none !important;}}
 .print-edition h3{text-align:center;}
 .print-edition figcaption{margin-top:0.7rem;font-size:0.8rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;}
 .print-edition h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;color:var(--gold);font-size:1.15rem;margin:1.8rem 0 0.8rem;}
@@ -243,6 +267,91 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 .btn-continue:hover{background:rgba(201,163,95,0.14);transform:translateY(-2px);box-shadow:0 0 28px rgba(201,163,95,0.35), 0 0 60px rgba(201,163,95,0.18), 0 14px 32px rgba(0,0,0,0.35);border-color:var(--gold-bright);}
 .btn-continue:active,.btn-continue.active-gold{background:var(--gold);color:var(--void);border-color:var(--gold);box-shadow:0 10px 26px rgba(201,163,95,0.35);}
 @media(prefers-reduced-motion:reduce){.excerpt-more{transition:none;}.excerpt-fade{transition:none;}.btn-continue{transition:none;}}
+
+
+/* === MODO VELADA - FASE 2 PUNTO 3 === */
+.velada-trigger-wrap{display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;margin:1.8rem auto 2.8rem;}
+.btn-velada{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.9rem 2.2rem;
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:0.82rem;
+  letter-spacing:0.12em;text-transform:uppercase;
+  border:1px solid rgba(201,163,95,0.32);color:var(--gold-bright);
+  background:rgba(201,163,95,0.06);backdrop-filter:blur(6px);
+  border-radius:2px;cursor:pointer;
+  transition:all 0.35s ease;
+}
+.btn-velada:hover{background:rgba(201,163,95,0.12);border-color:var(--gold-bright);transform:translateY(-1px);}
+.btn-velada svg{width:16px;height:16px;opacity:0.9;}
+
+.btn-velada-labels{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;gap:0.15rem;}
+.btn-velada-small{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);font-weight:500;opacity:0.9;}
+.btn-velada-main{font-size:0.82rem;letter-spacing:0.12em;}
+.btn-velada:hover .btn-velada-small{color:var(--gold);}
+
+
+#veladaOverlay{
+  position:fixed;inset:0;z-index:300;
+  background:radial-gradient(ellipse at 50% 20%, var(--panel) 0%, var(--void) 70%);
+  display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.6s cubic-bezier(0.4,0,0.2,1);
+  overflow:hidden;
+}
+#veladaOverlay.is-open{opacity:1;pointer-events:auto;}
+.velada-header{
+  position:relative;z-index:3;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 1.5rem;
+  background:rgba(11,10,19,0.78);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(201,163,95,0.14);
+  flex-shrink:0;
+}
+.velada-header-left{display:flex;align-items:center;gap:1.2rem;}
+.velada-title{font-family:'Cormorant Garamond',serif;font-size:0.78rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);}
+.velada-controls{display:flex;align-items:center;gap:0.5rem;}
+.velada-ctrl-btn{
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(201,163,95,0.24);
+  background:rgba(201,163,95,0.06);
+  color:var(--muted);font-family:'Cormorant Garamond',serif;
+  font-size:0.85rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.25s ease;
+}
+.velada-ctrl-btn:hover{border-color:var(--gold);color:var(--gold-bright);background:rgba(201,163,95,0.12);}
+.velada-close{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(201,163,95,0.22);
+  background:rgba(11,10,19,0.6);
+  color:var(--gold);font-size:1.2rem;line-height:1;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all 0.25s ease;
+}
+.velada-close:hover{color:var(--gold-bright);border-color:var(--gold-bright);transform:rotate(90deg);}
+.velada-scroll{position:relative;z-index:2;flex:1;overflow-y:auto;scroll-behavior:smooth;}
+.velada-scroll::-webkit-scrollbar{width:6px;}
+.velada-scroll::-webkit-scrollbar-thumb{background:rgba(201,163,95,0.22);border-radius:3px;}
+.velada-content{
+  max-width:680px;margin:0 auto;
+  padding:3.5rem 1.5rem 6rem;
+  line-height:1.9;font-size:1.18rem;
+  transition:font-size 0.3s ease;
+}
+.velada-content h3{font-size:1.55rem;text-align:center;margin:1.5rem 0 2rem;color:var(--gold-bright);}
+.velada-content p{margin-bottom:1.5rem;color:var(--cream);}
+.velada-content .thought{font-style:italic;color:var(--gold-bright);}
+.velada-content .excerpt-continues{text-align:center;margin-top:3rem;font-style:italic;color:var(--muted);letter-spacing:0.08em;}
+.velada-particles{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0.55;}
+.velada-progress{position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg, var(--gold), var(--gold-bright));width:0%;transition:width 0.1s linear;z-index:4;}
+@media(max-width:640px){
+  .velada-content{padding:2.2rem 1.25rem 4rem;font-size:1.08rem;line-height:1.85;}
+  .velada-header{padding:0.8rem 1rem;}
+}
+@media(prefers-reduced-motion:reduce){
+  #veladaOverlay{transition:none;}
+  .velada-particles{display:none;}
+}
 
 </style>
 <script type="application/ld+json">
@@ -499,11 +608,12 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 <nav id="nav">
   <a href="#inicio" data-i18n="nav-inicio">Inicio</a>
   <a href="#comprar" data-i18n="nav-comprar">Comprar</a>
-  <a href="https://arrudavanderley.com/universogael.html">Universo Gael</a>
+  <a href="https://arrudavanderley.com/universogael.html" data-i18n="nav-universo">Universo Gael</a>
 </nav>
 <main id="contenido" tabindex="-1">
 
 <section class="hero" id="inicio">
+  <div class="hero-parallax-layer" id="heroParallax">
   <svg class="geometry-bg" viewBox="0 0 200 200" aria-hidden="true">
     <circle cx="100" cy="100" r="40" fill="none" stroke="currentColor" stroke-width="0.5"/>
     <circle cx="140" cy="100" r="40" fill="none" stroke="currentColor" stroke-width="0.5"/>
@@ -514,6 +624,8 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
     <circle cx="120" cy="65.36" r="40" fill="none" stroke="currentColor" stroke-width="0.5"/>
     <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="0.4"/>
   </svg>
+  </div>
+
   <p class="eyebrow" data-i18n="eyebrow">AVENTURA INTROSPECTIVA
 REALISMO MÁGICO
 FANTASÍA</p>
@@ -569,8 +681,17 @@ FANTASÍA</p>
     <p>Con un movimiento suave pero irrevocable, inclinó los brazos y dejó caer a Mile al vacío. El trapo sin forma giró una vez, captando un último destello de luz ceniza antes de desaparecer en la oscuridad devoradora.</p>
   </div>
 
-  <div class="excerpt-fade" id="excerptFade" aria-hidden="true"></div>
-  <button type="button" id="btnContinue" class="btn-continue" aria-expanded="false" aria-controls="excerptMore" data-i18n="btn-continuar">Continuar leyendo →</button>
+    <div class="excerpt-fade" id="excerptFade" aria-hidden="true"></div>
+  <div class="velada-trigger-wrap">
+    <button type="button" id="btnContinue" class="btn-continue" aria-expanded="false" aria-controls="excerptMore" data-i18n="btn-continuar">Continuar leyendo</button>
+        <button type="button" id="btnVelada" class="btn-velada" aria-label="Abrir modo Velada">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v1M12 20v1M4.2 4.2l.7.7M19.1 19.1l.7.7M3 12h1M20 12h1M4.2 19.8l.7-.7M19.1 4.9l.7-.7"/><circle cx="12" cy="12" r="3.5"/></svg>
+      <span class="btn-velada-labels">
+        <span class="btn-velada-small" data-i18n="btn-velada-small">continuar leyendo</span>
+        <span class="btn-velada-main" data-i18n="btn-velada">Modo Velada</span>
+      </span>
+    </button>
+  </div>
 
   <div id="excerptMore" class="excerpt-more" hidden>
     <div class="excerpt-more-inner">
@@ -804,7 +925,7 @@ const translations = {
     'edicion-spec2':'Papel seleccionado por su opacidad y textura, pensado para favorecer una experiencia confortable durante la lectura.',
     'edicion-sostenible':'Asimismo, esta edición refleja un compromiso con una producción más consciente y sostenible, empleando materiales de origen forestal responsable.',
     'edicion-closing':'Porque cada libro es también un punto de encuentro entre una historia, una persona y el mundo que compartimos.',
-    'nav-inicio':'Inicio','nav-sinopsis':'Sinopsis','nav-fragmento':'Primeras páginas','nav-autor':'Autor','nav-resenas':'Reseñas','nav-comprar':'Comprar',
+    'nav-inicio':'Inicio','nav-sinopsis':'Sinopsis','nav-fragmento':'Primeras páginas','nav-autor':'Autor','nav-resenas':'Reseñas','nav-comprar':'Comprar','nav-universo':'Universo Gael',
     'eyebrow':'AVENTURA INTROSPECTIVA\nREALISMO MÁGICO\nFANTASÍA',
     'tagline':'Atrévete a escuchar tus propios silencios.',
     'btn-fragmento':'Leer un fragmento','btn-comprar':'Comprar',
@@ -829,7 +950,7 @@ const translations = {
     'autor-link':'Más sobre el autor en Amazon →',
     'comprar-h2':'Consigue tu ejemplar',
     'buy-paperback':'Tapa blanda (español)','buy-ebook-es':'Ebook (español)','buy-ebook-en':'Ebook (inglés)','buy-ebook-pt':'Ebook (portugués)','buy-ebook-fr':'Ebook (francés)','buy-ebook-de':'Ebook (alemán)','buy-ebook-it':'Ebook (italiano)',
-    'btn-continuar':'Continuar leyendo →','btn-mostrar-menos':'Mostrar menos ↑','footer-tagline':'Sigue el viaje de Gael','share-copied':'Enlace copiado',
+    'btn-continuar':'Continuar leyendo','btn-velada-small':'continuar leyendo','btn-velada':'Modo Velada','btn-mostrar-menos':'Mostrar menos ↑','footer-tagline':'Sigue el viaje de Gael','share-copied':'Enlace copiado',
     'footer-a11y-text':'Esta página ha sido diseñada teniendo en cuenta principios de accesibilidad digital, buscando ofrecer una experiencia de navegación clara, cómoda e inclusiva para todas las personas.','footer-a11y-link':'Accesibilidad','footer-contact-link':'Contacto',
   },
   en: {
@@ -842,7 +963,7 @@ const translations = {
     'edicion-spec2':'Paper chosen for its opacity and texture, meant to favor a comfortable reading experience.',
     'edicion-sostenible':'This edition also reflects a commitment to more conscious, sustainable production, using responsibly sourced forest materials.',
     'edicion-closing':'Because every book is also a meeting point: between a story, a person, and the world we share.',
-    'nav-inicio':'Home','nav-sinopsis':'Synopsis','nav-fragmento':'First Pages','nav-autor':'Author','nav-resenas':'Reviews','nav-comprar':'Buy',
+    'nav-inicio':'Home','nav-sinopsis':'Synopsis','nav-fragmento':'First Pages','nav-autor':'Author','nav-resenas':'Reviews','nav-comprar':'Buy','nav-universo':'Gael universe',
     'eyebrow':'INTROSPECTIVE ADVENTURE\nMAGICAL REALISM\nFANTASY',
     'tagline':'Dare to listen to your own silences.',
     'btn-fragmento':'Read a sample','btn-comprar':'Buy',
@@ -867,7 +988,7 @@ const translations = {
     'autor-link':'More about the author on Amazon →',
     'comprar-h2':'Get your copy',
     'buy-paperback':'Paperback (Spanish)','buy-ebook-es':'Ebook (Spanish)','buy-ebook-en':'Ebook (English)','buy-ebook-pt':'Ebook (Portuguese)','buy-ebook-fr':'Ebook (French)','buy-ebook-de':'Ebook (German)','buy-ebook-it':'Ebook (Italian)',
-    'btn-continuar':'Continue reading →','btn-mostrar-menos':'Show less ↑','footer-tagline':"Follow Gael's journey",'share-copied':'Link copied',
+    'btn-continuar':'Continue reading','btn-velada-small':'continue reading','btn-velada':'Velada Mode','btn-mostrar-menos':'Show less ↑','footer-tagline':"Follow Gael's journey",'share-copied':'Link copied',
     'footer-a11y-text':'This page has been designed with digital accessibility principles in mind, aiming to offer a navigation experience that is clear, comfortable, and inclusive for everyone.','footer-a11y-link':'Accessibility','footer-contact-link':'Contact',
   },
   pt: {
@@ -880,7 +1001,7 @@ const translations = {
     'edicion-spec2':'Papel selecionado por sua opacidade e textura, pensado para favorecer uma leitura mais confortável.',
     'edicion-sostenible':'Esta edição também reflete um compromisso com uma produção mais consciente e sustentável, utilizando materiais de origem florestal responsável.',
     'edicion-closing':'Porque cada livro é também um ponto de encontro entre uma história, uma pessoa e o mundo que compartilhamos.',
-    'nav-inicio':'Início','nav-sinopsis':'Sinopse','nav-fragmento':'Primeiras páginas','nav-autor':'Autor','nav-resenas':'Resenhas','nav-comprar':'Comprar',
+    'nav-inicio':'Início','nav-sinopsis':'Sinopse','nav-fragmento':'Primeiras páginas','nav-autor':'Autor','nav-resenas':'Resenhas','nav-comprar':'Comprar','nav-universo':'Universo Gael',
     'eyebrow':'AVENTURA INTROSPECTIVA\nREALISMO MÁGICO\nFANTASIA',
     'tagline':'Atreva-se a escutar os seus próprios silêncios.',
     'btn-fragmento':'Ler um trecho','btn-comprar':'Comprar',
@@ -905,7 +1026,7 @@ const translations = {
     'autor-link':'Mais sobre o autor na Amazon →',
     'comprar-h2':'Garanta seu exemplar',
     'buy-paperback':'Capa comum (espanhol)','buy-ebook-es':'Ebook (espanhol)','buy-ebook-en':'Ebook (inglês)','buy-ebook-pt':'Ebook (português)','buy-ebook-fr':'Ebook (francês)','buy-ebook-de':'Ebook (alemão)','buy-ebook-it':'Ebook (italiano)',
-    'btn-continuar':'Continuar lendo →','btn-mostrar-menos':'Mostrar menos ↑','footer-tagline':'Acompanhe a jornada de Gael','share-copied':'Link copiado',
+    'btn-continuar':'Continuar lendo','btn-velada-small':'continuar lendo','btn-velada':'Modo Velada','btn-mostrar-menos':'Mostrar menos ↑','footer-tagline':'Acompanhe a jornada de Gael','share-copied':'Link copiado',
     'footer-a11y-text':'Esta página foi desenvolvida levando em conta princípios de acessibilidade digital, buscando oferecer uma experiência de navegação clara, confortável e inclusiva para todas as pessoas.','footer-a11y-link':'Acessibilidade','footer-contact-link':'Contato',
   }
 };
@@ -965,7 +1086,7 @@ shareFab.addEventListener('click', async ()=>{
   function getContinueLabel(){
     const lang = document.documentElement.lang || 'es';
     const dict = translations[lang] || translations['es'];
-    return dict['btn-continuar'] || 'Continuar leyendo →';
+    return dict['btn-continuar'] || 'Continuar leyendo';
   }
   function getLessLabel(){
     const lang = document.documentElement.lang || 'es';
@@ -1009,6 +1130,299 @@ shareFab.addEventListener('click', async ()=>{
   observer.observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
 })();
 
+</script>
+
+
+<script>
+// === FASE 1: HERO VIVO + DIVISORES DIBUJADOS + PORTADA 3D ===
+(function(){
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(prefersReduced) return;
+
+  // --- HERO VIVO: solo parallax, sin brillo ---
+  const hero = document.getElementById('inicio');
+  const parallax = document.getElementById('heroParallax');
+  if(hero && parallax){
+    let raf = null;
+    let mouseX = 0, mouseY = 0;
+    hero.addEventListener('mouseleave', ()=>{
+      parallax.style.setProperty('--mx','0px');
+      parallax.style.setProperty('--my','0px');
+    });
+    hero.addEventListener('mousemove', (e)=>{
+      const rect = hero.getBoundingClientRect();
+      const cx = rect.left + rect.width/2;
+      const cy = rect.top + rect.height/2;
+      mouseX = (e.clientX - cx) / rect.width;
+      mouseY = (e.clientY - cy) / rect.height;
+      if(raf) return;
+      raf = requestAnimationFrame(()=>{
+        const offsetX = mouseX * 24;
+        const offsetY = mouseY * 18;
+        parallax.style.setProperty('--mx', offsetX.toFixed(1)+'px');
+        parallax.style.setProperty('--my', offsetY.toFixed(1)+'px');
+        raf = null;
+      });
+    }, {passive:true});
+  }
+
+  // --- DIVISORES QUE SE DIBUJAN ---
+  const dividers = document.querySelectorAll('.divider');
+  const dividerIO = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-drawn');
+        dividerIO.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.4});
+  dividers.forEach(d=> dividerIO.observe(d));
+
+  // --- PORTADA 3D TILT ---
+  const scene = document.getElementById('bookTiltScene');
+  const card = document.getElementById('bookTiltCard');
+  const shadow = document.getElementById('bookTiltShadow');
+  const glow = scene ? scene.querySelector('.book-glow') : null;
+  if(scene && card && window.innerWidth > 640){
+    let bounds = null;
+    scene.addEventListener('mouseenter', ()=>{
+      bounds = scene.getBoundingClientRect();
+      scene.classList.add('is-hovering');
+    });
+    scene.addEventListener('mouseleave', ()=>{
+      scene.classList.remove('is-hovering');
+      card.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0)';
+      if(shadow) shadow.style.transform = 'translateZ(-40px) scale(1)';
+      bounds = null;
+    });
+    scene.addEventListener('mousemove', (e)=>{
+      if(!bounds) bounds = scene.getBoundingClientRect();
+      const x = e.clientX - bounds.left;
+      const y = e.clientY - bounds.top;
+      const px = x / bounds.width; // 0-1
+      const py = y / bounds.height;
+      const rotY = (px - 0.5) * 18; // -9 to 9 deg, elegante
+      const rotX = (0.5 - py) * 14;
+      card.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(12px)`;
+      if(glow){
+        glow.style.setProperty('--glow-x', (px*100).toFixed(1)+'%');
+        glow.style.setProperty('--glow-y', (py*100).toFixed(1)+'%');
+      }
+      if(shadow){
+        const sX = (px - 0.5) * -12;
+        const sY = (py - 0.5) * -6;
+        shadow.style.transform = `translateZ(-40px) translate(${sX.toFixed(1)}px, ${sY.toFixed(1)}px) scale(1.08)`;
+      }
+    }, {passive:true});
+  }
+})();
+</script>
+
+
+<!-- MODO VELADA OVERLAY -->
+<div id="veladaOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Modo Velada - Lectura inmersiva">
+  <canvas id="veladaParticles" class="velada-particles" aria-hidden="true"></canvas>
+  <div class="velada-progress" id="veladaProgress"></div>
+  <header class="velada-header">
+    <div class="velada-header-left">
+      <span class="velada-title" data-i18n="velada-title">Universo Gael</span>
+      <div class="velada-controls" role="group" aria-label="Controles de lectura">
+        <button type="button" class="velada-ctrl-btn" id="veladaDecrease" aria-label="Texto más pequeño">A-</button>
+        <button type="button" class="velada-ctrl-btn" id="veladaIncrease" aria-label="Texto más grande">A+</button>
+      </div>
+    </div>
+    <button type="button" class="velada-close" id="veladaClose" aria-label="Cerrar">✕</button>
+  </header>
+  <div class="velada-scroll" id="veladaScroll">
+    <article class="velada-content" id="veladaContent"></article>
+  </div>
+</div>
+
+
+<script>
+// === FASE 2 PUNTO 3: MODO VELADA ===
+(function(){
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const overlay = document.getElementById('veladaOverlay');
+  const contentEl = document.getElementById('veladaContent');
+  const scrollEl = document.getElementById('veladaScroll');
+  const btnOpen = document.getElementById('btnVelada');
+  const btnClose = document.getElementById('veladaClose');
+  const btnDec = document.getElementById('veladaDecrease');
+  const btnInc = document.getElementById('veladaIncrease');
+  const progress = document.getElementById('veladaProgress');
+  const particlesCanvas = document.getElementById('veladaParticles');
+  if(!overlay || !contentEl || !btnOpen) return;
+
+  let fontSize = 1.18; // rem
+  let particlesRaf = null;
+  let particles = [];
+
+  function getFullExcerptHTML(){
+    const excerptBody = document.querySelector('#fragmento .excerpt-body');
+    const more = document.getElementById('excerptMore');
+    const fade = document.getElementById('excerptFade');
+    // Clonar todo
+    let html = '';
+    if(excerptBody){
+      // incluir solo lo visible + lo oculto
+      const clone = excerptBody.cloneNode(true);
+      // Si hay more hidden, incluirlo
+      if(more){
+        const moreClone = more.cloneNode(true);
+        moreClone.hidden = false;
+        moreClone.classList.add('expanded');
+        moreClone.style.display = 'block';
+        moreClone.style.opacity = '1';
+        // inner
+        const inner = moreClone.querySelector('.excerpt-more-inner');
+        if(inner) inner.style.overflow = 'visible';
+        clone.appendChild(moreClone);
+      }
+      html = clone.innerHTML;
+    }
+    return html;
+  }
+
+  function openVelada(){
+    const fullHTML = getFullExcerptHTML();
+    contentEl.innerHTML = fullHTML;
+    contentEl.style.fontSize = fontSize + 'rem';
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    scrollEl.scrollTop = 0;
+    if(progress) progress.style.width = '0%';
+    // focus close for accessibility
+    setTimeout(()=> btnClose.focus(), 300);
+    if(!prefersReduced) initParticles();
+  }
+
+  function closeVelada(){
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    stopParticles();
+    // devolver foco al boton que abrio
+    btnOpen.focus();
+  }
+
+  btnOpen.addEventListener('click', openVelada);
+  btnClose.addEventListener('click', closeVelada);
+  overlay.addEventListener('click', (e)=>{
+    if(e.target === overlay) closeVelada();
+  });
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape' && overlay.classList.contains('is-open')) closeVelada();
+  });
+
+  // Font controls
+  btnDec.addEventListener('click', ()=>{
+    fontSize = Math.max(0.95, fontSize - 0.08);
+    contentEl.style.fontSize = fontSize + 'rem';
+  });
+  btnInc.addEventListener('click', ()=>{
+    fontSize = Math.min(1.45, fontSize + 0.08);
+    contentEl.style.fontSize = fontSize + 'rem';
+  });
+
+  // Progress
+  scrollEl.addEventListener('scroll', ()=>{
+    if(!progress) return;
+    const max = scrollEl.scrollHeight - scrollEl.clientHeight;
+    const pct = max > 0 ? (scrollEl.scrollTop / max) * 100 : 0;
+    progress.style.width = pct + '%';
+  }, {passive:true});
+
+  // Particles - polvo dorado muy sutil
+  function initParticles(){
+    if(!particlesCanvas) return;
+    const ctx = particlesCanvas.getContext('2d');
+    if(!ctx) return;
+    function resize(){
+      particlesCanvas.width = window.innerWidth * window.devicePixelRatio;
+      particlesCanvas.height = window.innerHeight * window.devicePixelRatio;
+      particlesCanvas.style.width = window.innerWidth + 'px';
+      particlesCanvas.style.height = window.innerHeight + 'px';
+      ctx.setTransform(window.devicePixelRatio,0,0,window.devicePixelRatio,0,0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    particles = [];
+    const count = Math.min(42, Math.floor(window.innerWidth / 28));
+    for(let i=0;i<count;i++){
+      particles.push({
+        x: Math.random()*window.innerWidth,
+        y: Math.random()*window.innerHeight,
+        r: Math.random()*1.4 + 0.3,
+        vx: (Math.random()-0.5)*0.18,
+        vy: (Math.random()-0.5)*0.22 - 0.05,
+        alpha: Math.random()*0.5 + 0.15,
+        twinkle: Math.random()*Math.PI*2
+      });
+    }
+    let last = performance.now();
+    function frame(now){
+      const dt = Math.min(32, now - last);
+      last = now;
+      ctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+      particles.forEach(p=>{
+        p.x += p.vx * (dt/16);
+        p.y += p.vy * (dt/16);
+        p.twinkle += 0.012 * (dt/16);
+        // wrap
+        if(p.x < -20) p.x = window.innerWidth + 20;
+        if(p.x > window.innerWidth + 20) p.x = -20;
+        if(p.y < -20) p.y = window.innerHeight + 20;
+        if(p.y > window.innerHeight + 20) p.y = -20;
+        const a = p.alpha + Math.sin(p.twinkle)*0.18;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(224,192,127,${Math.max(0, Math.min(1, a))})`;
+        // sutil halo
+        ctx.shadowColor = 'rgba(201,163,95,0.35)';
+        ctx.shadowBlur = 6;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      });
+      particlesRaf = requestAnimationFrame(frame);
+    }
+    particlesRaf = requestAnimationFrame(frame);
+  }
+  function stopParticles(){
+    if(particlesRaf) cancelAnimationFrame(particlesRaf);
+    particlesRaf = null;
+    particles = [];
+    if(particlesCanvas){
+      const ctx = particlesCanvas.getContext('2d');
+      if(ctx) ctx.clearRect(0,0,particlesCanvas.width, particlesCanvas.height);
+    }
+  }
+
+  // Traducciones para el nuevo boton
+    const extraTranslations = {
+    es: {'btn-velada-small':'continuar leyendo','btn-velada':'Modo Velada','velada-title':'Universo Gael'},
+    en: {'btn-velada-small':'continue reading','btn-velada':'Velada Mode','velada-title':'Universo Gael'},
+    pt: {'btn-velada-small':'continuar lendo','btn-velada':'Modo Velada','velada-title':'Universo Gael'}
+  };
+  // Mezclar con dict existente si existe
+  const origApply = window.applyLanguage;
+  // Nuestro propio observer para actualizar textos
+  const langObserver = new MutationObserver(()=>{
+    const lang = document.documentElement.lang || 'es';
+    const dict = extraTranslations[lang] || extraTranslations['es'];
+    const btn = document.getElementById('btnVelada');
+    if(btn){
+      const small = btn.querySelector('.btn-velada-small');
+      const main = btn.querySelector('.btn-velada-main');
+      if(small && dict['btn-velada-small']) small.textContent = dict['btn-velada-small'];
+      if(main && dict['btn-velada']) main.textContent = dict['btn-velada'];
+    }
+    const title = document.querySelector('.velada-title');
+    if(title && dict['velada-title']) title.textContent = dict['velada-title'];
+  });
+  langObserver.observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+})();
 </script>
 
 </body>
