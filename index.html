@@ -162,7 +162,7 @@ section.content h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:2rem;text-al
 .book-tilt-scene{perspective:1200px;width:380px;max-width:100%;margin:0 auto;position:relative;}
 .book-tilt-card{position:relative;transform-style:preserve-3d;will-change:transform;transition:transform 0.15s ease-out;border-radius:4px;}
 .book-tilt-card img{border-radius:4px;box-shadow:0 22px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(201,163,95,0.18);}
-.book-glow{position:absolute;inset:0;border-radius:4px;background:radial-gradient(520px circle at var(--glow-x,50%) var(--glow-y,50%), rgba(224,192,127,0.38), rgba(201,163,95,0.06) 38%, transparent 68%);opacity:0;transition:opacity 0.2s ease;mix-blend-mode:soft-light;pointer-events:none;z-index:2;}
+.book-glow{position:absolute;inset:0;border-radius:4px;background:radial-gradient(520px circle at var(--glow-x,50%) var(--glow-y,50%), rgba(224,192,127,0.38), rgba(201,163,95,0.06) 38%, transparent 68%);opacity:0;transition:opacity 0.85s ease;mix-blend-mode:soft-light;pointer-events:none;z-index:2;}
 .book-tilt-scene.is-hovering .book-glow{opacity:1;}
 .book-tilt-shadow{position:absolute;left:8%;right:8%;bottom:-18px;height:26px;background:radial-gradient(ellipse at center, rgba(0,0,0,0.45), transparent 70%);filter:blur(8px);transform:translateZ(-40px);transition:transform 0.15s ease-out, opacity 0.3s ease;opacity:0.7;pointer-events:none;z-index:-1;}
 @media(prefers-reduced-motion:reduce){.book-tilt-card{transition:none;}.book-glow{display:none;}}
@@ -213,7 +213,7 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 }
 
 .logo-img{max-width:min(58vw,320px);width:100%;height:auto;margin:2.8rem auto 2.8rem;-webkit-mask-image:radial-gradient(ellipse 60% 65% at 50% 50%, black 55%, transparent 100%);mask-image:radial-gradient(ellipse 60% 65% at 50% 50%, black 55%, transparent 100%);}
-.cover-img{width:210px;height:auto;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,0.5), 0 0 22px rgba(201,163,95,0.28), 0 0 45px rgba(201,163,95,0.12);flex-shrink:0;border:1px solid rgba(201,163,95,0.65);outline:1px solid rgba(201,163,95,0.28);outline-offset:4px;transition:all 0.2s ease;}
+.cover-img{width:210px;height:auto;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,0.5), 0 0 22px rgba(201,163,95,0.28), 0 0 45px rgba(201,163,95,0.12);flex-shrink:0;border:1px solid rgba(201,163,95,0.65);outline:1px solid rgba(201,163,95,0.28);outline-offset:4px;transition:all 0.85s ease;}
 .cover-img:hover{transform:translateY(-4px);box-shadow:0 28px 60px rgba(0,0,0,0.55), 0 0 30px rgba(201,163,95,0.38), 0 0 65px rgba(201,163,95,0.18);border-color:var(--gold-bright);outline-color:rgba(201,163,95,0.45);}
 @media(max-width:640px){.cover-img{width:175px;}}
 .synopsis-body{max-width:600px;margin:0 auto;}
@@ -411,11 +411,11 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
   height:auto;
   border-radius:4px;
   flex-shrink:0;
-  border:1px solid rgba(201,163,95,0.65);
-  outline:1px solid rgba(201,163,95,0.28);
+  border:1px solid var(--gold-bright);
+  outline:1px solid rgba(201,163,95,0.18);
   outline-offset:4px;
   box-shadow:0 20px 50px rgba(0,0,0,0.5), 0 0 22px rgba(201,163,95,0.28), 0 0 45px rgba(201,163,95,0.12);
-  transition:all 0.2s ease;
+  transition:all 0.85s ease;
   display:block;
   /* quitar efecto selección azul en móvil */
   -webkit-tap-highlight-color: transparent;
@@ -437,7 +437,7 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 }
 .book-tilt-scene .book-glow{
   opacity:0;
-  transition:opacity 0.2s ease;
+  transition:opacity 0.85s ease;
   pointer-events:none;
 }
 .book-tilt-scene.is-premium-active .book-glow{
@@ -476,10 +476,12 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 /* === Autor con mismo efecto premium al clicar === */
 .author-photo.book-tilt-scene{
   width:136px;
+  outline:1px solid rgba(201,163,95,0.15);
+  outline-offset:4px;
   height:136px;
   padding:0;
   border-radius:50%;
-  border:1px solid rgba(201,163,95,0.45);
+  border:1px solid var(--gold-bright);
   overflow:visible;
   box-shadow:0 10px 30px rgba(0,0,0,0.4);
   margin:1.2rem auto 3rem; /* centrado y equidistante */
@@ -513,7 +515,7 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 .author-photo.book-tilt-scene.is-premium-active{
   /* dorado + barnizado unidos en autor */
   border:1px solid var(--gold-bright);
-  outline:1px solid rgba(201,163,95,0.45);
+  outline:1px solid var(--gold-bright);
   outline-offset:4px;
   box-shadow:
     0 14px 36px rgba(0,0,0,0.5),
@@ -533,12 +535,44 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 .author-photo.book-tilt-scene img,
 .book-tilt-scene .book-glow,
 .author-photo.book-tilt-scene .book-glow{
-  transition-duration:0.2s !important;
+  transition-duration:0.85s !important;
   transition-timing-function:ease-out !important;
 }
 .book-tilt-scene .book-tilt-card,
 .author-photo.book-tilt-scene .book-tilt-card{
-  transition-duration:0.2s !important;
+  transition-duration:0.85s !important;
+}
+
+
+/* Forzar 0.85s también en contenedor autor */
+.author-photo.book-tilt-scene,
+.author-photo.book-tilt-scene.is-premium-active,
+.book-tilt-scene.is-premium-active .cover-img,
+.author-photo.book-tilt-scene.is-premium-active .book-glow{
+  transition:all 0.85s ease !important;
+}
+
+
+/* === DOS BORDES FIJOS - Primero siempre dorado brillante === */
+.book-tilt-scene .cover-img{
+  border:1px solid var(--gold-bright) !important;
+  outline:1px solid rgba(201,163,95,0.18) !important;
+  outline-offset:4px !important;
+}
+.book-tilt-scene.is-premium-active .cover-img{
+  border:1px solid var(--gold-bright) !important;
+  outline:1px solid var(--gold-bright) !important;
+  outline-offset:4px !important;
+}
+.author-photo.book-tilt-scene{
+  border:1px solid var(--gold-bright) !important;
+  outline:1px solid rgba(201,163,95,0.18) !important;
+  outline-offset:4px !important;
+}
+.author-photo.book-tilt-scene.is-premium-active{
+  border:1px solid var(--gold-bright) !important;
+  outline:1px solid var(--gold-bright) !important;
+  outline-offset:4px !important;
 }
 
 </style>
