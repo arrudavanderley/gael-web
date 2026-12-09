@@ -123,7 +123,7 @@ nav a:hover{color:var(--gold-bright);}
 .scroll-cue{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);color:var(--gold);font-size:1.4rem;animation:bob 2.5s ease-in-out infinite;}
 @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,10px);}}
 
-/* DIVISORES (vesica piscis, unidad mínima del patrón del hero) */
+/* DIVISORES */
 .divider{display:flex;justify-content:center;padding:0.25rem 0 2.5rem;color:var(--gold);opacity:0.25;transition:opacity 0.8s ease;}
 .divider svg{width:56px;height:22px;overflow:visible;}
 .divider svg circle{stroke-dasharray:57;stroke-dashoffset:57;transition:stroke-dashoffset 1.4s cubic-bezier(0.4,0,0.2,1), opacity 0.6s ease;}
@@ -255,7 +255,6 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 
 
 
-/* Evitar capitular en continuación */
 .excerpt-section.continuation p:first-of-type::first-letter{font-size:inherit;line-height:inherit;float:none;padding:0;color:inherit;font-family:inherit;font-weight:inherit;}
 
 /* CONTINUAR LEYENDO */
@@ -270,7 +269,7 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 @media(prefers-reduced-motion:reduce){.excerpt-more{transition:none;}.excerpt-fade{transition:none;}.btn-continue{transition:none;}}
 
 
-/* === MODO VELADA - FASE 2 PUNTO 3 === */
+/* MODO VELADA */
 .velada-trigger-wrap{
   display:flex;flex-direction:column;gap:0.9rem;align-items:center;justify-content:center;
   margin:1.8rem auto 2.8rem;
@@ -299,19 +298,16 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 
 .btn-continue{flex:0 1 auto;max-width:100%;box-sizing:border-box;}
 
-/* Móvil normal: apilado y centrado, mantiene tu diseño perfecto */
 @media (max-width: 768px){
   .velada-trigger-wrap{flex-direction:column;align-items:center;gap:0.9rem;}
   .btn-continue, .btn-velada{width:100%;max-width:340px;margin:0 auto;}
 }
 
-/* Tablet y modo escritorio desde móvil: evita desborde a la derecha */
 @media (min-width: 769px) and (max-width: 1023px){
   .velada-trigger-wrap{flex-direction:column;align-items:center;}
   .btn-continue, .btn-velada{padding:0.9rem 1.6rem;}
 }
 
-/* P0: en escritorio el boton Velada no abre, asi que no se muestra */
 @media (min-width: 1024px){
   #btnVelada{display:none;}
 }
@@ -381,14 +377,13 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 }
 
 
-/* === MODO VELADA SOLO MÓVIL/TABLET === */
 
 
 
 
 
 
-/* === FIX: Efecto premium solo al clicar, sin rebote hover === */
+/* EFECTO PREMIUM */
 .book-tilt-scene{
   width:210px;
   max-width:100%;
@@ -418,10 +413,8 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
   box-shadow:0 20px 50px rgba(0,0,0,0.5), 0 0 22px rgba(201,163,95,0.28), 0 0 45px rgba(201,163,95,0.12);
   transition:all 0.85s ease;
   display:block;
-  /* quitar efecto selección azul en móvil */
   -webkit-tap-highlight-color: transparent;
 }
-/* QUITADO: hover que movía la portada antes del clic */
 .book-tilt-scene .cover-img:hover{
   transform:none;
   box-shadow:0 20px 50px rgba(0,0,0,0.5), 0 0 22px rgba(201,163,95,0.28), 0 0 45px rgba(201,163,95,0.12);
@@ -443,12 +436,10 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 }
 .book-tilt-scene.is-premium-active .book-glow{
   opacity:1;
-  /* dorado + barnizado */
   background:radial-gradient(520px circle at var(--glow-x,50%) var(--glow-y,50%), rgba(224,192,127,0.45), rgba(201,163,95,0.1) 38%, transparent 68%);
   box-shadow:inset 0 0 20px rgba(201,163,95,0.15);
 }
 .book-tilt-scene.is-premium-active .cover-img{
-  /* dorado + barnizado unidos */
   border:1px solid var(--gold-bright);
   outline:1px solid var(--gold-bright);
   outline-offset:4px;
@@ -462,7 +453,7 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 @media(max-width:640px){
   .book-tilt-scene{
     width:175px;
-    perspective:900px; /* habilitada siempre, pero solo se usa al activar */
+    perspective:900px;
   }
   .book-tilt-scene .book-tilt-card{
     transform:none;
@@ -474,7 +465,7 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 }
 
 
-/* === Autor con mismo efecto premium al clicar === */
+/* AUTOR - EFECTO PREMIUM */
 .author-photo.book-tilt-scene{
   width:136px;
   outline:1px solid rgba(201,163,95,0.15);
@@ -485,7 +476,7 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
   border:1px solid var(--gold-bright);
   overflow:visible;
   box-shadow:0 10px 30px rgba(0,0,0,0.4);
-  margin:1.2rem auto 3rem; /* centrado y equidistante */
+  margin:1.2rem auto 3rem;
   display:block;
 }
 .author-photo.book-tilt-scene .book-tilt-card{
@@ -514,7 +505,6 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
   bottom:-12px;
 }
 .author-photo.book-tilt-scene.is-premium-active{
-  /* dorado + barnizado unidos en autor */
   border:1px solid var(--gold-bright);
   outline:1px solid var(--gold-bright);
   outline-offset:4px;
@@ -531,7 +521,6 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 
 
 
-/* Igualar tiempos portada y autor */
 .book-tilt-scene .cover-img,
 .author-photo.book-tilt-scene img,
 .book-tilt-scene .book-glow,
@@ -545,7 +534,6 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 }
 
 
-/* Forzar 0.85s también en contenedor autor */
 .author-photo.book-tilt-scene,
 .author-photo.book-tilt-scene.is-premium-active,
 .book-tilt-scene.is-premium-active .cover-img,
@@ -554,7 +542,7 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 }
 
 
-/* === DOS BORDES FIJOS - Primero siempre dorado brillante === */
+/* BORDES */
 .book-tilt-scene .cover-img{
   border:1px solid var(--gold-bright) !important;
   outline:1px solid rgba(201,163,95,0.18) !important;
@@ -574,6 +562,29 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
   border:1px solid var(--gold-bright) !important;
   outline:1px solid var(--gold-bright) !important;
   outline-offset:4px !important;
+}
+
+
+/* AUTOR - DESKTOP */
+@media (min-width:641px){
+  .author-photo.book-tilt-scene{
+    outline:none !important;
+  }
+  .author-photo.book-tilt-scene::after{
+    content:"";
+    position:absolute;
+    inset:-5px;
+    border:1px solid rgba(201,163,95,0.18);
+    border-radius:50%;
+    pointer-events:none;
+    transition:border-color 0.85s ease;
+  }
+  .author-photo.book-tilt-scene.is-premium-active{
+    outline:none !important;
+  }
+  .author-photo.book-tilt-scene.is-premium-active::after{
+    border-color:var(--gold-bright);
+  }
 }
 
 </style>
@@ -1067,7 +1078,7 @@ FANTASÍA</p>
 <section class="content reveal" id="comprar">
   <h2 data-i18n="comprar-h2">Consigue tu ejemplar</h2>
   <div class="buy-wrap">
-    <div class="book-tilt-scene" id="bookTiltScene" title="Clic para ver efecto premium">
+    <div class="book-tilt-scene" id="bookTiltScene">
       <div class="book-tilt-card" id="bookTiltCard">
         <img src="assets/portada.jpg" alt="Portada de Gael - Arruda Van der Ley" class="cover-img" id="coverImg" loading="lazy" width="700" height="1092">
         <div class="book-glow"></div>
@@ -1105,7 +1116,7 @@ FANTASÍA</p>
 
 <section class="content reveal" id="autor">
   <h2 data-i18n="autor-h2">Sobre el autor</h2>
-  <div class="author-photo book-tilt-scene" id="authorTiltScene" title="Clic para ver efecto premium">
+  <div class="author-photo book-tilt-scene" id="authorTiltScene">
   <div class="book-tilt-card" id="authorTiltCard">
     <img src="assets/autor.jpg" alt="Retrato de Arruda Van der Ley, autor de Gael" width="720" height="720">
     <div class="book-glow"></div>
@@ -1304,7 +1315,7 @@ shareFab.addEventListener('click', async ()=>{
     url: window.location.href
   };
   if(navigator.share){
-    try{ await navigator.share(shareData); }catch(err){ /* user cancelled the share sheet, nothing to do */ }
+    try{ await navigator.share(shareData); }catch(err){}
     return;
   }
   try{
@@ -1312,10 +1323,10 @@ shareFab.addEventListener('click', async ()=>{
     shareToast.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(()=>{ shareToast.hidden = true; }, 2400);
-  }catch(err){ /* clipboard unavailable, fail silently */ }
+  }catch(err){}
 });
 
-// CONTINUAR LEYENDO - despliegue del fragmento
+// CONTINUAR LEYENDO
 (function(){
   const btn = document.getElementById('btnContinue');
   const more = document.getElementById('excerptMore');
@@ -1337,31 +1348,26 @@ shareFab.addEventListener('click', async ()=>{
     const isExpanded = btn.getAttribute('aria-expanded') === 'true';
     if(!isExpanded){
       more.hidden = false;
-      // force reflow
       void more.offsetWidth;
       more.classList.add('expanded');
       if(fade) fade.classList.add('is-hidden');
       btn.setAttribute('aria-expanded','true');
       btn.textContent = getLessLabel();
       btn.setAttribute('data-i18n','btn-mostrar-menos');
-      // sin desplazamiento automático — solo expande
     } else {
       more.classList.remove('expanded');
       if(fade) fade.classList.remove('is-hidden');
       btn.setAttribute('aria-expanded','false');
       btn.textContent = getContinueLabel();
       btn.setAttribute('data-i18n','btn-continuar');
-      // after transition, hide
       setTimeout(()=>{
         if(btn.getAttribute('aria-expanded') === 'false'){
           more.hidden = true;
-          // sin desplazamiento automático — se queda donde está
         }
       }, 600);
     }
   });
 
-  // Actualizar etiqueta si cambia idioma
   const observer = new MutationObserver(()=>{
     const isExpanded = btn.getAttribute('aria-expanded') === 'true';
     btn.textContent = isExpanded ? getLessLabel() : getContinueLabel();
@@ -1373,12 +1379,10 @@ shareFab.addEventListener('click', async ()=>{
 
 
 <script>
-// === FASE 1: HERO VIVO + DIVISORES DIBUJADOS + PORTADA 3D ===
 (function(){
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(prefersReduced) return;
 
-  // --- HERO VIVO: solo parallax, sin brillo ---
   const hero = document.getElementById('inicio');
   const parallax = document.getElementById('heroParallax');
   if(hero && parallax){
@@ -1405,7 +1409,6 @@ shareFab.addEventListener('click', async ()=>{
     }, {passive:true});
   }
 
-  // --- DIVISORES QUE SE DIBUJAN ---
   const dividers = document.querySelectorAll('.divider');
   const dividerIO = new IntersectionObserver((entries)=>{
     entries.forEach(entry=>{
@@ -1417,7 +1420,6 @@ shareFab.addEventListener('click', async ()=>{
   },{threshold:0.4});
   dividers.forEach(d=> dividerIO.observe(d));
 
-    // --- PORTADA 3D TILT - SOLO AL CLICAR, SIN REBOTE, CON SOPORTE MÓVIL ---
   const scene = document.getElementById('bookTiltScene');
   const card = document.getElementById('bookTiltCard');
   const shadow = document.getElementById('bookTiltShadow');
@@ -1454,7 +1456,6 @@ shareFab.addEventListener('click', async ()=>{
       isPremium = true;
       bounds = getBounds();
       scene.classList.add('is-premium-active');
-      // glow visible inmediatamente
       if(glow){
         glow.style.setProperty('--glow-x','50%');
         glow.style.setProperty('--glow-y','50%');
@@ -1470,14 +1471,12 @@ shareFab.addEventListener('click', async ()=>{
       bounds = null;
     }
 
-    // Clic / tap toggle - único cambio visual
     scene.addEventListener('click', (e)=>{
       e.preventDefault();
       if(!isPremium){ enablePremium(); }
       else { disablePremium(); }
     });
 
-    // Mouse para desktop cuando está activo
     scene.addEventListener('mouseenter', ()=>{
       if(!isPremium) return;
       bounds = getBounds();
@@ -1493,7 +1492,6 @@ shareFab.addEventListener('click', async ()=>{
       bounds = null;
     });
 
-    // Touch para móvil cuando está activo
     scene.addEventListener('touchmove', (e)=>{
       if(!isPremium) return;
       if(e.touches.length===0) return;
@@ -1515,7 +1513,7 @@ shareFab.addEventListener('click', async ()=>{
     });
   }
 
-  // --- FOTO AUTOR MISMO EFECTO ---
+  // AUTOR
   const authorScene = document.getElementById('authorTiltScene');
   const authorCard = document.getElementById('authorTiltCard');
   const authorShadow = document.getElementById('authorTiltShadow');
@@ -1587,7 +1585,7 @@ shareFab.addEventListener('click', async ()=>{
 </script>
 
 
-<!-- MODO VELADA OVERLAY -->
+<!-- MODO VELADA -->
 <div id="veladaOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Modo Velada - Lectura inmersiva">
   <canvas id="veladaParticles" class="velada-particles" aria-hidden="true"></canvas>
   <div class="velada-progress" id="veladaProgress"></div>
@@ -1608,7 +1606,7 @@ shareFab.addEventListener('click', async ()=>{
 
 
 <script>
-// === FASE 2 PUNTO 3: MODO VELADA ===
+// MODO VELADA
 (function(){
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const overlay = document.getElementById('veladaOverlay');
@@ -1622,7 +1620,7 @@ shareFab.addEventListener('click', async ()=>{
   const particlesCanvas = document.getElementById('veladaParticles');
   if(!overlay || !contentEl || !btnOpen) return;
 
-  let fontSize = 1.18; // rem
+  let fontSize = 1.18;
   let particlesRaf = null;
   let particles = [];
 
@@ -1632,7 +1630,6 @@ shareFab.addEventListener('click', async ()=>{
     let html = '';
     if(excerptBody){
       const clone = excerptBody.cloneNode(true);
-      // Limpieza: quitar cualquier resto de UI que no deba entrar en la inmersión
       clone.querySelectorAll('.velada-trigger-wrap, .excerpt-fade, #btnContinue, #btnVelada, .btn-continue, .btn-velada').forEach(el=>el.remove());
       if(more){
         const moreClone = more.cloneNode(true);
@@ -1644,7 +1641,6 @@ shareFab.addEventListener('click', async ()=>{
         moreClone.style.opacity = '1';
         const inner = moreClone.querySelector('.excerpt-more-inner');
         if(inner) inner.style.overflow = 'visible';
-        // Limpieza también dentro de more por si acaso
         moreClone.querySelectorAll('.velada-trigger-wrap, .excerpt-fade, #btnContinue, #btnVelada, .btn-continue, .btn-velada').forEach(el=>el.remove());
         clone.appendChild(moreClone);
       }
@@ -1654,7 +1650,6 @@ shareFab.addEventListener('click', async ()=>{
   }
 
   function openVelada(){
-    // Solo móvil/tablet: en escritorio no se abre
     if(window.matchMedia('(min-width: 1024px)').matches) return;
     const fullHTML = getFullExcerptHTML();
     contentEl.innerHTML = fullHTML;
@@ -1675,7 +1670,6 @@ shareFab.addEventListener('click', async ()=>{
     document.body.style.overflow = '';
     document.querySelectorAll('body > [inert]').forEach(el=>{el.removeAttribute('inert');});
     stopParticles();
-    // devolver foco al boton que abrio
     btnOpen.focus();
   }
 
@@ -1688,7 +1682,6 @@ shareFab.addEventListener('click', async ()=>{
     if(e.key === 'Escape' && overlay.classList.contains('is-open')) closeVelada();
   });
 
-  // Font controls
   btnDec.addEventListener('click', ()=>{
     fontSize = Math.max(0.95, fontSize - 0.08);
     contentEl.style.fontSize = fontSize + 'rem';
@@ -1698,7 +1691,6 @@ shareFab.addEventListener('click', async ()=>{
     contentEl.style.fontSize = fontSize + 'rem';
   });
 
-  // Progress
   scrollEl.addEventListener('scroll', ()=>{
     if(!progress) return;
     const max = scrollEl.scrollHeight - scrollEl.clientHeight;
@@ -1706,7 +1698,6 @@ shareFab.addEventListener('click', async ()=>{
     progress.style.width = pct + '%';
   }, {passive:true});
 
-  // Particles - polvo dorado muy sutil
   function initParticles(){
     if(!particlesCanvas) return;
     const ctx = particlesCanvas.getContext('2d');
@@ -1742,7 +1733,6 @@ shareFab.addEventListener('click', async ()=>{
         p.x += p.vx * (dt/16);
         p.y += p.vy * (dt/16);
         p.twinkle += 0.012 * (dt/16);
-        // wrap
         if(p.x < -20) p.x = window.innerWidth + 20;
         if(p.x > window.innerWidth + 20) p.x = -20;
         if(p.y < -20) p.y = window.innerHeight + 20;
@@ -1751,7 +1741,6 @@ shareFab.addEventListener('click', async ()=>{
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
         ctx.fillStyle = `rgba(224,192,127,${Math.max(0, Math.min(1, a))})`;
-        // sutil halo
         ctx.shadowColor = 'rgba(201,163,95,0.35)';
         ctx.shadowBlur = 6;
         ctx.fill();
@@ -1771,15 +1760,12 @@ shareFab.addEventListener('click', async ()=>{
     }
   }
 
-  // Traducciones para el nuevo boton
     const extraTranslations = {
     es: {'btn-velada-small':'continuar leyendo','btn-velada':'Modo Velada','velada-title':'Universo Gael'},
     en: {'btn-velada-small':'continue reading','btn-velada':'Velada Mode','velada-title':'Universo Gael'},
     pt: {'btn-velada-small':'continuar lendo','btn-velada':'Modo Velada','velada-title':'Universo Gael'}
   };
-  // Mezclar con dict existente si existe
   const origApply = window.applyLanguage;
-  // Nuestro propio observer para actualizar textos
   const langObserver = new MutationObserver(()=>{
     const lang = document.documentElement.lang || 'es';
     const dict = extraTranslations[lang] || extraTranslations['es'];
