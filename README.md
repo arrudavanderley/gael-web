@@ -14,32 +14,33 @@ Gael es una novela de aventura introspectiva, realismo mágico y fantasía. Un j
 
 ### Sobre este repositorio
 
-Este repo contiene el código fuente de la web oficial. Es una web editorial, clara, accesible y centrada por completo en la lectura. La página principal presenta la sinopsis, un fragmento, reseñas, información sobre el autor y los enlaces de compra, y se apoya en páginas secundarias que amplían el universo y la transparencia del proyecto.
+Este repo contiene el código fuente de la web oficial. Es una web editorial, clara, accesible y centrada por completo en la lectura. La página principal presenta la sinopsis, un fragmento, reseñas, información sobre el autor y los enlaces de compra, y se apoya en páginas secundarias que amplían el universo, la transparencia y los recursos del proyecto.
 
 ### Páginas del sitio
 
 - **`index.html`** — Página principal. Sinopsis, primeras páginas, reseñas, sobre el autor y compra.
 - **`universogael.html`** — Expansión del universo de Gael. Contexto, conceptos y material complementario de la historia.
 - **`aventurasintrospectivas.html`** — Espacio temático sobre la aventura introspectiva que propone el libro.
-- **`accesibilidad.html`** — Declaración de accesibilidad. Principios y medidas aplicadas para una navegación inclusiva.
-- **`contacto.html`** — Canal de contacto directo con el autor.
-- **`robot-literario.html`** — Recurso / experimento literario vinculado al proyecto.
+- **`accesibilidad.html`** — Declaración de accesibilidad.
+- **`contacto.html`** — Formulario de contacto directo con el autor.
+- **`robot-literario.html`** — Herramienta en el navegador para revisar tu texto. Señala repeticiones, ritmo, muletillas, frases largas y puntuación. Sin servidor y sin cookies. Solo en español.
 
-Todas estas páginas están incluidas en el `sitemap.xml` y comparten la misma identidad visual y criterios de accesibilidad.
+Todas estas páginas están incluidas en el `sitemap.xml` y comparten la misma identidad visual y el mismo pie de página.
 
 ### Características
 
 - Contenido editorial completo y organizado por secciones
-- Soporte trilingüe ES / EN / PT con selector persistente
-- Accesibilidad cuidada: navegación por teclado, enlaces de salto, contraste, respeto a `prefers-reduced-motion`
-- Optimizada para SEO y para compartir: meta tags, Open Graph, `sitemap.xml`, `robots.txt` y URL canónica
-- Performance ligera: sin frameworks, sin dependencias, sin paso de compilación
+- Soporte trilingüe ES / EN / PT con selector persistente, excepto `robot-literario.html`, que es solo en español
+- Accesibilidad cuidada. Navegación por teclado, enlace de salto al contenido, textos alternativos, contraste, respeto a `prefers-reduced-motion`, zoom del navegador y selector de idioma con `aria-pressed`
+- Pie de página común. Marca desde `assets/marca.webp`, año automático desde 2026 y línea de derechos reservados en ES / EN / PT
+- Optimizada para SEO y para compartir. Meta tags, Open Graph, `sitemap.xml`, `robots.txt` y URL canónica
+- Performance ligera. Sin frameworks, sin dependencias, sin paso de compilación
 
 ### Tecnologías
 
 - HTML5 semántico
 - CSS3 con variables y diseño responsive
-- JavaScript vanilla para interacciones mínimas (animaciones de entrada, progreso de lectura y cambio de idioma)
+- JavaScript vanilla para interacciones mínimas. Animaciones de entrada, progreso de lectura, cambio de idioma, formulario de contacto y análisis de texto en el Robot Literario
 - GitHub Pages para hosting
 - Dominio personalizado configurado vía `CNAME`
 
@@ -49,13 +50,23 @@ Todas estas páginas están incluidas en el `sitemap.xml` y comparten la misma i
 /
 ├── index.html                      # Principal
 ├── universogael.html               # Universo expandido
-├── aventurasintrospectivas.html     # Temática introspectiva
+├── aventurasintrospectivas.html    # Temática introspectiva
 ├── accesibilidad.html              # Accesibilidad
 ├── contacto.html                   # Contacto
-├── robot-literario.html            # Recurso literario
-├── favicon.png / og-image.jpg      # Identidad y preview
-├── CNAME / robots.txt / sitemap.xml
-└── .github/workflows/              # Automatizaciones
+├── robot-literario.html            # Herramienta literaria
+├── assets/                         # Imágenes del sitio
+│   ├── marca.webp                  # Marca de autor, usada en el pie
+│   ├── logo.webp                   # Logo
+│   ├── portada.jpg                 # Portada del libro
+│   ├── interior.webp               # Imagen interior
+│   └── autor.jpg                   # Foto del autor
+├── favicon.png                     # Icono del sitio
+├── og-image.jpg                    # Imagen para compartir
+├── CNAME                           # Dominio personalizado
+├── robots.txt                      # Reglas para buscadores
+├── sitemap.xml                     # Mapa del sitio
+├── LICENSE                         # Licencia dual
+└── README.md                       # Este archivo
 ```
 
 ### Uso local
@@ -75,6 +86,8 @@ npx serve .
 python -m http.server 8000
 ```
 
+Mantén la carpeta `assets/` junto a los HTML, porque las páginas cargan las imágenes con rutas relativas.
+
 ### Despliegue
 
 Despliegue automático con GitHub Pages desde la rama `main`. Cada push actualiza:
@@ -84,21 +97,17 @@ Despliegue automático con GitHub Pages desde la rama `main`. Cada push actualiz
 
 ### Autor
 
-**Arruda Van der Ley** (Brasil, 1990) — educador social y escritor. Gael es su primera novela publicada.
+**Arruda Van der Ley** (Brasil, 1990) — Escritor, graduado en Educación Social y desarrollador junior en formación.
 
 - Amazon Author: https://amazon.com/author/arrudavanderley
-- Threads: @authorarrudavanderley
-- Web: https://arrudavanderley.com
 - ISNI: 0000 0005 3060 7185
 
 ### Contacto y licencia
 
-Este proyecto usa licencia dual, coherente con el universo de Gael:
+Este proyecto usa licencia dual, coherente con el Universo Gael:
 
 - **Código (HTML/CSS/JS):** MIT License — puedes reutilizar la estructura citando el origen.
 - **Contenido literario y visual:** © Arruda Van der Ley. Todos los derechos reservados. Textos, fragmentos, portada, fotos y universo expandido no pueden ser reutilizados sin permiso.
 
 Ver archivo `LICENSE` para el texto legal completo.
 
----
-Gracias por visitar el Universo Gael.
