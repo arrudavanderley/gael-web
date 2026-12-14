@@ -70,7 +70,8 @@ nav.scrolled{
 }
 nav a{font-family:'Cormorant Garamond',serif;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);transition:color 0.3s ease;}
 nav a:hover{color:var(--gold-bright);}
-.lang-switch{position:fixed;top:1rem;right:1rem;z-index:101;display:flex;gap:0.5rem;align-items:center;background:rgba(11,10,19,0.55);backdrop-filter:blur(6px);padding:0.4rem 0.7rem;border-radius:20px;border:1px solid rgba(201,163,95,0.28);}
+.lang-switch{position:fixed;top:1rem;right:1rem;z-index:101;display:flex;gap:0.5rem;align-items:center;background:rgba(11,10,19,0.55);backdrop-filter:blur(6px);padding:0.4rem 0.7rem;border-radius:20px;border:1px solid rgba(201,163,95,0.28);opacity:0;transform:translateY(-8px);transition:opacity 0.5s ease,transform 0.5s ease;pointer-events:none;}
+.lang-switch.scrolled{opacity:1;transform:translateY(0);pointer-events:auto;}
 .lang-btn{font-family:'Cormorant Garamond',serif;font-size:0.72rem;letter-spacing:0.08em;color:var(--muted);background:none;border:none;padding:0.15rem 0.2rem;cursor:pointer;transition:color 0.3s ease;}
 .lang-btn:hover{color:var(--gold-bright);}
 .lang-btn.active{color:var(--gold);border-bottom:1px solid var(--gold);}
@@ -1150,6 +1151,7 @@ FANTASÍA</p>
 
 <script>
 const nav = document.getElementById('nav');
+const langSwitch = document.querySelector('.lang-switch');
 const threadFill = document.getElementById('threadFill');
 
 function onScroll(){
@@ -1157,7 +1159,7 @@ function onScroll(){
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
   const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
   threadFill.style.height = pct + '%';
-  if(scrollTop > 120){ nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
+  if(scrollTop > 120){ nav.classList.add('scrolled'); if(langSwitch) langSwitch.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); if(langSwitch) langSwitch.classList.remove('scrolled'); }
 }
 window.addEventListener('scroll', onScroll, {passive:true});
 onScroll();
