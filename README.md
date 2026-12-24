@@ -1,46 +1,60 @@
 # gael-web
 
-Repositorio oficial de la web del libro **Gael**, de **Arruda Van der Ley**.
+Repositorio oficial de la web de **Arruda Van der Ley**, autor de **Gael** y **Gael y los que se quedan**.
 
-> Una historia profunda y conmovedora sobre la identidad, el poder de los vínculos y la valentía que requiere ser tierno en un mundo envenenado por la ignorancia.
+> Cada atardecer, el mundo pasa lista.
 
 **Web en vivo:** https://arrudavanderley.com
 
 ---
 
-### Sobre el libro
+### Sobre los libros
 
-Gael es una novela de aventura introspectiva, realismo mágico y fantasía. Un joven condenado al olvido inicia una búsqueda a través de reinos donde la mentira brilla y el silencio es una sinfonía, para redescubrir quién es.
+**Gael** es una novela de aventura introspectiva, realismo mágico y fantasía. Un joven condenado al olvido inicia una búsqueda a través de reinos donde la mentira brilla y el silencio es una sinfonía, para redescubrir quién es.
+
+**Gael y los que se quedan** es una novela de realismo mágico y fantasía para quienes tuvieron que irse, siguen esperando o deciden quedarse. Una historia sobre el hogar, la memoria y los lazos que nos salvan.
 
 ### Sobre este repositorio
 
-Este repo contiene el código fuente de la web oficial. Es una web editorial, clara, accesible y centrada por completo en la lectura. La página principal presenta la sinopsis, un fragmento, reseñas, información sobre el autor y los enlaces de compra, y se apoya en páginas secundarias que amplían el universo, la transparencia y los recursos del proyecto.
+Este repo contiene el código fuente de la web oficial. Es una web editorial, clara, accesible y centrada por completo en la lectura. La web entera es un día. La página principal es el atardecer, «Gael» es la noche y «Gael y los que se quedan» es la mañana. La página principal presenta los dos libros, el universo que comparten y al autor. Cada libro tiene su propia página, y las páginas secundarias amplían el universo, la transparencia y los recursos del proyecto.
 
 ### Páginas del sitio
 
-- **`index.html`** — Página principal. Sinopsis, primeras páginas, reseñas, sobre el autor y compra.
+- **`index.html`** — Página principal. Los dos libros, Universo Gael, frases y el autor.
+- **`gael.html`** — «Gael», en [/gael](https://arrudavanderley.com/gael). Sinopsis, primeras páginas, reseñas, compra y edición impresa.
+- **`gaelylosquesequedan.html`** — «Gael y los que se quedan», en [/gaelylosquesequedan](https://arrudavanderley.com/gaelylosquesequedan). Sinopsis, fragmento, compra y autor. Solo en español, como el libro.
 - **`universogael.html`** — Expansión del universo de Gael. Contexto, conceptos y material complementario de la historia.
 - **`aventurasintrospectivas.html`** — Espacio temático sobre la aventura introspectiva que propone el libro.
 - **`accesibilidad.html`** — Declaración de accesibilidad.
 - **`contacto.html`** — Formulario de contacto directo con el autor.
 - **`robot-literario.html`** — Herramienta en el navegador para revisar tu texto. Señala repeticiones, ritmo, muletillas, frases largas y puntuación. Sin servidor y sin cookies. Solo en español.
 
-Todas estas páginas están incluidas en el `sitemap.xml` y comparten la misma identidad visual y el mismo pie de página.
+Todas estas páginas están incluidas en el `sitemap.xml`. Las tres primeras comparten el diseño de diciembre de 2026. Las demás conservan el anterior.
 
 ### Características
 
 - Contenido editorial completo y organizado por secciones
-- Soporte trilingüe ES / EN / PT con selector persistente, excepto `robot-literario.html`, que es solo en español
+- Soporte trilingüe ES / EN / PT con selector persistente, excepto `gaelylosquesequedan.html` y `robot-literario.html`, que son solo en español
+- En `index.html` y `gael.html` el español está escrito en la propia página, y el inglés y el portugués, en la lista `traducciones` del final. Cada texto se une con los suyos por su clave `data-i18n`
 - Accesibilidad cuidada. Navegación por teclado, enlace de salto al contenido, textos alternativos, contraste, respeto a `prefers-reduced-motion`, zoom del navegador y selector de idioma con `aria-pressed`
-- Pie de página común. Marca desde `assets/marca.webp`, año automático desde 2026 y línea de derechos reservados en ES / EN / PT
+- Pie de página con la marca de autor, año automático desde 2026 y línea de derechos reservados
 - Optimizada para SEO y para compartir. Meta tags, Open Graph, `sitemap.xml`, `robots.txt` y URL canónica
 - Performance ligera. Sin frameworks, sin dependencias, sin paso de compilación
+
+### Añadir una tarjeta de compra
+
+Las tarjetas están en `index.html`, dentro de `<ul class="estante">`. Todas son ventanas de un mismo paisaje: de noche para «Gael» y de día para «Gael y los que se quedan».
+
+1. Copia el `<li class="edicion" ...>` de una edición del mismo libro y pégalo debajo.
+2. En `style="--n: 0"` pon el número de la ventana siguiente. El paisaje de día tiene ocho, de la 0 a la 7. La 0 ya está en uso.
+3. Cambia el idioma, el formato y el enlace. Para un libro en papel usa `ejemplar papel`, y para un ebook, `ejemplar lector`.
+4. Cambia `aria-label` y la clave de `data-i18n-aria`, y añade esa clave en inglés y portugués a la lista `traducciones`.
 
 ### Tecnologías
 
 - HTML5 semántico
 - CSS3 con variables y diseño responsive
-- JavaScript vanilla para interacciones mínimas. Animaciones de entrada, progreso de lectura, cambio de idioma, formulario de contacto y análisis de texto en el Robot Literario
+- JavaScript vanilla para interacciones mínimas. Cambio de idioma, tarjetas que pasan de lado, Modo Velada, formulario de contacto y análisis de texto en el Robot Literario
 - GitHub Pages para hosting
 - Dominio personalizado configurado vía `CNAME`
 
@@ -49,19 +63,29 @@ Todas estas páginas están incluidas en el `sitemap.xml` y comparten la misma i
 ```
 /
 ├── index.html                      # Principal
+├── gael.html                       # Página de «Gael»
+├── gaelylosquesequedan.html        # Página de «Gael y los que se quedan»
 ├── universogael.html               # Universo expandido
 ├── aventurasintrospectivas.html    # Temática introspectiva
 ├── accesibilidad.html              # Accesibilidad
 ├── contacto.html                   # Contacto
 ├── robot-literario.html            # Herramienta literaria
 ├── assets/                         # Imágenes del sitio
-│   ├── marca.webp                  # Marca de autor, usada en el pie
-│   ├── logo.webp                   # Logo
-│   ├── portada.jpg                 # Portada del libro
-│   ├── interior.webp               # Imagen interior
+│   ├── portada-*.webp              # Portadas de los dos libros
+│   ├── logo-gael.webp              # Logotipo de «Gael»
+│   ├── marca-autor.webp            # Marca de autor de las páginas nuevas
+│   ├── marca.webp                  # Marca de autor de las demás páginas
+│   ├── roble*.webp                 # Roble entero. Los archivos con número son para el teléfono
+│   ├── copa*.webp, raices*.webp    # Copa y raíces del roble
+│   ├── bosque-*.webp               # Bosque de «Gael»
+│   ├── figura-gael.webp            # Gael de espaldas
+│   ├── estrellas.webp, ballena.svg # Cielo
+│   ├── libro-abierto.webp          # Libro abierto de «Gael»
+│   ├── paisaje-*.webp              # Paisajes de las tarjetas de compra, de noche y de día
+│   ├── compartir-*.jpg             # Imágenes que salen al compartir cada libro
 │   └── autor.jpg                   # Foto del autor
 ├── favicon.png                     # Icono del sitio
-├── og-image.jpg                    # Imagen para compartir
+├── og-image.jpg                    # Imagen para compartir la página principal y las secundarias
 ├── CNAME                           # Dominio personalizado
 ├── robots.txt                      # Reglas para buscadores
 ├── sitemap.xml                     # Mapa del sitio

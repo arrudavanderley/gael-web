@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1E3818">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>Gael y los que se quedan — Arruda Van der Ley</title>
+<link rel="canonical" href="https://arrudavanderley.com/gaelylosquesequedan">
+<meta name="description" content="“Gael y los que se quedan” es una novela de realismo mágico y fantasía para quienes tuvieron que irse, siguen esperando o deciden quedarse. Una historia sobre el hogar, la memoria y los lazos que nos salvan.">
+<meta property="og:title" content="Gael y los que se quedan — Arruda Van der Ley">
+<meta property="og:description" content="“Gael y los que se quedan” es una novela de realismo mágico y fantasía para quienes tuvieron que irse, siguen esperando o deciden quedarse. Una historia sobre el hogar, la memoria y los lazos que nos salvan.">
+<meta property="og:type" content="book">
+<meta property="og:url" content="https://arrudavanderley.com/gaelylosquesequedan">
+<meta property="og:image" content="https://arrudavanderley.com/assets/compartir-gaelylosquesequedan.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portada de Gael y los que se quedan, de Arruda Van der Ley">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arrudavanderley.com/assets/compartir-gaelylosquesequedan.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Belleza&amp;family=Cinzel:wght@700&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+<style>
+/* ----- Base ----- */
+html { background: #F3F1F0; scroll-behavior: smooth; }
+body { margin: 0; }
+a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
+[hidden] { display: none !important; }
+html.velada { background: #071329; }
+.pagina {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+.web * { box-sizing: border-box; min-width: 0; }
+:where(.web) :where(h1,h2,h3,p,ul,figure,blockquote,figcaption) { margin: 0; padding: 0; }
+:where(.web) :where(ul) { list-style: none; }
+:where(.web) :where(img) { display: block; }
+:where(.web) :where(a) { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:where(.web) :where(button) { font-family: inherit; color: inherit; }
+.web a:focus-visible, .web button:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.web .letra-titulo {
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.ancho { width: min(1200px, 100% - 48px); margin-inline: auto; position: relative; }
+
+/* ----- Cabecera, menú e idiomas ----- */
+.saltar {
+  position: absolute;
+  left: 24px;
+  top: -60px;
+  z-index: 20;
+  padding: 10px 16px;
+  background: #2D5124;
+  color: #F3F1F0;
+}
+.saltar:focus { top: 10px; }
+.cabecera { position: absolute; left: 0; right: 0; top: 0; z-index: 9; }
+.cabecera[data-abierto=si] { background: var(--menu); box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .5); }
+.web .cabecera-barra { position: relative; display: flex; align-items: center; gap: 26px; min-height: 68px; }
+.marca { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-right: auto; text-decoration: none; }
+.marca img { width: 66px; height: auto; }
+.web .navegacion { display: none; gap: 28px; font-size: 19px; }
+.navegacion a { text-decoration: none; padding: 10px 0; white-space: nowrap; }
+.navegacion a:hover, .menu a:hover { text-decoration: underline; }
+.navegacion a[aria-current], .menu a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
+}
+.idiomas { display: none; gap: 2px; }
+.web .idiomas button {
+  border: 0;
+  background: none;
+  padding: 10px 7px;
+  min-height: 44px;
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-size: 17px;
+  cursor: pointer;
+  opacity: .86;
+}
+.web .idiomas button[aria-pressed=true] {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
+}
+.web .boton-menu {
+  border: 1.5px solid currentColor;
+  background: none;
+  border-radius: 4px;
+  min-height: 44px;
+  padding: 4px 16px 7px;
+  font-size: 19px;
+  cursor: pointer;
+}
+.menu { padding: 6px 0 18px; }
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  font-size: 23px;
+  text-decoration: none;
+  border-top: 1px solid var(--raya);
+}
+.menu .idiomas { display: flex; border-top: 1px solid var(--raya); padding-top: 8px; }
+
+/* ----- Botones, títulos y portadas ----- */
+.aviso {
+  font-size: 17px;
+  line-height: 1.4;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: var(--aviso);
+  color: var(--aviso-t);
+  max-width: 420px;
+}
+.web .boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 8px 26px 11px;
+  border-radius: 4px;
+  border: 1.5px solid var(--boton);
+  background: var(--boton);
+  color: var(--boton-t);
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-size: 20px;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.web .boton:hover { filter: brightness(1.12); }
+.web .boton-claro { background: transparent; color: inherit; border-color: currentColor; }
+.web .boton-claro:hover { filter: none; text-decoration: underline; }
+.botones { display: flex; flex-wrap: wrap; gap: 12px; }
+.web .titulo-seccion { font-size: 34px; }
+.portada {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 22px 44px -16px rgba(3, 8, 20, .7), 0 2px 7px rgba(3, 8, 20, .4);
+}
+.portada-blanca {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #d6d2cc, 0 22px 44px -16px rgba(46, 34, 20, .6), 0 2px 7px rgba(46, 34, 20, .28);
+}
+
+/* ----- Tarjetas que pasan de lado ----- */
+.pases {
+  --an: min(80vw, 400px);
+  display: flex;
+  gap: 14px;
+  position: relative;
+  z-index: 3;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 8px calc((100% - var(--an))/2) 16px;
+}
+.pases::-webkit-scrollbar { display: none; }
+.web .pases:focus-visible { outline: 3px solid var(--foco); outline-offset: -4px; border-radius: 12px; }
+.pases>li {
+  flex: none;
+  width: var(--an);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 28px;
+  border: 1.5px solid var(--canto);
+}
+.controles { display: flex; align-items: center; justify-content: center; position: relative; z-index: 3; }
+.web .punto {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.punto+.punto::before {
+  content: "";
+  position: absolute;
+  left: -50%;
+  right: 50%;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -.75px;
+  background: var(--pto);
+  opacity: .5;
+  pointer-events: none;
+}
+.punto::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--pto);
+  transform: scale(.7);
+  transition: transform .25s;
+}
+.punto[aria-current=true]::after { transform: scale(1.5); }
+.web .flecha {
+  display: none;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.flecha svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.foto-redonda {
+  border-radius: 50%;
+  box-shadow: 0 0 0 7px #F3F1F0, 0 0 0 8.5px #2D5124, 0 0 0 15px #F3F1F0, 0 0 0 16px rgba(45, 81, 36, .45);
+}
+.web .capitulo { font-size: 22px; line-height: 1.2; color: var(--num); }
+.web .parte { font-size: 29px; line-height: 1.12; margin: 4px 0 20px; }
+
+/* ----- Pie de página ----- */
+.pie { position: relative; z-index: 3; padding: 52px 0 44px; font-size: 18px; }
+.pie-columnas { display: grid; gap: 30px; }
+.pie ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 20px; }
+.pie li a { display: inline-flex; align-items: center; min-height: 44px; font-size: 19px; text-decoration: none; }
+.pie li a:hover { text-decoration: underline; }
+.pie .idiomas { display: flex; margin-left: -7px; }
+.web .compartir {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  background: none;
+  padding: 7px 20px 9px 16px;
+  min-height: 48px;
+  font-size: 19px;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.web .compartir:hover span {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+.compartir svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.compartir circle { fill: currentColor; stroke: none; }
+.compartir+.aviso { margin-top: 12px; }
+.pie-marca { width: 120px; height: auto; margin-bottom: 22px; }
+@media (min-width: 900px) {
+  .pagina { font-size: 20px; }
+  .ancho { width: min(1200px, 100% - 96px); }
+  .web .cabecera-barra { min-height: 84px; }
+  .web .marca img { width: 84px; }
+  .web .navegacion { display: flex; }
+  .cabecera-barra .idiomas { display: flex; }
+  .web .boton-menu { display: none; }
+  .menu { display: none; }
+  .web .titulo-seccion { font-size: 48px; }
+  .web .capitulo { font-size: 25px; }
+  .web .parte { font-size: 38px; margin: 4px 0 26px; }
+  .pie-columnas { grid-template-columns: 1.1fr 1.4fr; gap: 60px; }
+  .pie { padding: 72px 0 60px; }
+  .pases { gap: 22px; }
+  .web .flecha { display: inline-flex; margin: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .punto::after { transition: none; }
+}
+
+/* ----- Colores de «Gael y los que se quedan» ----- */
+.web {
+  --num: #7A4E14;
+  --menu: #1E3818;
+  --foco: #98631B;
+  --raya: rgba(32, 40, 28, .22);
+  --boton: #2D5124;
+  --boton-t: #F6F4F2;
+  --aviso: #2D5124;
+  --aviso-t: #F6F4F2;
+}
+.pagina { background: #F3F1F0; color: #20281C; }
+
+/* ----- Entrada: las raíces ----- */
+.inicio { position: relative; padding-bottom: 64px; }
+.cabecera {
+  background: #1E3818;
+  color: #F3F1F0;
+  --foco: #F3F1F0;
+  --raya: rgba(243, 241, 240, .25);
+  --aviso: #F3F1F0;
+  --aviso-t: #20281C;
+}
+.raices {
+  position: absolute;
+  left: 50%;
+  top: 67px;
+  width: 780px;
+  height: auto;
+  max-width: none;
+  margin-left: -390px;
+}
+.presentacion { position: relative; z-index: 2; text-align: center; padding-top: 274px; }
+.web .nombre { font-size: 22px; color: #7A4E14; }
+.web .libro-titulo { margin-top: 8px; }
+.logo { width: min(296px, 78vw); height: auto; margin-inline: auto; }
+.libro-titulo span {
+  display: block;
+  font-family: Cinzel, 'EB Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: min(27px, 7.3vw);
+  line-height: 1.2;
+  color: #2D5124;
+  margin-top: 10px;
+}
+.web .gancho { font-size: 25px; line-height: 1.2; margin: 24px auto 22px; max-width: 15em; }
+.presentacion .botones { justify-content: center; }
+.cuando { margin-top: 16px; font-size: 18px; text-wrap: balance; }
+.cuerpo { position: relative; }
+
+/* ----- La cuerda de noventa nudos ----- */
+.cuerda { position: absolute; z-index: 4; left: 7px; top: 0; bottom: -60px; width: 12px; pointer-events: none; }
+.cuerda b {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: repeating-linear-gradient(118deg, #8F6328 0, #8F6328 2px, #CBA05A 2px, #CBA05A 4px);
+}
+.nudo {
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 13px;
+  margin: -6px 0 0 -5px;
+  border-radius: 50%;
+  background: #A87632;
+  box-shadow: inset 1.5px 1.5px 0 #DDBA80, inset -1.5px -2px 0 #75491A;
+  transform: rotate(-16deg);
+  transition: transform .6s ease, opacity .6s ease;
+}
+.nudo[data-suelto] { transform: rotate(0) scale(.34, .6); opacity: .4; }
+.cuerpo .ancho { width: calc(100% - 58px); margin-left: 34px; }
+
+/* ----- Sinopsis y fragmento ----- */
+.sinopsis { padding: 26px 0 74px; }
+.sinopsis .titulo-seccion, .zona-lectura .titulo-seccion, .comprar .titulo-seccion {
+  color: #2D5124;
+  margin-bottom: 18px;
+}
+.texto p+p { margin-top: 1.05em; }
+.verde {
+  position: relative;
+  margin: 34px 0;
+  background: #2D5124;
+  color: #F3F1F0;
+  padding: 56px 0 60px;
+  --foco: #F3F1F0;
+}
+.verde>.ola { position: absolute; left: 0; width: 100%; height: 44px; }
+.ola:first-child { top: -43px; }
+.ola:nth-child(2) { bottom: -43px; }
+.web .cierre { font-size: 39px; line-height: 1.1; max-width: 12.5em; }
+.verde p+p { margin-top: 26px; max-width: 34em; color: #E4EBDD; }
+.zona-lectura { padding: 76px 0; }
+.web .parte { color: #2D5124; }
+.pagina[data-modo=velada] { --num: #F3DCB0; }
+.web .pagina[data-modo=velada] .parte { color: #F6F1E6; }
+.lectura { font-size: 20px; line-height: 1.66; max-width: 34em; }
+.lectura p+p { margin-top: .95em; }
+.resto { margin-top: .95em; }
+.lectura .botones { margin-top: 28px; }
+
+/* ----- Tarjetas que se apilan ----- */
+.quien-se-queda { padding: 0 0 84px; }
+.quien-se-queda .titulo-seccion { color: #2D5124; margin-bottom: 22px; }
+.pila { display: grid; gap: 22px; grid-auto-rows: 1fr; }
+.tarjeta {
+  --t: 0;
+  position: sticky;
+  top: 14px;
+  overflow: hidden;
+  min-height: 432px;
+  padding: 32px 26px 200px;
+  border-radius: 28px;
+  border: 1.5px solid var(--canto);
+  box-shadow: 0 -10px 34px -18px rgba(20, 24, 14, .55);
+  transform: scale(calc(1 - .06*var(--t)));
+  transform-origin: 50% 0;
+}
+.tarjeta:nth-child(2) { top: 28px; }
+.tarjeta:nth-child(3) { top: 42px; }
+.web .tarjeta-titulo { position: relative; font-size: 33px; line-height: 1.06; max-width: 9.5em; }
+.tarjeta blockquote {
+  position: relative;
+  margin-top: 16px;
+  font-size: 21px;
+  line-height: 1.4;
+  max-width: 21em;
+  text-wrap: balance;
+}
+.irse { --canto: #E0A98E; color: #3B1D14; background: linear-gradient(#FBEBDB 0, #F6D6BD 46%, #EBB196 72%); }
+.espera { --canto: #3C5C8F; color: #F1EEE6; background: linear-gradient(#0A1936 0, #123258 62%, #2C5585 100%); }
+.queda { --canto: #A9C196; color: #20331A; background: linear-gradient(#FAF9F5 0, #E9F0DF 70%); }
+.escena { position: absolute; left: 0; bottom: 0; width: 100%; height: 176px; }
+.tarjeta img { position: absolute; right: -46px; bottom: -262px; width: 400px; height: auto; max-width: none; }
+
+/* ----- Compra ----- */
+.comprar { padding: 0 0 76px; }
+.comprar-columnas { display: grid; gap: 34px; }
+.comprar-portada { width: min(236px, 72%); margin: 0 auto; }
+.formatos { border-top: 1px solid var(--raya); }
+.formatos li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--raya);
+}
+.formatos b { display: block; font-size: 25px; }
+.formatos span { font-size: 18px; line-height: 1.35; }
+.pregunta {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 36px;
+  padding: 24px 22px 26px;
+  border: 1.5px solid #A9C196;
+  border-radius: 28px;
+  background: #F9F8F5;
+}
+.pregunta p { line-height: 1.5; }
+.web .titulo-menor { font-size: 25px; margin-bottom: 8px; }
+.pregunta .titulo-menor { color: #2D5124; }
+
+/* ----- El autor y la copa ----- */
+.autor { display: grid; gap: 26px; padding-bottom: 64px; }
+.autor-foto { width: min(230px, 70%); height: auto; margin: 16px 0 14px 16px; }
+.autor .titulo-seccion { margin-bottom: 12px; color: #2D5124; }
+.final { position: relative; height: 430px; overflow: hidden; }
+.final img {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 820px;
+  height: auto;
+  max-width: none;
+  margin-left: -410px;
+}
+.pie {
+  background: #1E3818;
+  color: #F3F1F0;
+  --raya: rgba(243, 241, 240, .25);
+  --foco: #F3F1F0;
+  --aviso: #F3F1F0;
+  --aviso-t: #20281C;
+}
+
+/* ----- Modo Velada ----- */
+.barra-velada { display: none; }
+.pagina[data-modo=velada] .solo-pagina, .pagina[data-modo=velada] .cabecera, .pagina[data-modo=velada] .pie {
+  display: none;
+}
+.pagina[data-modo=velada] {
+  background: #071329;
+  color: #EDE6D6;
+  --foco: #F3DCB0;
+  --boton: #F3DCB0;
+  --boton-t: #0B1630;
+}
+.pagina[data-modo=velada] .zona-lectura {
+  padding: 0 0 90px;
+  background: linear-gradient(rgba(7, 19, 41, .58), rgba(7, 19, 41, .58)), url(assets/estrellas.webp) 50% 0/1200px auto;
+}
+.pagina[data-modo=velada] .ancho { width: calc(100% - 48px); margin-inline: auto; }
+.pagina[data-modo=velada] .lectura { margin-inline: auto; }
+.pagina[data-modo=velada] .titulo-seccion { display: none; }
+.pagina[data-modo=velada] { overflow: visible; }
+.pagina[data-modo=velada] .barra-velada {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 68px;
+  margin: 0 0 30px;
+  width: 100%;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgb(7, 19, 41);
+}
+.barra-velada p { margin-right: auto; font-size: 21px; color: #F3DCB0; }
+.web .barra-velada button {
+  min-width: 48px;
+  min-height: 48px;
+  border: 1.5px solid rgba(243, 220, 176, .55);
+  border-radius: 4px;
+  background: none;
+  font-size: 19px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+/* ----- Tarjetas en pantallas medianas ----- */
+@media (min-width: 560px) {
+  .tarjeta { --e: .8; }
+  .escena { left: auto; right: 0; width: calc(680px*var(--e)); height: calc(300px*var(--e)); }
+  .irse {
+    background: linear-gradient(to top, #8C4C4E calc(96px*var(--e)), #A9635C calc(96px*var(--e) + .5px), #A9635C calc(172px*var(--e)), rgba(169, 99, 92, 0) calc(172px*var(--e) + .5px)), linear-gradient(#FBEBDB 0, #F6D6BD 40%, #EFBD9F 62%);
+  }
+  .espera {
+    background: linear-gradient(to top, #050E20 calc(38px*var(--e)), #0A1A36 calc(38px*var(--e) + .5px), #0A1A36 calc(74px*var(--e)), rgba(10, 26, 54, 0) calc(74px*var(--e) + .5px)), linear-gradient(#0A1936 0, #123258 62%, #2C5585 100%);
+  }
+  .tarjeta { padding-bottom: 236px; }
+  .tarjeta img { right: 8px; bottom: -304px; width: 470px; }
+}
+
+/* ----- Ordenador ----- */
+@media (min-width: 900px) {
+  .inicio { padding-bottom: 96px; }
+  .raices { width: 1200px; margin-left: -600px; top: 83px; }
+  .presentacion { padding-top: 408px; }
+  .web .nombre { font-size: 29px; }
+  .logo { width: 410px; }
+  .libro-titulo span { font-size: 38px; margin-top: 14px; }
+  .web .gancho { font-size: 31px; margin: 22px auto 22px; max-width: none; }
+  .cuerda { left: max(26px, calc(50% - 600px)); }
+  .cuerpo .ancho { width: min(1010px, 100% - 200px); margin-left: max(130px, calc(50% - 505px)); }
+  .sinopsis { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding: 30px 0 120px; }
+  .texto { font-size: 23px; line-height: 1.6; max-width: 31em; }
+  .verde { margin: 60px 0; padding: 84px 0 88px; }
+  .verde>.ola { height: 80px; }
+  .ola:first-child { top: -79px; }
+  .ola:nth-child(2) { bottom: -79px; }
+  .web .cierre { font-size: 66px; }
+  .verde p+p { font-size: 22px; margin-top: 34px; }
+  .zona-lectura { padding: 120px 0; }
+  .dos-columnas { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0 48px; }
+  .web .sinopsis>.titulo-seccion, .web .dos-columnas>.titulo-seccion { font-size: 42px; }
+  .lectura { font-size: 22px; }
+  .quien-se-queda { padding-bottom: 130px; }
+  .web .quien-se-queda>.titulo-seccion { font-size: 42px; margin-bottom: 30px; }
+  .pila { gap: 34px; }
+  .tarjeta { min-height: 500px; padding: 54px 56px; top: 36px; }
+  .web .queda blockquote { max-width: 14em; }
+  .tarjeta:nth-child(2) { top: 54px; }
+  .tarjeta:nth-child(3) { top: 72px; }
+  .web .tarjeta-titulo { font-size: 54px; max-width: 8.6em; }
+  .tarjeta blockquote { font-size: 25px; margin-top: 22px; max-width: 19em; }
+  .tarjeta { --e: 1; }
+  .tarjeta img { left: 424px; right: auto; bottom: auto; top: 44px; width: clamp(420px, 100vw - 610px, 600px); }
+  .comprar { padding-bottom: 120px; }
+  .comprar-columnas { grid-template-columns: 320px minmax(0, 1fr); gap: 72px; align-items: start; }
+  .comprar-portada { width: 100%; }
+  .autor { grid-template-columns: 320px minmax(0, 1fr); gap: 72px; align-items: center; padding-bottom: 110px; }
+  .autor-foto { width: 290px; margin: 16px 0 16px 16px; }
+  .autor p { max-width: 31em; }
+  .final { height: 842px; }
+  .final img { width: max(1440px, 100vw); left: 50%; margin-left: 0; transform: translateX(-50%); }
+  .pagina[data-modo=velada] .dos-columnas { display: block; }
+}
+@media (min-width: 1024px) {
+  .web .boton-velada { display: none; }
+}
+@media (max-height: 520px) {
+  .web .tarjeta { position: relative; top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nudo { transition: none; }
+  .web .tarjeta { position: relative; top: 0; transform: none; }
+}
+
+/* ----- Detalles ----- */
+.junto { white-space: nowrap; }
+.derechos { margin-top: 14px; }
+.pagina[data-modo=velada] .lectura .botones { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+<noscript><style>#menu[hidden], #resto[hidden] { display: block !important } #boton-menu, #seguir, #velar, #compartir, .idiomas, .controles, .guia, .elegir-libro { display: none !important }</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://arrudavanderley.com/gaelylosquesequedan#libro",
+  "url": "https://arrudavanderley.com/gaelylosquesequedan",
+  "name": "Gael y los que se quedan",
+  "author": {
+    "@type": "Person",
+    "@id": "https://arrudavanderley.com/#autor",
+    "name": "Arruda Van der Ley",
+    "url": "https://arrudavanderley.com/",
+    "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "ISNI",
+      "value": "0000 0005 3060 7185",
+      "url": "https://isni.org/isni/0000000530607185"
+    },
+    "sameAs": [
+      "https://isni.org/isni/0000000530607185",
+      "https://www.amazon.com/author/arrudavanderley"
+    ]
+  },
+  "inLanguage": "es",
+  "genre": [
+    "Realismo mágico",
+    "Fantasía"
+  ],
+  "description": "“Gael y los que se quedan” es una novela de realismo mágico y fantasía para quienes tuvieron que irse, siguen esperando o deciden quedarse. Una historia sobre el hogar, la memoria y los lazos que nos salvan.",
+  "image": "https://arrudavanderley.com/assets/portada-gaelylosquesequedan.webp",
+  "datePublished": "2027-01",
+  "workExample": [
+    {
+      "@type": "Book",
+      "@id": "https://arrudavanderley.com/gaelylosquesequedan#ebook",
+      "name": "Gael y los que se quedan - Ebook",
+      "bookFormat": "https://schema.org/EBook",
+      "inLanguage": "es",
+      "isbn": "978-6502617236",
+      "datePublished": "2027-01",
+      "url": "https://arrudavanderley.com/gaelylosquesequedan",
+      "potentialAction": {
+        "@type": "ReadAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://amazon.com/author/arrudavanderley",
+          "actionPlatform": [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/AndroidPlatform",
+            "https://schema.org/IOSPlatform"
+          ]
+        },
+        "expectsAcceptanceOf": {
+          "@type": "Offer",
+          "category": "purchase",
+          "url": "https://amazon.com/author/arrudavanderley"
+        }
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="web">
+<div class="pagina" data-modo="pagina">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="cabecera" id="cabecera" data-abierto="no">
+    <header class="cabecera-barra ancho">
+      <a class="marca" href="index.html" aria-label="Arruda Van der Ley, inicio">
+        <img src="assets/marca-autor.webp" alt="" width="300" height="110">
+      </a>
+      <nav class="navegacion letra-titulo" aria-label="Principal">
+        <a href="gael.html">Gael</a>
+        <a href="gaelylosquesequedan.html" aria-current="page">Los que se quedan</a>
+        <a href="universogael.html">Universo Gael</a>
+        <a href="#autor">El autor</a>
+      </nav>
+      <button class="boton-menu letra-titulo" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    </header>
+    <div class="menu ancho" id="menu" hidden>
+      <nav class="letra-titulo" aria-label="Menú">
+        <a href="gael.html">Gael</a>
+        <a href="gaelylosquesequedan.html" aria-current="page">Los que se quedan</a>
+        <a href="universogael.html">Universo Gael</a>
+        <a href="#autor">El autor</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+    <div class="ancho" id="aviso-idioma" hidden><p class="aviso"></p></div>
+  </div>
+  <main id="contenido" tabindex="-1">
+
+    <!-- Entrada -->
+    <section class="inicio solo-pagina">
+      <img class="raices" src="assets/raices.webp" alt="" width="1800" height="600" srcset="assets/raices-1300.webp 1300w, assets/raices.webp 1800w" sizes="(max-width: 899px) 480px, 1200px" fetchpriority="high">
+      <div class="presentacion ancho">
+        <p class="nombre letra-titulo">Arruda Van der Ley</p>
+        <h1 class="libro-titulo letra-titulo">
+          <img class="logo" src="assets/logo-gael.webp" alt="Gael" width="1040" height="331" fetchpriority="high">
+          <span>Y Los Que Se Quedan</span>
+        </h1>
+        <p class="gancho letra-titulo">Cada atardecer, el mundo pasa lista.</p>
+        <div class="botones">
+          <a class="boton" href="https://amazon.com/author/arrudavanderley" target="_blank" rel="noopener noreferrer">Comprar</a>
+          <a class="boton boton-claro" href="#fragmento">Leer un fragmento</a>
+        </div>
+        <p class="cuando">Ebook en español. Publicado en enero de&nbsp;2027.</p>
+      </div>
+    </section>
+    <div class="cuerpo">
+      <div class="cuerda solo-pagina" aria-hidden="true"><b></b></div>
+
+      <!-- Sinopsis -->
+      <section class="sinopsis ancho solo-pagina" id="sinopsis">
+        <h2 class="titulo-seccion letra-titulo">Sinopsis</h2>
+        <div class="texto">
+          <p>Es una pregunta que cruza el mar, roza los tejados y se posa en los árboles. ¿Quién se queda? Pocos la oyen. Todo lo que tiene raíz contesta.</p>
+          <p>Pero cada vez faltan más voces. Primero calló un lago. Después, un bosque. Una tarde, el roble de una plaza, delante de todo un pueblo.</p>
+          <p>En los huertos de los que huyeron de la guerra, nada da fruto. Las raíces tiran todas hacia el mismo lado, como si algo las llamara.</p>
+          <p>Gael sabe escuchar. Ahora tendrá que aprender a contestar. Ata noventa nudos en una cuerda, uno por cada amanecer que le queda antes de la asamblea que lo decidirá todo, y sale en busca de respuestas.</p>
+          <p>Donde se acaban los mapas, hay alguien que lleva demasiado tiempo llamando. La abuela de Gael decía que para contestar basta con una palabra. Es tan pequeña que cabe en el pico de un pájaro y tan grande que puede sostener el mundo.</p>
+        </div>
+      </section>
+
+      <!-- Franja verde -->
+      <section class="verde solo-pagina">
+        <svg class="ola" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C230 2 450 2 700 32C960 62 1200 58 1440 22V80H0Z" fill="#2D5124"></path></svg>
+        <svg class="ola" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V40C1200 74 960 76 700 48C450 20 220 22 0 58Z" fill="#2D5124"></path></svg>
+        <div class="ancho">
+          <p class="cierre letra-titulo">Nadie se va del todo mientras alguien conteste por él.</p>
+          <p>“Gael y los que se quedan” es una novela de realismo mágico y fantasía para quienes tuvieron que irse, siguen esperando o deciden quedarse. Una historia sobre el hogar, la memoria y los lazos que nos salvan.</p>
+        </div>
+      </section>
+
+      <!-- El fragmento -->
+      <section class="zona-lectura" id="fragmento">
+        <div class="barra-velada ancho" role="group" aria-label="Modo Velada">
+          <p class="letra-titulo">Modo Velada</p>
+          <button class="letra-titulo" id="letra-menos" type="button" aria-label="Letra más pequeña">A−</button>
+          <button class="letra-titulo" id="letra-mas" type="button" aria-label="Letra más grande">A+</button>
+          <button class="letra-titulo" id="cerrar-velada" type="button">Cerrar</button>
+        </div>
+        <div class="ancho dos-columnas">
+          <h2 class="titulo-seccion letra-titulo">Un fragmento</h2>
+          <div class="lectura">
+            <div class="muestra" lang="es">
+              <p class="capitulo letra-titulo">Capítulo 1</p>
+              <h3 class="parte letra-titulo">I. Tierra Nueva</h3>
+              <p>Entonces oyó el ruido.</p>
+              <p>Un raspar de uñas contra la piedra, cerca de los cubos de basura del almacén. Gael escuchó. Volvió a oírlo. Demasiado pesado para ser una rata. Demasiado torpe.</p>
+              <p>Se levantó con el pan bajo el brazo y rodeó la esquina.</p>
+              <p>El perro estaba pegado a la pared, entre dos cubos. Tenía el cuerpo encogido. Intentaba ocupar el menor espacio posible del mundo. Era de un color indefinido, entre tierra y ceniza. El pelo se le apelmazaba en algunas zonas. En otras, no tenía pelo. Una de las orejas le colgaba torcida, mal curada. Las costillas se le marcaban bajo la piel con una claridad que a Gael le dolió mirar.</p>
+              <p>El animal levantó la cabeza al verlo y se encogió más. No gruñó. No ladró. Solo esperó. Tenía los ojos fijos en Gael. El cuerpo entero parecía listo para salir corriendo en cualquier dirección menos hacia él.</p>
+              <p>Gael no se movió.</p>
+              <p>Esperó también, de pie, a una distancia que le pareció prudente. El perro esperó con él. Pasó así un buen rato, los dos quietos, midiéndose.</p>
+              <p>—No voy a hacerte nada —dijo Gael, en voz baja.</p>
+              <p>Se agachó, despacio, hasta quedar sentado en el suelo. Sacó el pan de Denar de debajo del brazo y arrancó un trozo pequeño. Lo dejó a mitad de camino entre los dos.</p>
+              <div class="resto" id="resto" hidden>
+                <p>El perro no se movió. Miraba el pan. Miraba a Gael. Miraba otra vez el pan.</p>
+                <p>Cuando por fin se acercó, lo hizo arrastrando el cuerpo más que caminando. Tenía una pata trasera que no apoyaba del todo. Cogió el trozo de pan de un bocado rápido. Retrocedió enseguida a su rincón entre los cubos y esperó el castigo.</p>
+                <p>No llegó ningún castigo.</p>
+                <p>Gael arrancó otro trozo. Esta vez lo dejó un poco más cerca de sí mismo. El perro tardó menos en acercarse.</p>
+                <p>Así, trozo a trozo, todo el pan de Denar terminó en el estómago de un perro callejero. A Gael no le importó.</p>
+                <p>Cuando ya no quedaba ni una miga, el perro se tumbó donde estaba. A menos de un paso de Gael. No se decidía a acercarse del todo, ni a volver a su rincón. Tenía una herida abierta en el costado. Ya no sangraba, pero tampoco tenía buen aspecto. Alguien, o algo, le había hecho eso hacía pocos días.</p>
+                <p>—¿Quién te ha dejado así? —murmuró Gael.</p>
+                <p>El perro no contestó, claro. Pero apoyó el hocico contra la mano abierta de Gael, con mucho cuidado.</p>
+                <p>Gael dejó de respirar.</p>
+                <p>Le tocó la cabeza con dos dedos, muy despacio. El perro no se apartó.</p>
+                <p>Al anochecer, Gael fue a casa de su madre con un perro escuálido pegado a la pierna. El perro cojeaba. Se detenía cada pocos pasos a mirar atrás. No terminaba de creerse que pudiera seguirlo.</p>
+                <p>Antes de entrar, Gael se agachó junto a él.</p>
+                <p>—¿Qué nombre te pongo, pequeño guerrero?</p>
+                <p>El perro ladeó la cabeza. La oreja torcida le cayó sobre un ojo.</p>
+                <p>Gael sonrió. Ya habría tiempo para eso.</p>
+              </div>
+            </div>
+            <div class="botones">
+              <button class="boton" id="seguir" type="button" aria-expanded="false" aria-controls="resto">Seguir leyendo</button>
+              <button class="boton boton-claro boton-velada" id="velar" type="button">Modo Velada</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tres tarjetas que se apilan, con frases del capítulo 13 -->
+      <section class="quien-se-queda ancho solo-pagina" aria-labelledby="quien">
+        <h2 class="titulo-seccion letra-titulo" id="quien">¿Quién se queda?</h2>
+        <div class="pila">
+          <article class="tarjeta irse">
+            <svg class="escena" viewBox="0 0 680 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+              <circle cx="500" cy="128" r="66" fill="#FFF0D6"></circle>
+              <path d="M0 128H680V300H0Z" fill="#A9635C"></path>
+              <path d="M0 204C130 204 250 214 390 203C500 194 600 208 680 199V300H0Z" fill="#8C4C4E"></path>
+              <path d="M444 143H556M462 160H538M436 178H532M470 197H566M456 218H520" stroke="#F8D9B4" stroke-width="5" stroke-linecap="round" fill="none"></path>
+              <path d="M206 170C218 190 236 196 262 196C288 196 306 190 318 170C296 177 228 177 206 170Z" fill="#4A2126"></path>
+              <path d="M262 174V112" stroke="#4A2126" stroke-width="4" stroke-linecap="round"></path>
+              <path d="M267 114C292 126 300 146 297 164H267Z" fill="#6E343A"></path>
+            </svg>
+            <h3 class="tarjeta-titulo letra-titulo">Para quienes tuvieron que irse</h3>
+            <blockquote>“Toda mi vida creí que había que elegir entre irse y quedarse. Llevo la tarde entera mirando el mar. Se&nbsp;va, vuelve, y sigue&nbsp;aquí.”</blockquote>
+          </article>
+          <article class="tarjeta espera">
+            <svg class="escena" viewBox="0 0 680 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+              <g fill="#F6EBD2">
+                <circle cx="282" cy="64" r="2.4"></circle>
+                <circle cx="352" cy="124" r="1.8"></circle>
+                <circle cx="322" cy="22" r="2.2"></circle>
+                <circle cx="398" cy="92" r="1.7"></circle>
+                <circle cx="606" cy="46" r="2.6"></circle>
+                <circle cx="560" cy="10" r="1.7"></circle>
+              </g>
+              <path d="M0 226C120 226 250 168 440 190C540 206 620 200 680 184V300H0Z" fill="#0A1A36"></path>
+              <defs>
+                <radialGradient id="luzcasa">
+                  <stop offset="0" stop-color="#FFD893" stop-opacity=".42"></stop>
+                  <stop offset="1" stop-color="#FFD893" stop-opacity="0"></stop>
+                </radialGradient>
+              </defs>
+              <circle cx="500" cy="160" r="104" fill="url(#luzcasa)"></circle>
+              <path d="M462 202V142L500 112L538 142V202Z" fill="#050E20"></path>
+              <path d="M526 134V108H534V141Z" fill="#050E20"></path>
+              <rect x="489" y="146" width="22" height="26" rx="2" fill="#FFD893"></rect>
+              <path d="M500 146V172M489 159H511" stroke="#050E20" stroke-width="2.4"></path>
+              <path d="M0 262C130 262 300 232 470 244C560 250 630 240 680 230V300H0Z" fill="#050E20"></path>
+            </svg>
+            <h3 class="tarjeta-titulo letra-titulo">Para quienes siguen esperando</h3>
+            <blockquote>“Lo que me asusta de noche lo dejo llegar a la mañana.”</blockquote>
+          </article>
+          <article class="tarjeta queda">
+            <img src="assets/roble.webp" alt="" width="1300" height="1495" srcset="assets/roble-960.webp 960w, assets/roble.webp 1300w" sizes="(max-width: 899px) 380px, 600px" loading="lazy" decoding="async">
+            <h3 class="tarjeta-titulo letra-titulo">Para quienes deciden quedarse</h3>
+            <blockquote>“La puerta se abría hacia mí. Tuve que dar un paso atrás. Desde entonces amo así, un paso más atrás y quedándome.”</blockquote>
+          </article>
+        </div>
+      </section>
+
+      <!-- Compra -->
+      <section class="comprar ancho solo-pagina" id="comprar">
+        <h2 class="titulo-seccion letra-titulo">Consigue tu ejemplar</h2>
+        <div class="comprar-columnas">
+          <div class="comprar-portada">
+            <img class="portada-blanca" src="assets/portada-gaelylosquesequedan.webp" alt="Portada de Gael y los que se quedan, con las raíces de un roble arriba y su copa abajo" width="720" height="1080" loading="lazy" decoding="async">
+          </div>
+          <div>
+            <ul class="formatos">
+              <li>
+                <div>
+                  <b class="letra-titulo">Ebook</b>
+                  <span>En español. Publicado en enero de&nbsp;2027. <span class="junto">ISBN 978-65-02-61723-6.</span></span>
+                </div>
+                <a class="boton" href="https://amazon.com/author/arrudavanderley" target="_blank" rel="noopener noreferrer">Comprar</a>
+              </li>
+              <li><div><b class="letra-titulo">En papel</b><span>Tapa blanda y tapa dura, más adelante.</span></div></li>
+            </ul>
+            <div class="pregunta">
+              <img class="portada" src="assets/portada-gael.webp" alt="Portada de Gael, de Arruda Van der Ley" width="700" height="1092" loading="lazy" decoding="async">
+              <div>
+                <h3 class="titulo-menor letra-titulo">¿Puedo leerlo sin conocer “Gael”?</h3>
+                <p>Sí. Es una historia completa y se entiende por sí sola. Si prefieres empezar por el principio, la primera novela es <a href="gael.html">“Gael”</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- El autor -->
+      <section class="autor ancho solo-pagina" id="autor">
+        <img class="autor-foto foto-redonda" src="assets/autor.jpg" alt="Retrato de Arruda Van der Ley" width="720" height="720" loading="lazy" decoding="async">
+        <div>
+          <h2 class="titulo-seccion letra-titulo">Sobre el autor</h2>
+          <p>Arruda Van der Ley (Brasil, 1990) es escritor y educador social. Su primera novela, “Gael”, se publicó en 2026 y puede leerse en seis idiomas. Escribe en la playa, con el mar delante y un perro al lado, igual que Gael en la carta que cierra este libro. Ahora vuelve para contar la historia de los que se quedan.</p>
+        </div>
+      </section>
+    </div>
+    <div class="final solo-pagina">
+      <img src="assets/copa.webp" alt="La copa de un roble" width="1900" height="1188" srcset="assets/copa-1300.webp 1300w, assets/copa.webp 1900w" sizes="(max-width: 899px) 480px, 100vw" loading="lazy" decoding="async">
+    </div>
+  </main>
+  <footer class="pie">
+    <div class="ancho pie-columnas">
+      <div>
+        <img class="pie-marca" src="assets/marca-autor.webp" alt="Marca de autor de Arruda Van der Ley" width="300" height="110">
+        <button class="compartir letra-titulo" id="compartir" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 10.7L15.7 6.5M8.3 13.3L15.7 17.5"></path><circle cx="6" cy="12" r="2.8"></circle><circle cx="18" cy="5.2" r="2.8"></circle><circle cx="18" cy="18.8" r="2.8"></circle></svg>Compartir esta página</button>
+        <p class="aviso" id="compartir-aviso" role="status" hidden></p>
+      </div>
+      <div>
+        <ul class="letra-titulo">
+          <li><a href="gael.html">Gael</a></li>
+          <li><a href="gaelylosquesequedan.html">Los que se quedan</a></li>
+          <li><a href="universogael.html">Universo Gael</a></li>
+          <li><a href="aventurasintrospectivas.html">Aventuras Introspectivas</a></li>
+          <li><a href="robot-literario.html">Robot Literario</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="accesibilidad.html">Accesibilidad</a></li>
+        </ul>
+        <p class="derechos">© 2026<span id="anio"></span> Arruda Van der Ley. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+// ===== Menú del teléfono =====
+const cabecera = document.getElementById('cabecera');
+const botonMenu = document.getElementById('boton-menu');
+const menu = document.getElementById('menu');
+
+function ponerMenu(abierto) {
+  menu.hidden = !abierto;
+  cabecera.dataset.abierto = abierto ? 'si' : 'no';
+  botonMenu.setAttribute('aria-expanded', abierto);
+  if (abierto) botonMenu.textContent = 'Cerrar'; else botonMenu.textContent = 'Menú';
+}
+botonMenu.addEventListener('click', () => ponerMenu(menu.hidden));
+menu.addEventListener('click', e => { if (e.target.closest('a')) ponerMenu(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !menu.hidden) { ponerMenu(false); botonMenu.focus(); }
+});
+window.addEventListener('resize', () => { if (window.innerWidth >= 900 && !menu.hidden) ponerMenu(false); });
+
+
+// ===== Compartir =====
+const avisoCompartir = document.getElementById('compartir-aviso');
+document.getElementById('compartir').addEventListener('click', async () => {
+  const direccion = document.querySelector('link[rel="canonical"]').href;
+  if (navigator.share) {
+    try { await navigator.share({ title: document.title, url: direccion }); } catch (e) {}
+    return;
+  }
+  avisoCompartir.hidden = false;
+  try {
+    await navigator.clipboard.writeText(direccion);
+    avisoCompartir.textContent = 'Enlace copiado';
+  } catch (e) {
+    avisoCompartir.textContent = direccion;
+  }
+  setTimeout(() => { avisoCompartir.hidden = true; }, 4000);
+});
+
+
+// ===== Año del pie =====
+const anio = new Date().getFullYear();
+if (anio > 2026) document.getElementById('anio').textContent = ' - ' + anio;
+
+// ===== Seguir leyendo y Modo Velada =====
+const pagina = document.querySelector('.pagina');
+const lectura = document.querySelector('.lectura');
+const resto = document.getElementById('resto');
+const botonSeguir = document.getElementById('seguir');
+const botonVelada = document.getElementById('velar');
+const colorDelNavegador = document.querySelector('meta[name="theme-color"]');
+const colorDeDia = colorDelNavegador.content;
+let estabaAbierto = false;
+let letra = 21;
+
+function mostrarResto(ver) {
+  resto.hidden = !ver;
+  botonSeguir.setAttribute('aria-expanded', ver);
+  if (ver) botonSeguir.textContent = 'Mostrar menos'; else botonSeguir.textContent = 'Seguir leyendo';
+}
+function irAlFragmento() {
+  document.documentElement.style.scrollBehavior = 'auto'; // sin animación
+  const y = document.getElementById('fragmento').getBoundingClientRect().top + window.scrollY;
+  window.scrollTo(0, y);
+  document.documentElement.style.scrollBehavior = '';
+}
+function ponerLetra(tamano) {
+  letra = Math.max(17, Math.min(29, tamano));
+  lectura.style.fontSize = letra + 'px';
+}
+function abrirVelada() {
+  estabaAbierto = !resto.hidden;
+  mostrarResto(true);
+  pagina.dataset.modo = 'velada';
+  document.documentElement.classList.add('velada');
+  colorDelNavegador.content = '#071329';
+  ponerLetra(letra);
+  irAlFragmento();
+  document.getElementById('cerrar-velada').focus({ preventScroll: true });
+}
+function cerrarVelada() {
+  pagina.dataset.modo = 'pagina';
+  document.documentElement.classList.remove('velada');
+  colorDelNavegador.content = colorDeDia;
+  lectura.style.fontSize = '';
+  mostrarResto(estabaAbierto);
+  irAlFragmento();
+  botonVelada.focus({ preventScroll: true });
+}
+botonSeguir.addEventListener('click', () => mostrarResto(resto.hidden));
+botonVelada.addEventListener('click', abrirVelada);
+document.getElementById('cerrar-velada').addEventListener('click', cerrarVelada);
+document.getElementById('letra-menos').addEventListener('click', () => ponerLetra(letra - 2));
+document.getElementById('letra-mas').addEventListener('click', () => ponerLetra(letra + 2));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pagina.dataset.modo === 'velada') cerrarVelada(); });
+
+// ===== La cuerda de noventa nudos y las tarjetas que se apilan =====
+const cuerda = document.querySelector('.cuerda');
+const tarjetas = [...document.querySelectorAll('.pila .tarjeta')];
+const nudos = Array.from({ length: 90 }, (_, i) => {
+  const nudo = document.createElement('i');
+  nudo.className = 'nudo';
+  nudo.style.top = ((i + 0.5) / 90 * 100).toFixed(2) + '%';
+  return cuerda.appendChild(nudo);
+});
+let sueltos = 0;
+
+function alBajar() {
+  const alto = window.innerHeight;
+  const donde = cuerda.getBoundingClientRect();
+  if (!donde.height) return; // en el Modo Velada la cuerda no se ve
+  // Los nudos se sueltan a medida que se lee
+  const n = Math.max(0, Math.min(90, Math.floor((alto * 0.45 - donde.top) / donde.height * 90)));
+  if (n !== sueltos) {
+    sueltos = n;
+    nudos.forEach((nudo, i) => nudo.toggleAttribute('data-suelto', i < n));
+  }
+  // La tarjeta de abajo se encoge un poco cuando la siguiente la cubre
+  tarjetas.forEach((t, i) => {
+    const siguiente = tarjetas[i + 1];
+    if (!siguiente) return;
+    const falta = siguiente.getBoundingClientRect().top - (parseFloat(getComputedStyle(siguiente).top) || 0);
+    t.style.setProperty('--t', Math.max(0, Math.min(1, 1 - falta / t.offsetHeight)).toFixed(3));
+  });
+}
+window.addEventListener('scroll', alBajar, { passive: true });
+window.addEventListener('resize', alBajar);
+alBajar();
+
+// ===== Aviso para quien navega en inglés o en portugués =====
+// Esta página está solo en español, igual que el libro.
+const avisos = {
+  en: 'This page is in Spanish, like the book.',
+  pt: 'Esta página está em espanhol, como o livro.'
+};
+let idiomaElegido = 'es';
+try { idiomaElegido = localStorage.getItem('gael-lang') || 'es'; } catch (e) {}
+if (avisos[idiomaElegido]) {
+  const aviso = document.getElementById('aviso-idioma');
+  aviso.lang = idiomaElegido;
+  aviso.firstElementChild.textContent = avisos[idiomaElegido];
+  aviso.hidden = false;
+}
+</script>
+</body>
+</html>

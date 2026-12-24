@@ -152,9 +152,6 @@ section.content h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:2rem;text-al
 /* PIE */
 footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0.85rem;border-top:1px solid rgba(201,163,95,0.12);margin-top:1.5rem;}
 .footer-mark{width:96px;height:auto;margin:0 auto 1.5rem;opacity:0.9;}
-.social-links{display:flex;gap:1.5rem;justify-content:center;margin-bottom:1.2rem;}
-.social-links a{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.3s ease;}
-.social-links a:hover{color:var(--gold-bright);}
 .footer-a11y{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(201,163,95,0.12);max-width:440px;margin-left:auto;margin-right:auto;}
 .footer-a11y p{font-size:0.75rem;line-height:1.6;}
 .footer-a11y a{font-size:0.75rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px;}
@@ -238,7 +235,7 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 </div>
 
 <nav id="nav">
-  <a href="index.html" data-i18n="back-link">&larr; Gael</a>
+  <a href="index.html" data-i18n="back-link">&larr; Inicio</a>
 </nav>
 
 <main id="contenido" tabindex="-1">
@@ -284,8 +281,6 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 
 <footer>
   <img src="assets/marca.webp" alt="Marca de autor de Arruda Van der Ley" class="footer-mark" width="288" height="288">
-  <div class="social-links"><a href="https://www.threads.com/@authorarrudavanderley" target="_blank" rel="noopener noreferrer">Threads</a></div>
-  <p data-i18n="footer-tagline">Sigue el viaje de Gael</p>
   <p style="margin-top:1rem;">© 2026<span id="copyright-range"></span> Arruda Van der Ley</p>
   <p data-i18n="footer-rights" style="margin-top:1rem;">Todos los derechos reservados.</p>
   <script>
@@ -322,7 +317,7 @@ revealEls.forEach(el=>io.observe(el));
 const translations = {
   es: {
     'skip-link':'Saltar al contenido',
-    'back-link':'\u2190 Gael',
+    'back-link':'\u2190 Inicio',
     'contact-h1':'Contacto',
     'contact-intro':'Si Gael te ha dejado algo \u2014una pregunta, una rese\u00f1a, un pensamiento que quieras compartir\u2014 este espacio es para ti.',
     'contact-label-name':'Nombre',
@@ -337,7 +332,6 @@ const translations = {
     'contact-success':'Gracias por escribir. Tu mensaje ha llegado \u2014 te responder\u00e9 en cuanto pueda.',
     'contact-error':'Algo no sali\u00f3 bien. Intenta de nuevo en un momento.',
     'contact-sending':'Enviando...',
-    'footer-tagline':'Sigue el viaje de Gael',
     'footer-a11y-text':'Esta p\u00e1gina ha sido dise\u00f1ada teniendo en cuenta principios de accesibilidad digital, buscando ofrecer una experiencia de navegaci\u00f3n clara, c\u00f3moda e inclusiva para todas las personas.',
     'footer-a11y-link':'Accesibilidad',
     'footer-contact-link':'Contacto',
@@ -346,7 +340,7 @@ const translations = {
   },
   en: {
     'skip-link':'Skip to content',
-    'back-link':'\u2190 Gael',
+    'back-link':'\u2190 Home',
     'contact-h1':'Contact',
     'contact-intro':"If Gael left something with you \u2014 a question, a review, a thought you'd like to share \u2014 this space is for you.",
     'contact-label-name':'Name',
@@ -361,7 +355,6 @@ const translations = {
     'contact-success':"Thank you for writing. Your message has arrived \u2014 I'll reply as soon as I can.",
     'contact-error':'Something went wrong. Please try again in a moment.',
     'contact-sending':'Sending...',
-    'footer-tagline':"Follow Gael's journey",
     'footer-a11y-text':'This page has been designed with digital accessibility principles in mind, aiming to offer a navigation experience that is clear, comfortable, and inclusive for everyone.',
     'footer-a11y-link':'Accessibility',
     'footer-contact-link':'Contact',
@@ -370,7 +363,7 @@ const translations = {
   },
   pt: {
     'skip-link':'Pular para o conte\u00fado',
-    'back-link':'\u2190 Gael',
+    'back-link':'\u2190 Início',
     'contact-h1':'Contato',
     'contact-intro':'Se Gael deixou algo em voc\u00ea \u2014uma pergunta, uma resenha, um pensamento que queira compartilhar\u2014 este espa\u00e7o \u00e9 para voc\u00ea.',
     'contact-label-name':'Nome',
@@ -385,7 +378,6 @@ const translations = {
     'contact-success':'Obrigado por escrever. Sua mensagem chegou \u2014 responderei assim que poss\u00edvel.',
     'contact-error':'Algo deu errado. Tente novamente em instantes.',
     'contact-sending':'Enviando...',
-    'footer-tagline':'Acompanhe a jornada de Gael',
     'footer-a11y-text':'Esta p\u00e1gina foi desenvolvida levando em conta princ\u00edpios de acessibilidade digital, buscando oferecer uma experi\u00eancia de navega\u00e7\u00e3o clara, confort\u00e1vel e inclusiva para todas as pessoas.',
     'footer-a11y-link':'Acessibilidade',
     'footer-contact-link':'Contato',

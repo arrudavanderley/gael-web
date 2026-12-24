@@ -152,9 +152,6 @@ section.content h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:2rem;text-al
 /* PIE */
 footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0.85rem;border-top:1px solid rgba(201,163,95,0.12);margin-top:1.5rem;}
 .footer-mark{width:96px;height:auto;margin:0 auto 1.5rem;opacity:0.9;}
-.social-links{display:flex;gap:1.5rem;justify-content:center;margin-bottom:1.2rem;}
-.social-links a{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.3s ease;}
-.social-links a:hover{color:var(--gold-bright);}
 .footer-a11y{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(201,163,95,0.12);max-width:440px;margin-left:auto;margin-right:auto;}
 .footer-a11y p{font-size:0.75rem;line-height:1.6;}
 .footer-a11y a{font-size:0.75rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px;}
@@ -244,7 +241,7 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 </div>
 
 <nav id="nav">
-  <a href="index.html" data-i18n="back-link">&larr; Gael</a>
+  <a href="index.html" data-i18n="back-link">&larr; Inicio</a>
 </nav>
 
 <main id="contenido" tabindex="-1">
@@ -291,8 +288,6 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 
 <footer>
   <img src="assets/marca.webp" alt="Marca de autor de Arruda Van der Ley" class="footer-mark" width="288" height="288">
-  <div class="social-links"><a href="https://www.threads.com/@authorarrudavanderley" target="_blank" rel="noopener noreferrer">Threads</a></div>
-  <p data-i18n="footer-tagline">Sigue el viaje de Gael</p>
   <p style="margin-top:1rem;">© 2026<span id="copyright-range"></span> Arruda Van der Ley</p>
   <p data-i18n="footer-rights" style="margin-top:1rem;">Todos los derechos reservados.</p>
   <script>
@@ -329,7 +324,7 @@ revealEls.forEach(el=>io.observe(el));
 const translations = {
   es: {
     'skip-link':'Saltar al contenido',
-    'back-link':'← Gael',
+    'back-link':'← Inicio',
     'a11y-h1':'Accesibilidad',
     'a11y-intro':'Una historia solo cumple su propósito cuando logra llegar a quien la busca. Por eso, al construir este sitio se han tenido en cuenta principios de accesibilidad digital, buscando ofrecer una experiencia cómoda, intuitiva e inclusiva para todas las personas.',
     'a11y-h2-1':'¿Qué se ha tenido en cuenta?',
@@ -352,7 +347,6 @@ const translations = {
     'a11y-contact':'Si en algún momento encuentras una barrera para acceder al contenido, o tienes alguna sugerencia, no dudes en contactar. Esto me ayuda a seguir cuidando este espacio.',
     'a11y-note':'Última revisión: diciembre de 2026. Los enlaces externos salen de este sitio y pueden tener sus propias condiciones de accesibilidad.',
     'a11y-contact-link':'CONTACTO',
-    'footer-tagline':'Sigue el viaje de Gael',
     'footer-a11y-text':'Esta página ha sido diseñada teniendo en cuenta principios de accesibilidad digital, buscando ofrecer una experiencia de navegación clara, cómoda e inclusiva para todas las personas.',
     'footer-a11y-link':'Accesibilidad',
     'footer-contact-link':'Contacto',
@@ -360,7 +354,7 @@ const translations = {
   },
   en: {
     'skip-link':'Skip to content',
-    'back-link':'← Gael',
+    'back-link':'← Home',
     'a11y-h1':'Accessibility',
     'a11y-intro':'A story only fulfills its purpose when it can reach the person looking for it. That is why, in building this site, digital accessibility principles have been kept in mind, aiming to offer an experience that is comfortable, intuitive, and inclusive for everyone.',
     'a11y-h2-1':'What has been kept in mind?',
@@ -383,7 +377,6 @@ const translations = {
     'a11y-contact':'If you ever run into a barrier accessing the content, or have a suggestion, feel free to get in touch. It helps me keep taking care of this space.',
     'a11y-note':'Last reviewed: December 2026. External links leave this site and may have their own accessibility conditions.',
     'a11y-contact-link':'CONTACT',
-    'footer-tagline':"Follow Gael's journey",
     'footer-a11y-text':'This page has been designed with digital accessibility principles in mind, aiming to offer a navigation experience that is clear, comfortable, and inclusive for everyone.',
     'footer-a11y-link':'Accessibility',
     'footer-contact-link':'Contact',
@@ -391,7 +384,7 @@ const translations = {
   },
   pt: {
     'skip-link':'Pular para o conteúdo',
-    'back-link':'← Gael',
+    'back-link':'← Início',
     'a11y-h1':'Acessibilidade',
     'a11y-intro':'Uma história só cumpre seu propósito quando consegue chegar até quem a procura. Por isso, ao construir este site, foram levados em conta princípios de acessibilidade digital, buscando oferecer uma experiência confortável, intuitiva e inclusiva para todas as pessoas.',
     'a11y-h2-1':'O que foi levado em conta?',
@@ -414,7 +407,6 @@ const translations = {
     'a11y-contact':'Se em algum momento você encontrar uma barreira para acessar o conteúdo, ou tiver alguma sugestão, não hesite em entrar em contato. Isso me ajuda a continuar cuidando deste espaço.',
     'a11y-note':'Última revisão: dezembro de 2026. Os links externos saem deste site e podem ter suas próprias condições de acessibilidade.',
     'a11y-contact-link':'CONTATO',
-    'footer-tagline':'Acompanhe a jornada de Gael',
     'footer-a11y-text':'Esta página foi desenvolvida levando em conta princípios de acessibilidade digital, buscando oferecer uma experiência de navegação clara, confortável e inclusiva para todas as pessoas.',
     'footer-a11y-link':'Acessibilidade',
     'footer-contact-link':'Contato',

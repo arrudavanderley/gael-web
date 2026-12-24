@@ -150,9 +150,6 @@ section.content h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:2rem;text-al
 /* PIE */
 footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0.85rem;border-top:1px solid rgba(201,163,95,0.12);margin-top:1.5rem;}
 .footer-mark{width:96px;height:auto;margin:0 auto 1.5rem;opacity:0.9;}
-.social-links{display:flex;gap:1.5rem;justify-content:center;margin-bottom:1.2rem;}
-.social-links a{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.3s ease;}
-.social-links a:hover{color:var(--gold-bright);}
 .footer-a11y{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(201,163,95,0.12);max-width:440px;margin-left:auto;margin-right:auto;}
 .footer-a11y p{font-size:0.75rem;line-height:1.6;}
 .footer-a11y a{font-size:0.75rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px;}
@@ -246,7 +243,7 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 <div class="share-toast" id="shareToast" data-i18n="share-copied" hidden>Enlace copiado</div>
 
 <nav id="nav">
-  <a href="index.html" data-i18n="back-link">&larr; Gael</a>
+  <a href="index.html" data-i18n="back-link">&larr; Inicio</a>
 </nav>
 
 <main id="contenido" tabindex="-1">
@@ -325,7 +322,7 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
   <div class="divider" aria-hidden="true"><svg viewBox="0 0 56 22"><circle cx="22" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="0.8"/><circle cx="33" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="0.8"/></svg></div>
 
   <div class="final-cta">
-    <a href="index.html#fragmento" class="final-cta-link" data-i18n="universo-cta-1">Las primeras páginas de Gael</a>
+    <a href="gael.html#fragmento" class="final-cta-link" data-i18n="universo-cta-1">Las primeras páginas de Gael</a>
     <br>
     <a href="aventurasintrospectivas.html" class="final-cta-link" data-i18n="universo-cta-2">Aventuras Introspectivas</a>
     <br>
@@ -336,8 +333,6 @@ footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0
 
 <footer>
   <img src="assets/marca.webp" alt="Marca de autor de Arruda Van der Ley" class="footer-mark" width="288" height="288">
-  <div class="social-links"><a href="https://www.threads.com/@authorarrudavanderley" target="_blank" rel="noopener noreferrer">Threads</a></div>
-  <p data-i18n="footer-tagline">Sigue el viaje de Gael</p>
   <p style="margin-top:1rem;">© 2026<span id="copyright-range"></span> Arruda Van der Ley</p>
   <p data-i18n="footer-rights" style="margin-top:1rem;">Todos los derechos reservados.</p>
   <script>
@@ -374,7 +369,7 @@ revealEls.forEach(el=>io.observe(el));
 const translations = {
   es: {
     'skip-link':'Saltar al contenido',
-    'back-link':'← Gael',
+    'back-link':'← Inicio',
     'universo-h1':'UNIVERSO GAEL',
     'universo-s1-h2':'Un viaje hacia el interior',
     'universo-s1-p1':'Gael nace como una reflexión sobre la búsqueda de aquello que nos define como seres humanos. A través de la fantasía y la introspección, la obra invita a mirar hacia dentro, a reconocer nuestras propias sombras y a comprender que el camino del conocimiento de uno mismo es también un camino hacia la compasión.',
@@ -417,14 +412,13 @@ const translations = {
     'universo-cta-1':'Las primeras páginas de Gael',
     'universo-cta-2':'Aventuras Introspectivas',
     'universo-cta-3':'Robot Literario',
-    'footer-tagline':'Sigue el viaje de Gael',
     'footer-a11y-text':'Esta página ha sido diseñada teniendo en cuenta principios de accesibilidad digital, buscando ofrecer una experiencia de navegación clara, cómoda e inclusiva para todas las personas.',
     'footer-a11y-link':'Accesibilidad',
     'footer-contact-link':'Contacto','footer-rights':'Todos los derechos reservados.','share-copied':'Enlace copiado'
   },
   en: {
     'skip-link':'Skip to content',
-    'back-link':'← Gael',
+    'back-link':'← Home',
     'universo-h1':'GAEL UNIVERSE',
     'universo-s1-h2':'A journey inward',
     'universo-s1-p1':'Gael was born as a reflection on the search for what defines us as human beings. Through fantasy and introspection, the novel invites us to look inward, to recognize our own shadows, and to understand that the path to knowing oneself is also a path toward compassion.',
@@ -467,14 +461,13 @@ const translations = {
     'universo-cta-1':'The first pages of Gael',
     'universo-cta-2':'Introspective Adventures',
     'universo-cta-3':'Literary Robot',
-    'footer-tagline':"Follow Gael's journey",
     'footer-a11y-text':'This page has been designed with digital accessibility principles in mind, aiming to offer a navigation experience that is clear, comfortable, and inclusive for everyone.',
     'footer-a11y-link':'Accessibility',
     'footer-contact-link':'Contact','footer-rights':'All rights reserved.','share-copied':'Link copied'
   },
   pt: {
     'skip-link':'Pular para o conteúdo',
-    'back-link':'← Gael',
+    'back-link':'← Início',
     'universo-h1':'UNIVERSO GAEL',
     'universo-s1-h2':'Uma viagem para dentro',
     'universo-s1-p1':'Gael nasce como uma reflexão sobre a busca daquilo que nos define como seres humanos. Através da fantasia e da introspecção, a obra convida a olhar para dentro, a reconhecer nossas próprias sombras e a compreender que o caminho do autoconhecimento é também um caminho rumo à compaixão.',
@@ -517,7 +510,6 @@ const translations = {
     'universo-cta-1':'As primeiras páginas de Gael',
     'universo-cta-2':'Aventuras Introspectivas',
     'universo-cta-3':'Robot Literario',
-    'footer-tagline':'Acompanhe a jornada de Gael',
     'footer-a11y-text':'Esta página foi desenvolvida levando em conta princípios de acessibilidade digital, buscando oferecer uma experiência de navegação clara, confortável e inclusiva para todas as pessoas.',
     'footer-a11y-link':'Acessibilidade',
     'footer-contact-link':'Contato','footer-rights':'Todos os direitos reservados.','share-copied':'Link copiado'
