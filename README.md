@@ -23,19 +23,19 @@ Este repo contiene el código fuente de la web oficial. Es una web editorial, cl
 - **`index.html`** — Página principal. Los dos libros, Universo Gael, frases y el autor.
 - **`gael.html`** — «Gael», en [/gael](https://arrudavanderley.com/gael). Sinopsis, primeras páginas, reseñas, compra y edición impresa.
 - **`gaelylosquesequedan.html`** — «Gael y los que se quedan», en [/gaelylosquesequedan](https://arrudavanderley.com/gaelylosquesequedan). Sinopsis, fragmento, compra y autor. Solo en español, como el libro.
-- **`universogael.html`** — Expansión del universo de Gael. Contexto, conceptos y material complementario de la historia.
+- **`universogael.html`** — Universo Gael. El viaje, los nueve temas de la obra con su mapa de estrellas, la mirada del autor y las tarjetas de compra.
 - **`aventurasintrospectivas.html`** — Espacio temático sobre la aventura introspectiva que propone el libro.
 - **`accesibilidad.html`** — Declaración de accesibilidad.
 - **`contacto.html`** — Formulario de contacto directo con el autor.
 - **`robot-literario.html`** — Herramienta en el navegador para revisar tu texto. Señala repeticiones, ritmo, muletillas, frases largas y puntuación. Sin servidor y sin cookies. Solo en español.
 
-Todas estas páginas están incluidas en el `sitemap.xml`. Las tres primeras comparten el diseño de diciembre de 2026. Las demás conservan el anterior.
+Todas estas páginas están incluidas en el `sitemap.xml`. El index, «Gael», «Gael y los que se quedan» y Universo Gael comparten el diseño de diciembre de 2026. Las demás conservan el anterior.
 
 ### Características
 
 - Contenido editorial completo y organizado por secciones
 - Soporte trilingüe ES / EN / PT con selector persistente, excepto `gaelylosquesequedan.html` y `robot-literario.html`, que son solo en español
-- En `index.html` y `gael.html` el español está escrito en la propia página, y el inglés y el portugués, en la lista `traducciones` del final. Cada texto se une con los suyos por su clave `data-i18n`
+- En `index.html`, `gael.html` y `universogael.html` el español está escrito en la propia página, y el inglés y el portugués, en la lista `traducciones` del final. Cada texto se une con los suyos por su clave `data-i18n`
 - Accesibilidad cuidada. Navegación por teclado, enlace de salto al contenido, textos alternativos, contraste, respeto a `prefers-reduced-motion`, zoom del navegador y selector de idioma con `aria-pressed`
 - Pie de página con la marca de autor, año automático desde 2026 y línea de derechos reservados
 - Optimizada para SEO y para compartir. Meta tags, Open Graph, `sitemap.xml`, `robots.txt` y URL canónica
@@ -43,12 +43,14 @@ Todas estas páginas están incluidas en el `sitemap.xml`. Las tres primeras com
 
 ### Añadir una tarjeta de compra
 
-Las tarjetas están en `index.html`, dentro de `<ul class="estante">`. Todas son ventanas de un mismo paisaje: de noche para «Gael» y de día para «Gael y los que se quedan».
+Las tarjetas están en `index.html` y en `universogael.html`, dentro de `<ul class="estante">`. Son las mismas, así que cada cambio se hace en las dos páginas. Todas son ventanas de un mismo paisaje: de noche para «Gael» y de día para «Gael y los que se quedan».
 
 1. Copia el `<li class="edicion" ...>` de una edición del mismo libro y pégalo debajo.
 2. En `style="--n: 0"` pon el número de la ventana siguiente. El paisaje de día tiene ocho, de la 0 a la 7. La 0 ya está en uso.
 3. Cambia el idioma, el formato y el enlace. Para un libro en papel usa `ejemplar papel`, y para un ebook, `ejemplar lector`.
 4. Cambia `aria-label` y la clave de `data-i18n-aria`, y añade esa clave en inglés y portugués a la lista `traducciones`.
+
+Las tarjetas dan la vuelta: después de la última viene otra vez la primera. Eso lo hace el script al abrir la página, así que en el HTML cada edición se escribe una sola vez.
 
 ### Tecnologías
 
@@ -82,6 +84,8 @@ Las tarjetas están en `index.html`, dentro de `<ul class="estante">`. Todas son
 │   ├── estrellas.webp, ballena.svg # Cielo
 │   ├── libro-abierto.webp          # Libro abierto de «Gael»
 │   ├── paisaje-*.webp              # Paisajes de las tarjetas de compra, de noche y de día
+│   ├── noche*.webp, amanecer*.webp # El mismo lugar a dos horas, en Universo Gael
+│   ├── luna.webp                   # Luna del eclipse, en Universo Gael
 │   ├── compartir-*.jpg             # Imágenes que salen al compartir cada libro
 │   └── autor.jpg                   # Foto del autor
 ├── favicon.png                     # Icono del sitio

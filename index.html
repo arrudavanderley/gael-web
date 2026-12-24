@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://arrudavanderley.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Marca de autor de Arruda Van der Ley">
+<meta property="og:image:alt" content="El nombre Arruda Van der Ley, las portadas de sus dos novelas y un roble con la copa de día y las raíces en la noche">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://arrudavanderley.com/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -519,7 +519,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
 .manana .loma { top: -55px; }
 
 /* ----- Tarjetas de compra ----- */
-.ediciones { --q: 0; position: relative; padding: 22px 0 56px; }
+.ediciones { position: relative; padding: 22px 0 56px; }
 .ediciones .titulo-seccion { margin-bottom: 8px; }
 .elegir-libro { display: flex; gap: 4px 24px; margin-bottom: 12px; }
 .web .elegir-libro button {
@@ -547,6 +547,9 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   scrollbar-width: none;
   padding: 10px 24px 34px;
   scroll-padding-inline: 24px;
+}
+@supports (width: round(1px, 1px)) {
+  .estante { --an: round(min(66vw, 268px), 1px); }
 }
 .estante::-webkit-scrollbar { display: none; }
 .web .estante:focus-visible { outline: 3px solid var(--foco); outline-offset: -4px; border-radius: 12px; }
@@ -605,27 +608,35 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
 .ficha .boton::after { content: ""; position: absolute; inset: 0; }
 .guia { display: flex; align-items: center; justify-content: center; gap: 16px; }
 .web .guia .flecha { display: inline-flex; margin: 0; color: #2D5124; }
-.cielo { position: relative; width: min(190px, 42vw); height: 24px; }
+.cielo {
+  position: relative;
+  overflow: hidden;
+  width: min(176px, 42vw);
+  height: 54px;
+  border-bottom: 1.5px solid rgba(45, 81, 36, .6);
+}
 .cielo::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 11px;
-  height: 1.5px;
-  background: linear-gradient(90deg, #D79A3A, #2A4F82 26%, #16335F);
+  left: 8%;
+  top: 26%;
+  width: 84%;
+  height: 148%;
+  border: 1px dashed rgba(32, 40, 28, .34);
+  border-radius: 50%;
 }
 .cielo i {
   position: absolute;
-  top: 0;
-  left: calc(var(--q)*(100% - 24px));
-  width: 24px;
-  height: 24px;
+  left: 50%;
+  top: 26%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
   border-radius: 50%;
-  background: #0E2148;
-  overflow: hidden;
 }
-.cielo i::before {
+.guia-sol { background: #E9A93F; }
+.cielo .guia-luna { top: 174%; background: #0E2148; }
+.guia-luna::before {
   content: "";
   position: absolute;
   inset: 4px;
@@ -633,14 +644,6 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   background: #F8EED6;
   -webkit-mask-image: radial-gradient(circle at 72% 32%, transparent 0, transparent 46%, #000 50%);
   mask-image: radial-gradient(circle at 72% 32%, transparent 0, transparent 46%, #000 50%);
-}
-.cielo i::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: #E9A93F;
-  opacity: calc(1 - 7*var(--q));
 }
 
 /* ----- El autor ----- */
@@ -745,7 +748,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   .ficha { padding-inline: 24px; padding-bottom: 24px; }
   .web .lengua { font-size: 32px; }
   .ficha p+p { font-size: 19px; margin-bottom: 16px; }
-  .cielo { width: 240px; }
+  .cielo { width: 220px; }
   .autor {
     grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
     gap: 72px;
@@ -806,7 +809,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
       ],
       "jobTitle": "Escritor y educador social",
       "image": "https://arrudavanderley.com/assets/autor.jpg",
-      "description": "Arruda Van der Ley (Brasil, 1990) es escritor y educador social. Su primera novela, “Gael”, se publicó en 2026 y puede leerse en seis idiomas. Escribe en la playa, con el mar delante y un perro al lado, igual que Gael en la carta que cierra el nuevo libro. Ahora vuelve para contar la historia de los que se quedan."
+      "description": "Arruda Van der Ley (Brasil, 1990) es escritor y educador social. Su primera novela, “Gael”, se publicó en 2026 y puede leerse en seis idiomas. Ahora vuelve para contar la historia de los que se quedan. Encuentra su mayor inspiración en la naturaleza, los vínculos humanos y la filosofía budista. En un mundo que nos empuja a correr y a olvidar, sus historias son humildes invitaciones a detenerse, respirar y escuchar la armonía interior."
     }
   ]
 }
@@ -1087,7 +1090,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
           <button class="flecha" type="button" data-edicion="-1" aria-label="Edición anterior" data-i18n-aria="a-ed-antes">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
           </button>
-          <span class="cielo" aria-hidden="true"><i></i></span>
+          <span class="cielo" aria-hidden="true"><i class="guia-sol"></i><i class="guia-luna"></i></span>
           <button class="flecha" type="button" data-edicion="1" aria-label="Edición siguiente" data-i18n-aria="a-ed-despues">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
           </button>
@@ -1099,9 +1102,9 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
         <img class="autor-foto foto-redonda" src="assets/autor.jpg" alt="Retrato de Arruda Van der Ley" width="800" height="800" loading="lazy" decoding="async" data-i18n-alt="a-autor">
         <div>
           <h2 class="titulo-seccion letra-titulo" data-i18n="nav-autor">El autor</h2>
-          <p data-i18n="autor-texto">Arruda Van der Ley (Brasil, 1990) es escritor y educador social. Su primera novela, “Gael”, se publicó en 2026 y puede leerse en seis idiomas. Escribe en la playa, con el mar delante y un perro al lado, igual que Gael en la carta que cierra el nuevo libro. Ahora vuelve para contar la historia de los que se quedan.</p>
+          <p data-i18n="autor-texto">Arruda Van der Ley (Brasil, 1990) es escritor y educador social. Su primera novela, “Gael”, se publicó en 2026 y puede leerse en seis idiomas. Ahora vuelve para contar la historia de los que se quedan. Encuentra su mayor inspiración en la naturaleza, los vínculos humanos y la filosofía budista. En un mundo que nos empuja a correr y a olvidar, sus historias son humildes invitaciones a detenerse, respirar y escuchar la armonía interior.</p>
           <div class="botones">
-            <a class="boton" href="contacto.html" data-i18n="escribeme">Escríbeme</a>
+            <a class="boton" href="contacto.html" data-i18n="contacto">Contacto</a>
             <a href="https://amazon.com/author/arrudavanderley" target="_blank" rel="noopener noreferrer" data-i18n="pagina-amazon">Página de autor en Amazon</a>
           </div>
           <p class="isni">ISNI 0000 0005 3060 7185</p>
@@ -1186,8 +1189,7 @@ const traducciones = {
     "tapa-blanda": "Paperback",
     "formato-ebook": "Ebook",
     "comprar": "Buy",
-    "autor-texto": "Arruda Van der Ley (Brazil, 1990) is a writer and social educator. His first novel, “Gael”, was published in 2026 and can be read in six languages. He writes on the beach, with the sea in front of him and a dog by his side, just like Gael in the letter that closes the new book. Now he returns to tell the story of those who stay.",
-    "escribeme": "Write to me",
+    "autor-texto": "Arruda Van der Ley (Brazil, 1990) is a writer and social educator. His first novel, “Gael”, was published in 2026 and can be read in six languages. Now he returns to tell the story of those who stay. He finds his greatest inspiration in nature, human bonds, and Buddhist philosophy. In a world that pushes us to rush and to forget, his stories are humble invitations to pause, breathe, and listen to inner harmony.",
     "pagina-amazon": "Author page on Amazon",
     "a-principal": "Main",
     "a-menu": "Menu",
@@ -1258,8 +1260,7 @@ const traducciones = {
     "tapa-blanda": "Capa comum",
     "formato-ebook": "Ebook",
     "comprar": "Comprar",
-    "autor-texto": "Arruda Van der Ley (Brasil, 1990) é escritor e educador social. Seu primeiro romance, “Gael”, foi publicado em 2026 e pode ser lido em seis idiomas. Escreve na praia, com o mar à frente e um cachorro ao lado, como Gael na carta que encerra o novo livro. Agora volta para contar a história dos que ficam.",
-    "escribeme": "Escreva para mim",
+    "autor-texto": "Arruda Van der Ley (Brasil, 1990) é escritor e educador social. Seu primeiro romance, “Gael”, foi publicado em 2026 e pode ser lido em seis idiomas. Agora volta para contar a história dos que ficam. Encontra sua maior inspiração na natureza, nos vínculos humanos e na filosofia budista. Em um mundo que nos empurra a correr e a esquecer, suas histórias são humildes convites a parar, respirar e escutar a harmonia interior.",
     "pagina-amazon": "Página de autor na Amazon",
     "a-principal": "Principal",
     "a-menu": "Menu",
@@ -1298,12 +1299,9 @@ const traducciones = {
 
 const guardar = (clave, valor) => { try { localStorage.setItem(clave, valor); } catch (e) {} };
 const guardado = clave => { try { return localStorage.getItem(clave); } catch (e) { return null; } };
-const conTexto = document.querySelectorAll('[data-i18n]');
-const conAlt = document.querySelectorAll('[data-i18n-alt]');
-const conNombre = document.querySelectorAll('[data-i18n-aria]');
-conTexto.forEach(e => { traducciones.es[e.dataset.i18n] = e.textContent; });
-conAlt.forEach(e => { traducciones.es[e.dataset.i18nAlt] = e.alt; });
-conNombre.forEach(e => { traducciones.es[e.dataset.i18nAria] = e.getAttribute('aria-label'); });
+document.querySelectorAll('[data-i18n]').forEach(e => { traducciones.es[e.dataset.i18n] = e.textContent; });
+document.querySelectorAll('[data-i18n-alt]').forEach(e => { traducciones.es[e.dataset.i18nAlt] = e.alt; });
+document.querySelectorAll('[data-i18n-aria]').forEach(e => { traducciones.es[e.dataset.i18nAria] = e.getAttribute('aria-label'); });
 
 let idioma = 'es';
 const texto = clave => traducciones[idioma][clave] || traducciones.es[clave] || '';
@@ -1313,9 +1311,9 @@ function aplicarIdioma(nuevo) {
   idioma = traducciones[nuevo] ? nuevo : 'es';
   document.documentElement.lang = idioma;
   document.title = texto('titulo');
-  conTexto.forEach(e => { e.textContent = texto(e.dataset.i18n); });
-  conAlt.forEach(e => { e.alt = texto(e.dataset.i18nAlt); });
-  conNombre.forEach(e => { e.setAttribute('aria-label', texto(e.dataset.i18nAria)); });
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = texto(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(e => { e.alt = texto(e.dataset.i18nAlt); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', texto(e.dataset.i18nAria)); });
   document.querySelectorAll('[data-idioma]').forEach(b => b.setAttribute('aria-pressed', b.dataset.idioma === idioma));
   guardar('gael-lang', idioma);
 }
@@ -1391,31 +1389,84 @@ alPasar();
 
 // ===== Tarjetas de compra =====
 // Para añadir una edición basta con copiar un <li class="edicion"> en el HTML.
+// Las tarjetas dan la vuelta: después de la última viene otra vez la primera.
 const estante = document.querySelector('[data-ediciones]');
 const ediciones = [...estante.children];
 const botonesLibro = document.querySelectorAll('[data-elegir]');
-const anchoEdicion = () => ediciones[0].offsetWidth + 14; // la tarjeta y el hueco
+const solGuia = document.querySelector('.guia-sol');
+const lunaGuia = document.querySelector('.guia-luna');
+const total = ediciones.length;
+const izquierda = e => e.getBoundingClientRect().left;
+const anchoEdicion = () => (izquierda(ediciones[total - 1]) - izquierda(ediciones[0])) / (total - 1); // la tarjeta y el hueco
+const lados = Math.max(1, Math.ceil(3200 / (anchoEdicion() * total))); // vueltas de reserva a cada lado
+let tocando = false;
+let reposo = 0;
+let sitio = 0; // la tarjeta en la que está, contando también las copias
+let anchoAntes = 0;
 
+// Las copias que dan la vuelta. Los lectores de pantalla y el teclado solo pasan por las de verdad.
+function copia(edicion) {
+  const otra = edicion.cloneNode(true);
+  otra.setAttribute('aria-hidden', 'true');
+  otra.querySelector('a').tabIndex = -1;
+  return otra;
+}
+for (let i = 0; i < lados; i++) {
+  estante.prepend(...ediciones.map(copia));
+  estante.append(...ediciones.map(copia));
+}
+
+// La guía: el sol cruza el cielo con «Gael y los que se quedan» y la luna, con «Gael»
+function ponerAstro(astro, angulo) {
+  astro.style.left = (50 + 42 * Math.sin(angulo)).toFixed(2) + '%';
+  astro.style.top = (100 - 74 * Math.cos(angulo)).toFixed(2) + '%';
+}
 function alMoverEstante() {
-  const recorrido = estante.scrollWidth - estante.clientWidth;
-  const q = recorrido > 4 ? Math.min(1, Math.max(0, estante.scrollLeft / recorrido)) : 0;
-  estante.closest('section').style.setProperty('--q', q.toFixed(3)); // mueve el sol y la luna de la guía
-  const primera = ediciones[Math.min(ediciones.length - 1, Math.round(estante.scrollLeft / anchoEdicion()))];
-  botonesLibro.forEach(b => b.setAttribute('aria-pressed', b.dataset.elegir === primera.dataset.libro));
+  sitio = estante.scrollLeft / anchoEdicion();
+  const lugar = (sitio % total + total) % total;
+  const libro = ediciones[Math.round(lugar) % total].dataset.libro;
+  const suyas = ediciones.filter(e => e.dataset.libro === libro);
+  let parte = (lugar - ediciones.indexOf(suyas[0]) + 0.5) / suyas.length; // de 0 a 1 dentro de su libro
+  if (parte > 1) parte -= total / suyas.length;
+  const angulo = (parte - 0.5) * Math.PI;
+  const esDeDia = libro === 'quedan';
+  ponerAstro(solGuia, esDeDia ? angulo : angulo + Math.PI);
+  ponerAstro(lunaGuia, esDeDia ? angulo + Math.PI : angulo);
+  botonesLibro.forEach(b => b.setAttribute('aria-pressed', b.dataset.elegir === libro));
+  clearTimeout(reposo);
+  reposo = setTimeout(recolocar, 160);
 }
-function moverEstante(x) {
-  estante.scrollTo({ left: x, behavior: sinMovimiento.matches ? 'auto' : 'smooth' });
+function recolocar() { // al pararse vuelve a la vuelta del medio, donde se ve lo mismo
+  if (tocando) return;
+  const vuelta = anchoEdicion() * total;
+  const aqui = estante.scrollLeft;
+  const centro = lados * vuelta + (aqui % vuelta + vuelta) % vuelta;
+  if (Math.abs(centro - aqui) > vuelta / 2) estante.scrollLeft = centro;
 }
-botonesLibro.forEach(b => b.addEventListener('click', () => {
-  const destino = ediciones.find(e => e.dataset.libro === b.dataset.elegir);
-  moverEstante(destino.offsetLeft - ediciones[0].offsetLeft);
+function moverEstante(cuantas) {
+  const ancho = anchoEdicion();
+  estante.scrollTo({ left: (Math.round(estante.scrollLeft / ancho) + cuantas) * ancho, behavior: sinMovimiento.matches ? 'auto' : 'smooth' });
+}
+botonesLibro.forEach(b => b.addEventListener('click', () => { // por el camino más corto
+  const destino = ediciones.findIndex(e => e.dataset.libro === b.dataset.elegir);
+  const pasos = ((destino - Math.round(estante.scrollLeft / anchoEdicion())) % total + total) % total;
+  moverEstante(pasos > total / 2 ? pasos - total : pasos);
 }));
 document.querySelectorAll('[data-edicion]').forEach(flecha => flecha.addEventListener('click', () => {
   const caben = Math.max(1, Math.floor((estante.clientWidth - 48) / anchoEdicion()) - 1);
-  moverEstante((Math.round(estante.scrollLeft / anchoEdicion()) + Number(flecha.dataset.edicion) * caben) * anchoEdicion());
+  moverEstante(Number(flecha.dataset.edicion) * caben);
 }));
+estante.addEventListener('touchstart', () => { tocando = true; }, { passive: true });
+['touchend', 'touchcancel'].forEach(fin => estante.addEventListener(fin, () => { tocando = false; alMoverEstante(); }, { passive: true }));
 estante.addEventListener('scroll', alMoverEstante, { passive: true });
-window.addEventListener('resize', alMoverEstante);
+window.addEventListener('resize', () => { // se queda en la misma tarjeta
+  const ancho = anchoEdicion();
+  if (ancho !== anchoAntes || Math.abs(estante.scrollLeft - sitio * ancho) > ancho / 2) estante.scrollLeft = sitio * ancho;
+  anchoAntes = ancho;
+  alMoverEstante();
+});
+anchoAntes = anchoEdicion();
+estante.scrollLeft = lados * total * anchoAntes;
 alMoverEstante();
 
 

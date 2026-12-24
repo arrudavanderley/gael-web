@@ -1344,12 +1344,9 @@ const traducciones = {
 
 const guardar = (clave, valor) => { try { localStorage.setItem(clave, valor); } catch (e) {} };
 const guardado = clave => { try { return localStorage.getItem(clave); } catch (e) { return null; } };
-const conTexto = document.querySelectorAll('[data-i18n]');
-const conAlt = document.querySelectorAll('[data-i18n-alt]');
-const conNombre = document.querySelectorAll('[data-i18n-aria]');
-conTexto.forEach(e => { traducciones.es[e.dataset.i18n] = e.textContent; });
-conAlt.forEach(e => { traducciones.es[e.dataset.i18nAlt] = e.alt; });
-conNombre.forEach(e => { traducciones.es[e.dataset.i18nAria] = e.getAttribute('aria-label'); });
+document.querySelectorAll('[data-i18n]').forEach(e => { traducciones.es[e.dataset.i18n] = e.textContent; });
+document.querySelectorAll('[data-i18n-alt]').forEach(e => { traducciones.es[e.dataset.i18nAlt] = e.alt; });
+document.querySelectorAll('[data-i18n-aria]').forEach(e => { traducciones.es[e.dataset.i18nAria] = e.getAttribute('aria-label'); });
 
 let idioma = 'es';
 const texto = clave => traducciones[idioma][clave] || traducciones.es[clave] || '';
@@ -1359,9 +1356,9 @@ function aplicarIdioma(nuevo) {
   idioma = traducciones[nuevo] ? nuevo : 'es';
   document.documentElement.lang = idioma;
   document.title = texto('titulo');
-  conTexto.forEach(e => { e.textContent = texto(e.dataset.i18n); });
-  conAlt.forEach(e => { e.alt = texto(e.dataset.i18nAlt); });
-  conNombre.forEach(e => { e.setAttribute('aria-label', texto(e.dataset.i18nAria)); });
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = texto(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(e => { e.alt = texto(e.dataset.i18nAlt); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', texto(e.dataset.i18nAria)); });
   document.querySelectorAll('[data-idioma]').forEach(b => b.setAttribute('aria-pressed', b.dataset.idioma === idioma));
   document.getElementById('nota-muestra').hidden = idioma === 'es';
   guardar('gael-lang', idioma);
