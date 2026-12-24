@@ -102,6 +102,25 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   text-decoration-thickness: 2px;
   text-underline-offset: .35em;
 }
+.lenguas { display: flex; justify-content: flex-end; gap: 2px; margin: 0 auto -8px; padding-top: 2px; }
+.web .lenguas button {
+  border: 0;
+  background: none;
+  padding: 8px 8px 9px;
+  min-height: 44px;
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.15;
+  cursor: pointer;
+  opacity: .86;
+}
+.web .lenguas button:last-child { margin-right: -8px; }
+.web .lenguas button[aria-pressed=true] {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
+}
 .web .boton-menu {
   border: 1.5px solid currentColor;
   background: none;
@@ -120,7 +139,6 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   text-decoration: none;
   border-top: 1px solid var(--raya);
 }
-.menu .idiomas { display: flex; border-top: 1px solid var(--raya); padding-top: 8px; }
 
 /* ----- Botones, títulos y portadas ----- */
 .aviso {
@@ -301,6 +319,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   .web .marca img { width: 84px; }
   .web .navegacion { display: flex; }
   .cabecera-barra .idiomas { display: flex; }
+  .lenguas { display: none; }
   .web .boton-menu { display: none; }
   .menu { display: none; }
   .web .titulo-seccion { font-size: 48px; }
@@ -334,7 +353,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
 /* ----- El día: el libro nuevo ----- */
 .dia {
   position: relative;
-  padding: 68px 0 372px;
+  padding: 106px 0 372px;
   background: linear-gradient(#F3F1F0 0, #F3F1F0 36%, #F5E8DE 55%, #F3D8C4 74%, #EDC4AF 90%, #E2B3AB 100%);
 }
 .sol {
@@ -751,7 +770,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   html { scroll-behavior: auto; }
 }
 </style>
-<noscript><style>#menu[hidden], #resto[hidden] { display: block !important } #boton-menu, #seguir, #velar, #compartir, .idiomas, .controles, .guia, .elegir-libro { display: none !important }</style></noscript>
+<noscript><style>#menu[hidden], #resto[hidden] { display: block !important } #boton-menu, #seguir, #velar, #compartir, .idiomas, .lenguas, .controles, .guia, .elegir-libro { display: none !important }</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -797,6 +816,11 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
 <div class="pagina">
   <a class="saltar" href="#contenido" data-i18n="saltar">Saltar al contenido</a>
   <div class="cabecera" id="cabecera" data-abierto="no">
+    <div class="lenguas ancho" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
+      <button type="button" lang="es" data-idioma="es" aria-pressed="true">Español</button>
+      <button type="button" lang="en" data-idioma="en" aria-pressed="false">English</button>
+      <button type="button" lang="pt" data-idioma="pt" aria-pressed="false">Português</button>
+    </div>
     <header class="cabecera-barra ancho">
       <div class="marca">
         <img src="assets/marca-autor.webp" alt="" width="300" height="110">
@@ -823,11 +847,6 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
         <a href="#autor" data-i18n="nav-autor">El autor</a>
         <a href="contacto.html" data-i18n="contacto">Contacto</a>
       </nav>
-      <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
-        <button type="button" data-idioma="es" aria-pressed="true" aria-label="Español">ES</button>
-        <button type="button" data-idioma="en" aria-pressed="false" aria-label="English">EN</button>
-        <button type="button" data-idioma="pt" aria-pressed="false" aria-label="Português">PT</button>
-      </div>
     </div>
   </div>
   <main id="contenido" tabindex="-1">
@@ -1077,7 +1096,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
 
       <!-- El autor -->
       <section class="autor ancho" id="autor">
-        <img class="autor-foto foto-redonda" src="assets/autor.jpg" alt="Retrato de Arruda Van der Ley" width="720" height="720" loading="lazy" decoding="async" data-i18n-alt="a-autor">
+        <img class="autor-foto foto-redonda" src="assets/autor.jpg" alt="Retrato de Arruda Van der Ley" width="800" height="800" loading="lazy" decoding="async" data-i18n-alt="a-autor">
         <div>
           <h2 class="titulo-seccion letra-titulo" data-i18n="nav-autor">El autor</h2>
           <p data-i18n="autor-texto">Arruda Van der Ley (Brasil, 1990) es escritor y educador social. Su primera novela, “Gael”, se publicó en 2026 y puede leerse en seis idiomas. Escribe en la playa, con el mar delante y un perro al lado, igual que Gael en la carta que cierra el nuevo libro. Ahora vuelve para contar la historia de los que se quedan.</p>

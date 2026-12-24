@@ -99,6 +99,25 @@ html.velada { background: #071329; }
   text-decoration-thickness: 2px;
   text-underline-offset: .35em;
 }
+.lenguas { display: flex; justify-content: flex-end; gap: 2px; margin: 0 auto -8px; padding-top: 2px; }
+.web .lenguas button {
+  border: 0;
+  background: none;
+  padding: 8px 8px 9px;
+  min-height: 44px;
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.15;
+  cursor: pointer;
+  opacity: .86;
+}
+.web .lenguas button:last-child { margin-right: -8px; }
+.web .lenguas button[aria-pressed=true] {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
+}
 .web .boton-menu {
   border: 1.5px solid currentColor;
   background: none;
@@ -117,7 +136,6 @@ html.velada { background: #071329; }
   text-decoration: none;
   border-top: 1px solid var(--raya);
 }
-.menu .idiomas { display: flex; border-top: 1px solid var(--raya); padding-top: 8px; }
 
 /* ----- Botones, títulos y portadas ----- */
 .aviso {
@@ -298,6 +316,7 @@ html.velada { background: #071329; }
   .web .marca img { width: 84px; }
   .web .navegacion { display: flex; }
   .cabecera-barra .idiomas { display: flex; }
+  .lenguas { display: none; }
   .web .boton-menu { display: none; }
   .menu { display: none; }
   .web .titulo-seccion { font-size: 48px; }
@@ -328,7 +347,7 @@ html.velada { background: #071329; }
 /* ----- Entrada: el bosque de noche ----- */
 .inicio {
   position: relative;
-  height: 752px;
+  height: 790px;
   overflow: hidden;
   background: linear-gradient(#050C19 0, #0A1A36 26%, #12315F 45%, #2F639A 60%, #6F8BBE 71%, #B3AECB 80%, #DEC5CC 88%, #F3CFB1 97%);
 }
@@ -344,7 +363,7 @@ html.velada { background: #071329; }
 .bosque-derecha { right: -196px; height: 640px; }
 .web .figura { left: 50%; height: 246px; transform: translateX(-50%); }
 .suelo { position: absolute; z-index: 2; left: 0; bottom: -1px; width: 100%; height: 58px; }
-.presentacion { position: relative; z-index: 3; text-align: center; padding-top: 84px; color: #F6F1E6; }
+.presentacion { position: relative; z-index: 3; text-align: center; padding-top: 122px; color: #F6F1E6; }
 .web .nombre { font-size: 22px; color: #F3DCB0; }
 .logo {
   width: min(316px, 82vw);
@@ -401,7 +420,7 @@ html.velada { background: #071329; }
 .ola:first-child { top: -43px; }
 .ola:nth-child(2) { bottom: -43px; }
 .comprar-columnas { display: grid; gap: 32px; }
-.comprar-portada { width: min(236px, 72%); }
+.comprar-portada { width: min(236px, 72%); margin: 0 auto; }
 .web .formatos h3 { margin: 0 0 10px; }
 .formatos h3+p { margin: -4px 0 14px; font-size: 18px; }
 .ebooks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -561,7 +580,7 @@ html.velada { background: #071329; }
   html { scroll-behavior: auto; }
 }
 </style>
-<noscript><style>#menu[hidden], #resto[hidden] { display: block !important } #boton-menu, #seguir, #velar, #compartir, .idiomas, .controles, .guia, .elegir-libro { display: none !important }</style></noscript>
+<noscript><style>#menu[hidden], #resto[hidden] { display: block !important } #boton-menu, #seguir, #velar, #compartir, .idiomas, .lenguas, .controles, .guia, .elegir-libro { display: none !important }</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -799,6 +818,11 @@ html.velada { background: #071329; }
 <div class="pagina" data-modo="pagina">
   <a class="saltar" href="#contenido" data-i18n="saltar">Saltar al contenido</a>
   <div class="cabecera" id="cabecera" data-abierto="no">
+    <div class="lenguas ancho" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
+      <button type="button" lang="es" data-idioma="es" aria-pressed="true">Español</button>
+      <button type="button" lang="en" data-idioma="en" aria-pressed="false">English</button>
+      <button type="button" lang="pt" data-idioma="pt" aria-pressed="false">Português</button>
+    </div>
     <header class="cabecera-barra ancho">
       <a class="marca" href="index.html" aria-label="Arruda Van der Ley, inicio" data-i18n-aria="a-inicio">
         <img src="assets/marca-autor.webp" alt="" width="300" height="110">
@@ -824,11 +848,6 @@ html.velada { background: #071329; }
         <a href="index.html" data-i18n="nav-autor">El autor</a>
         <a href="contacto.html" data-i18n="contacto">Contacto</a>
       </nav>
-      <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
-        <button type="button" data-idioma="es" aria-pressed="true" aria-label="Español">ES</button>
-        <button type="button" data-idioma="en" aria-pressed="false" aria-label="English">EN</button>
-        <button type="button" data-idioma="pt" aria-pressed="false" aria-label="Português">PT</button>
-      </div>
     </div>
   </div>
   <main id="contenido" tabindex="-1">
@@ -1119,7 +1138,7 @@ html.velada { background: #071329; }
       <!-- El autor -->
       <section class="sobre solo-pagina">
         <div class="sobre-fila ancho">
-          <img src="assets/autor.jpg" alt="Retrato de Arruda Van der Ley" width="720" height="720" loading="lazy" decoding="async" data-i18n-alt="a-autor">
+          <img src="assets/autor.jpg" alt="Retrato de Arruda Van der Ley" width="800" height="800" loading="lazy" decoding="async" data-i18n-alt="a-autor">
           <p>
             <b class="letra-titulo">Arruda Van der Ley</b>
             <span data-i18n="oficio">Escritor y educador social.</span>
