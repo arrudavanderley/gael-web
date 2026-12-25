@@ -3336,14 +3336,15 @@ pieza('otra-noche').addEventListener('click', () => {
   invocar();
 });
 
-// Compartir el fragmento que se está viendo
+// Compartir el fragmento que se está viendo. El enlace va al final del texto y no se manda
+// también aparte, porque entonces el teléfono lo pone dos veces.
 const avisoFragmento = pieza('fragmento-aviso');
 pieza('compartir-fragmento').addEventListener('click', async () => {
   if (!figura) return;
   const f = figura[idioma] || figura.es, direccion = document.querySelector('link[rel="canonical"]').href;
   const todo = f.nombre + ' — ' + f.texto.replace(/<[^>]+>/g, '') + '\n\n' + direccion;
   if (navigator.share) {
-    try { await navigator.share({ title: document.title, text: todo, url: direccion }); } catch (e) {}
+    try { await navigator.share({ title: document.title, text: todo }); } catch (e) {}
     return;
   }
   avisoFragmento.hidden = false;
