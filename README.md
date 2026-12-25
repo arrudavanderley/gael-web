@@ -25,17 +25,17 @@ Este repo contiene el código fuente de la web oficial. Es una web editorial, cl
 - **`gaelylosquesequedan.html`** — «Gael y los que se quedan», en [/gaelylosquesequedan](https://arrudavanderley.com/gaelylosquesequedan). Sinopsis, fragmento, compra y autor. Solo en español, como el libro.
 - **`universogael.html`** — Universo Gael. El viaje, los nueve temas de la obra con su mapa de estrellas, la mirada del autor y las tarjetas de compra.
 - **`aventurasintrospectivas.html`** — Espacio temático sobre la aventura introspectiva que propone el libro.
-- **`accesibilidad.html`** — Declaración de accesibilidad.
+- **`accesibilidad.html`** — Declaración de accesibilidad. La luz de un faro se abre y se convierte en la página, y cada dibujo enseña lo que dice su apartado.
 - **`contacto.html`** — Formulario de contacto directo con el autor.
 - **`robot-literario.html`** — Herramienta en el navegador para revisar tu texto. Señala repeticiones, ritmo, muletillas, frases largas y puntuación. Sin servidor y sin cookies. Solo en español.
 
-Todas estas páginas están incluidas en el `sitemap.xml`. El index, «Gael», «Gael y los que se quedan» y Universo Gael comparten el diseño de diciembre de 2026. Las demás conservan el anterior.
+Todas estas páginas están incluidas en el `sitemap.xml`. El index, «Gael», «Gael y los que se quedan», Universo Gael y Accesibilidad comparten el diseño de diciembre de 2026. Las demás conservan el anterior.
 
 ### Características
 
 - Contenido editorial completo y organizado por secciones
 - Soporte trilingüe ES / EN / PT con selector persistente, excepto `gaelylosquesequedan.html` y `robot-literario.html`, que son solo en español
-- En `index.html`, `gael.html` y `universogael.html` el español está escrito en la propia página, y el inglés y el portugués, en la lista `traducciones` del final. Cada texto se une con los suyos por su clave `data-i18n`
+- En `index.html`, `gael.html`, `universogael.html` y `accesibilidad.html` el español está escrito en la propia página, y el inglés y el portugués, en la lista `traducciones` del final. Cada texto se une con los suyos por su clave `data-i18n`
 - Accesibilidad cuidada. Navegación por teclado, enlace de salto al contenido, textos alternativos, contraste, respeto a `prefers-reduced-motion`, zoom del navegador y selector de idioma con `aria-pressed`
 - Pie de página con la marca de autor, año automático desde 2026 y línea de derechos reservados
 - Optimizada para SEO y para compartir. Meta tags, Open Graph, `sitemap.xml`, `robots.txt` y URL canónica
@@ -86,6 +86,8 @@ Las tarjetas dan la vuelta: después de la última viene otra vez la primera. Es
 │   ├── paisaje-*.webp              # Paisajes de las tarjetas de compra, de noche y de día
 │   ├── noche*.webp, amanecer*.webp # El mismo lugar a dos horas, en Universo Gael
 │   ├── luna.webp                   # Luna del eclipse, en Universo Gael
+│   ├── faro*.webp, barco.webp      # La entrada de Accesibilidad
+│   ├── pasarela*.webp              # La escena final de Accesibilidad
 │   ├── compartir-*.jpg             # Imágenes que salen al compartir cada libro
 │   └── autor.jpg                   # Foto del autor
 ├── favicon.png                     # Icono del sitio

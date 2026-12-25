@@ -949,7 +949,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
     <!-- La noche -->
     <section class="inicio">
       <div class="estrellas" aria-hidden="true"></div>
-      <h1 class="universo-titulo letra-titulo">
+      <h1 class="universo-titulo letra-titulo" aria-label="Universo Gael" data-i18n-aria="a-universo">
         <span data-i18n="universo-palabra">Universo</span>
         <img class="logo" src="assets/logo-gael.webp" alt="Gael" width="1040" height="331" fetchpriority="high">
       </h1>
@@ -1377,6 +1377,7 @@ const traducciones = {
     "a-inicio": "Arruda Van der Ley, home",
     "a-noche": "A village by the sea, a lighthouse, a ship of roots and a forest with pictures hanging from its branches, at night",
     "a-amanecer": "The same place at dawn, with an oak on the shore",
+    "a-universo": "Gael Universe",
     "a-tema-antes": "Previous theme",
     "a-tema-despues": "Next theme",
     "a-elegir": "Choose a book",
@@ -1458,6 +1459,7 @@ const traducciones = {
     "a-inicio": "Arruda Van der Ley, início",
     "a-noche": "Um povoado junto ao mar, um farol, um barco de raízes e um bosque com quadros nos galhos, à noite",
     "a-amanecer": "O mesmo lugar ao amanhecer, com um carvalho na margem",
+    "a-universo": "Universo Gael",
     "a-tema-antes": "Tema anterior",
     "a-tema-despues": "Próximo tema",
     "a-elegir": "Escolher livro",
@@ -1549,9 +1551,9 @@ const constelaciones = [
   // 1. una persona
   { p: [[100,8],[111,14],[114,28],[106,38],[94,38],[86,28],[89,14],[100,48],[70,58],[130,58],[26,36],[174,36],[46,64],[154,64],[100,78],[84,104],[116,104],[80,128],[120,128],[74,152],[126,152],[8,150]], linea: 'M100 8L111 14L114 28L106 38L94 38L86 28L89 14L100 8M100 48L70 58L46 64L26 36M100 48L130 58L154 64L174 36M70 58L84 104L116 104L130 58M84 104L80 128L74 152M116 104L120 128L126 152M106 38L100 48L94 38', oro: [14], sueltas: [21] },
   // 2. un reloj de arena
-  { p: [[134,14],[144,14],[132,44],[120,48],[80,48],[68,44],[66,14],[100,72],[95,78],[105,78],[56,14],[190,86],[68,114],[132,114],[100,96],[100,116],[118,140],[82,140],[134,146],[66,146],[144,146],[56,146]], linea: 'M56 14L66 14L134 14L144 14M56 146L66 146L134 146L144 146M66 14L68 44L95 78L68 114L66 146M134 14L132 44L105 78L132 114L134 146M68 44L80 48L120 48L132 44M82 140L100 116L118 140', oro: [14, 7], sueltas: [11] },
+  { p: [[134,14],[144,14],[132,44],[120,48],[80,48],[68,44],[66,14],[100,72],[95,78],[105,78],[56,14],[190,86],[68,114],[132,114],[100,96],[100,116],[118,140],[82,140],[134,146],[66,146],[144,146],[56,146]], linea: 'M56 14L66 14L134 14L144 14M56 146L66 146L134 146L144 146M66 14L68 44L95 78L68 114L66 146M134 14L132 44L105 78L132 114L134 146M68 44L80 48L120 48L132 44M82 140L100 116L118 140', oro: [7, 14], sueltas: [11] },
   // 3. un libro abierto
-  { p: [[150,10],[190,14],[122,22],[100,8],[78,26],[46,54],[52,8],[100,40],[76,58],[124,58],[10,12],[180,62],[20,62],[154,54],[100,70],[100,134],[124,120],[76,120],[154,116],[46,116],[180,124],[20,124]], linea: 'M100 70L76 58L46 54L20 62L20 124L46 116L76 120L100 134M100 70L124 58L154 54L180 62L180 124L154 116L124 120L100 134M100 70L100 134', oro: [7, 3, 2, 4], sueltas: [10, 1, 6, 0] },
+  { p: [[150,10],[190,14],[122,22],[100,8],[78,26],[46,54],[52,8],[100,40],[76,58],[124,58],[10,12],[180,62],[20,62],[154,54],[100,70],[100,134],[124,120],[76,120],[154,116],[46,116],[180,124],[20,124]], linea: 'M100 70L76 58L46 54L20 62L20 124L46 116L76 120L100 134M100 70L124 58L154 54L180 62L180 124L154 116L124 120L100 134M100 70L100 134', oro: [2, 3, 4, 7], sueltas: [10, 1, 6, 0] },
   // 4. una jaula abierta
   { p: [[177,24],[192,34],[151,28],[138,42],[92,38],[66,26],[66,12],[104,66],[104,82],[132,72],[40,38],[190,86],[28,66],[163,42],[104,126],[85,138],[104,138],[66,138],[132,118],[47,138],[192,150],[28,138]], linea: 'M28 66L40 38L66 26L92 38L104 66M66 12L66 26M28 66L28 138L47 138L66 138L85 138L104 138M40 38L47 138M66 26L66 138M92 38L85 138M104 66L104 82L132 72L132 118L104 126L104 138M138 42L151 28L163 42L177 24L192 34', oro: [13], sueltas: [20, 11] },
   // 5. un brote
