@@ -602,19 +602,96 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
 .loma { position: absolute; left: 0; top: -55px; width: 100%; height: 56px; }
 .invitacion { padding: 26px 0 44px; }
 .invitacion .titulo-seccion { margin-bottom: 16px; }
-.puertas { margin-top: 30px; border-bottom: 1px solid var(--raya); }
-.puertas a {
-  display: flex;
-  align-items: center;
-  min-height: 66px;
-  padding: 8px 0 10px;
-  border-top: 1px solid var(--raya);
-  font-size: 24px;
-  line-height: 1.15;
-  color: #2D5124;
+
+/* ----- Tarjetas que se amontonan. --a es el ancho de la tarjeta y --al, el alto de su dibujo ----- */
+.pila {
+  --a: calc(100vw - 51px);
+  --al: calc(var(--a)*.6433);
+  display: grid;
+  gap: 22px;
+  grid-auto-rows: 1fr;
+  margin-top: 36px;
+}
+.puerta {
+  --t: 0;
+  --foco: #F3DCB0;
+  position: sticky;
+  top: 14px;
+  overflow: hidden;
+  min-height: 432px;
+  border-radius: 28px;
+  border: 1.5px solid var(--canto);
+  box-shadow: 0 -10px 34px -18px rgba(20, 24, 14, .55);
+  transform: scale(calc(1 - .06*var(--t)));
+  transform-origin: 50% 0;
+}
+.puerta:nth-child(2) { top: 28px; }
+.puerta:nth-child(3) { top: 42px; }
+.puerta:nth-child(4) { top: 56px; }
+.puerta a {
+  position: relative;
+  display: block;
+  height: 100%;
+  padding: 28px 24px calc(var(--al) - 34px);
   text-decoration: none;
 }
-.puertas a:hover { text-decoration: underline; }
+.web .puerta a:focus-visible { outline-offset: -7px; border-radius: 26px; }
+.puerta img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
+.puerta h3, .puerta p { position: relative; z-index: 1; }
+.puerta h3 { max-width: min(8em, 100% - 50px); font-size: 33px; line-height: 1.06; color: var(--tit); }
+.puerta a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.puerta h3+p { margin-top: 12px; font-size: 20px; line-height: 1.42; text-wrap: pretty; }
+.web .puerta-etiqueta { margin-bottom: 7px; font-size: 19px; line-height: 1.2; }
+.puerta-flecha {
+  position: absolute;
+  z-index: 1;
+  right: 18px;
+  top: 20px;
+  width: 46px;
+  height: 46px;
+  padding: 12px;
+  border-radius: 50%;
+  background: var(--ve);
+  fill: none;
+  stroke: var(--ve-t);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.puerta-gael {
+  --canto: #3C5C8F;
+  --tit: #F3DCB0;
+  --ve: #F3DCB0;
+  --ve-t: #0B1630;
+  color: #F1EEE6;
+  background: linear-gradient(#071329 0, #0B1D3D calc(100% - var(--al)));
+}
+.puerta-quedan {
+  --foco: #8E5B17;
+  --canto: #A9C196;
+  --tit: #2D5124;
+  --ve: #2D5124;
+  --ve-t: #F6F4F2;
+  color: #20331A;
+  background: linear-gradient(#FBFAF6 0, #F6F7EE calc(100% - var(--al)));
+}
+.puerta-aventuras {
+  --canto: #7F64B4;
+  --tit: #F3DCB0;
+  --ve: #F3DCB0;
+  --ve-t: #1F1444;
+  color: #F3EEFC;
+  background: linear-gradient(#1C123F 0, #281A54 calc(100% - var(--al)));
+}
+.puerta-robot {
+  --foco: #14264A;
+  --canto: #D3A15F;
+  --tit: #14264A;
+  --ve: #14264A;
+  --ve-t: #F8E8C6;
+  color: #3A2414;
+  background: linear-gradient(#F9EBCD 0, #F6E1B7 calc(100% - var(--al)));
+}
 
 /* ----- Tarjetas de compra ----- */
 .ediciones { position: relative; padding: 22px 0 56px; }
@@ -758,6 +835,8 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   .mapa { --rx: 128px; --ry: 122px; width: 304px; height: 290px; }
   .constelacion { width: 186px; height: 149px; margin: -74px 0 0 -93px; }
   .tema h3 { max-width: 176px; font-size: 25px; }
+  .puerta h3 { font-size: 28px; }
+  .puerta-flecha { right: 14px; top: 16px; width: 42px; height: 42px; padding: 11px; }
 }
 
 /* ----- Pantallas medianas ----- */
@@ -776,6 +855,14 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   .tema h3 { max-width: none; min-height: 52px; }
   .temas-paso .flecha:first-of-type { left: calc(50% - 270px); }
   .temas-paso .flecha:last-of-type { right: calc(50% - 270px); }
+}
+@media (min-width: 720px) {
+  .puerta { min-height: 0; }
+  .puerta a { height: var(--al); padding: 32px 36px 0; }
+  .puerta h3 { font-size: 36px; }
+  .puerta-gael h3+p, .puerta-quedan h3+p { max-width: 10.6em; }
+  .puerta-aventuras h3+p { max-width: 12.6em; }
+  .puerta-robot h3+p { max-width: 21em; }
 }
 
 /* ----- Ordenador ----- */
@@ -860,8 +947,17 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   .mirada { padding: 20px 0 150px; }
   .loma { top: -79px; height: 80px; }
   .invitacion { padding: 40px 0 80px; }
-  .puertas { align-self: start; margin-top: 0; }
-  .puertas a { min-height: 78px; font-size: 28px; }
+  .invitacion .dos-columnas>div { position: sticky; top: 110px; align-self: start; }
+  .pila { gap: 34px; margin-top: 6px; }
+  .puerta { top: 36px; }
+  .puerta:nth-child(2) { top: 54px; }
+  .puerta:nth-child(3) { top: 72px; }
+  .puerta:nth-child(4) { top: 90px; }
+  .pila { --a: calc((min(1200px, 100vw - 96px) - 72px)*.58333 - 3px); }
+  .web .puerta a { height: 100%; padding: 36px 32px calc(var(--al) - 22px); }
+  .puerta h3+p { max-width: none; }
+  .puerta h3 { font-size: 40px; }
+  .puerta-flecha { right: 26px; top: 28px; width: 50px; height: 50px; }
   .ediciones { padding: 30px 0 90px; }
   .elegir-libro { margin-bottom: 18px; }
   .web .elegir-libro button { font-size: 22px; }
@@ -876,7 +972,19 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   .ficha p+p { font-size: 19px; margin-bottom: 16px; }
   .cielo { width: 220px; }
 }
+@media (min-width: 1280px) {
+  .web .puerta a { height: var(--al); padding: 40px 42px 0; }
+  .puerta h3 { font-size: 43px; }
+  .puerta h3+p { font-size: 21px; }
+  .puerta-gael h3+p, .puerta-quedan h3+p { max-width: 11em; }
+  .puerta-aventuras h3+p { max-width: 12em; }
+  .puerta-robot h3+p { max-width: 21em; }
+}
+@media (max-height: 520px) {
+  .web .puerta { position: relative; top: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
+  .web .puerta { position: relative; top: 0; transform: none; }
   .orbita circle+circle, .constelacion path, .constelacion circle, .astro i, .astro::before { transition: none; }
 }
 
@@ -1141,7 +1249,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
     <div class="manana">
       <svg class="loma" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C230 44 430 50 690 34C960 16 1180 4 1440 30V56H0Z" fill="#F3F1F0"></path></svg>
 
-      <!-- La invitación -->
+      <!-- La invitación, con cuatro tarjetas que se amontonan -->
       <section class="invitacion">
         <div class="ancho dos-columnas">
           <div>
@@ -1151,10 +1259,41 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
               <p data-i18n="universo-s6-p2">Gael es una invitación a observar nuestros silencios, disfrutar del autoconocimiento, aceptar nuestras luces y sombras, aprender de ellas y permitir que el crecimiento personal se convierta en un puente hacia los demás.</p>
             </div>
           </div>
-          <ul class="puertas letra-titulo">
-            <li><a href="gael.html#fragmento" data-i18n="universo-cta-1">Las primeras páginas de Gael</a></li>
-            <li><a href="aventurasintrospectivas.html" data-i18n="aventuras">Aventuras Introspectivas</a></li>
-            <li><a href="robot-literario.html" data-i18n="robot">Robot Literario</a></li>
+          <ul class="pila">
+            <li class="puerta puerta-gael">
+              <a href="gael.html">
+                <img src="assets/puerta-gael.webp" alt="" width="1200" height="772" loading="lazy" decoding="async">
+                <p class="puerta-etiqueta letra-titulo" data-i18n="primera-novela">Primera novela</p>
+                <h3 class="letra-titulo">Gael</h3>
+                <p data-i18n="lema">Atrévete a escuchar tus propios silencios.</p>
+                <svg class="puerta-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
+              </a>
+            </li>
+            <li class="puerta puerta-quedan">
+              <a href="gaelylosquesequedan.html">
+                <img src="assets/puerta-quedan.webp" alt="" width="1200" height="772" loading="lazy" decoding="async">
+                <p class="puerta-etiqueta letra-titulo" data-i18n="novela-nueva">Novela nueva</p>
+                <h3 class="letra-titulo" lang="es">Gael y los que se quedan</h3>
+                <p data-i18n="gancho">Cada atardecer, el mundo pasa lista.</p>
+                <svg class="puerta-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
+              </a>
+            </li>
+            <li class="puerta puerta-aventuras">
+              <a href="aventurasintrospectivas.html">
+                <img src="assets/puerta-aventuras.webp" alt="" width="1200" height="772" loading="lazy" decoding="async">
+                <h3 class="letra-titulo" data-i18n="aventuras">Aventuras Introspectivas</h3>
+                <p data-i18n="aventuras-texto">Un cielo que cambia cada noche, un pozo donde dejar lo que pesa y una carta que viaja tres años.</p>
+                <svg class="puerta-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
+              </a>
+            </li>
+            <li class="puerta puerta-robot">
+              <a href="robot-literario.html">
+                <img src="assets/puerta-robot.webp" alt="" width="1200" height="772" loading="lazy" decoding="async">
+                <h3 class="letra-titulo" data-i18n="robot">Robot Literario</h3>
+                <p data-i18n="robot-texto">Una herramienta gratuita que revisa tus textos en tu propio navegador, sin enviarlos a ningún sitio.</p>
+                <svg class="puerta-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
+              </a>
+            </li>
           </ul>
         </div>
       </section>
@@ -1325,6 +1464,7 @@ const traducciones = {
     "accesibilidad": "Accessibility",
     "compartir": "Share this page",
     "derechos": "All rights reserved.",
+    "lema": "Dare to listen to your own silences.",
     "universo-palabra": "Universe",
     "universo-s1-h2": "A journey inward",
     "universo-s1-p1": "Gael was born as a reflection on the search for what defines us as human beings. Through fantasy and introspection, the novel invites us to look inward, to recognize our own shadows, and to understand that the path to knowing oneself is also a path toward compassion.",
@@ -1364,7 +1504,11 @@ const traducciones = {
     "universo-s6-h2": "An invitation to the reader",
     "universo-s6-p1": "Every person finds their own path within a story.",
     "universo-s6-p2": "Gael is an invitation to observe our silences, to enjoy the process of knowing ourselves, to accept our own light and shadow, to learn from them, and to let personal growth become a bridge toward others.",
-    "universo-cta-1": "The first pages of Gael",
+    "novela-nueva": "New novel",
+    "gancho": "Every sunset, the world calls the roll.",
+    "primera-novela": "First novel",
+    "aventuras-texto": "A sky that changes every night, a well where you can leave what weighs on you, and a letter that travels for three years.",
+    "robot-texto": "A free tool, in Spanish, that reviews your writing in your own browser, without sending it anywhere.",
     "consigue": "Get your copy",
     "tapa-blanda": "Paperback",
     "formato-ebook": "Ebook",
@@ -1407,6 +1551,7 @@ const traducciones = {
     "accesibilidad": "Acessibilidade",
     "compartir": "Compartilhar esta página",
     "derechos": "Todos os direitos reservados.",
+    "lema": "Atreva-se a escutar os seus próprios silêncios.",
     "universo-palabra": "Universo",
     "universo-s1-h2": "Uma viagem para dentro",
     "universo-s1-p1": "Gael nasce como uma reflexão sobre a busca daquilo que nos define como seres humanos. Através da fantasia e da introspecção, a obra convida a olhar para dentro, a reconhecer nossas próprias sombras e a compreender que o caminho do autoconhecimento é também um caminho rumo à compaixão.",
@@ -1446,7 +1591,11 @@ const traducciones = {
     "universo-s6-h2": "Um convite ao leitor",
     "universo-s6-p1": "Cada pessoa encontra seu próprio caminho dentro de uma história.",
     "universo-s6-p2": "Gael é um convite a observar nossos silêncios, a apreciar o autoconhecimento, a aceitar nossas luzes e sombras, a aprender com elas e a permitir que o crescimento pessoal se torne uma ponte em direção aos outros.",
-    "universo-cta-1": "As primeiras páginas de Gael",
+    "novela-nueva": "Novo romance",
+    "gancho": "A cada entardecer, o mundo faz a chamada.",
+    "primera-novela": "Primeiro romance",
+    "aventuras-texto": "Um céu que muda a cada noite, um poço onde deixar o que pesa e uma carta que viaja três anos.",
+    "robot-texto": "Uma ferramenta gratuita, em espanhol, que revisa seus textos no seu próprio navegador, sem enviá-los a lugar nenhum.",
     "consigue": "Garanta seu exemplar",
     "tapa-blanda": "Capa comum",
     "formato-ebook": "Ebook",
@@ -1657,6 +1806,29 @@ function alBajar() {
 window.addEventListener('scroll', alBajar, { passive: true });
 window.addEventListener('resize', alBajar);
 alBajar();
+
+// ===== Tarjetas que se amontonan =====
+// Se quedan arriba al bajar, y cada una se encoge un poco cuando la siguiente la cubre
+const puertas = [...document.querySelectorAll('.puerta')];
+function alAmontonar() {
+  puertas.forEach((puerta, i) => {
+    const siguiente = puertas[i + 1];
+    if (!siguiente) return;
+    const falta = siguiente.getBoundingClientRect().top - (parseFloat(getComputedStyle(siguiente).top) || 0);
+    puerta.style.setProperty('--t', Math.max(0, Math.min(1, 1 - falta / puerta.offsetHeight)).toFixed(3));
+  });
+}
+// Con el teclado, la tarjeta elegida queda siempre a la vista, sin otra encima
+puertas.forEach((puerta, i) => puerta.addEventListener('focusin', () => {
+  const estilo = getComputedStyle(puerta);
+  if (estilo.position !== 'sticky' || !puerta.querySelector('a').matches(':focus-visible')) return;
+  const pila = puerta.parentNode;
+  const sitioPropio = pila.getBoundingClientRect().top + i * (puerta.offsetHeight + parseFloat(getComputedStyle(pila).rowGap));
+  window.scrollBy({ top: sitioPropio - parseFloat(estilo.top), behavior: 'instant' });
+}));
+window.addEventListener('scroll', alAmontonar, { passive: true });
+window.addEventListener('resize', alAmontonar);
+alAmontonar();
 
 // ===== Tarjetas de compra =====
 // Para añadir una edición basta con copiar un <li class="edicion"> en el HTML.

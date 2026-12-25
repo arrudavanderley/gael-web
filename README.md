@@ -23,7 +23,7 @@ Este repo contiene el código fuente de la web oficial. Es una web editorial, cl
 - **`index.html`** — Página principal. Los dos libros, Universo Gael, frases y el autor.
 - **`gael.html`** — «Gael», en [/gael](https://arrudavanderley.com/gael). Sinopsis, primeras páginas, reseñas, compra y edición impresa.
 - **`gaelylosquesequedan.html`** — «Gael y los que se quedan», en [/gaelylosquesequedan](https://arrudavanderley.com/gaelylosquesequedan). Sinopsis, fragmento, compra y autor. Solo en español, como el libro.
-- **`universogael.html`** — Universo Gael. El viaje, los nueve temas de la obra con su mapa de estrellas, la mirada del autor y las tarjetas de compra.
+- **`universogael.html`** — Universo Gael. El viaje, los nueve temas de la obra con su mapa de estrellas, la mirada del autor, cuatro tarjetas que se amontonan y llevan a los dos libros, a Aventuras Introspectivas y a Robot Literario, y las tarjetas de compra.
 - **`aventurasintrospectivas.html`** — Espacio temático sobre la aventura introspectiva que propone el libro.
 - **`accesibilidad.html`** — Declaración de accesibilidad. La luz de un faro se abre y se convierte en la página, y cada dibujo enseña lo que dice su apartado.
 - **`contacto.html`** — Formulario de contacto directo con el autor.
@@ -86,6 +86,7 @@ Las tarjetas dan la vuelta: después de la última viene otra vez la primera. Es
 │   ├── paisaje-*.webp              # Paisajes de las tarjetas de compra, de noche y de día
 │   ├── noche*.webp, amanecer*.webp # El mismo lugar a dos horas, en Universo Gael
 │   ├── luna.webp                   # Luna del eclipse, en Universo Gael
+│   ├── puerta-*.webp               # Dibujos de las tarjetas que se amontonan, en Universo Gael
 │   ├── faro*.webp, barco.webp      # La entrada de Accesibilidad
 │   ├── pasarela*.webp              # La escena final de Accesibilidad
 │   ├── compartir-*.jpg             # Imágenes que salen al compartir cada libro
