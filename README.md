@@ -27,9 +27,9 @@ Este repo contiene el código fuente de la web oficial. Es una web editorial, cl
 - **`aventurasintrospectivas.html`** — Aventuras Introspectivas. Una noche que baja y entra, con tres experiencias. En El Cielo Nocturno, la luna se llena y las estrellas dibujan una de 31 figuras, cada una con un fragmento de «Gael». En El Pozo de los Tocafondos se deja un objeto en un pozo que comparten todas las visitas. En La Correspondencia se escribe una carta desde dentro de tres años.
 - **`accesibilidad.html`** — Declaración de accesibilidad. La luz de un faro se abre y se convierte en la página, y cada dibujo enseña lo que dice su apartado.
 - **`contacto.html`** — Formulario de contacto directo con el autor. Es una carta apoyada en la rama de un roble, a la hora en que se encienden las ventanas. Cuando el mensaje llega, un pájaro lo lleva al otro lado del mar y se enciende la ventana de la casa de la orilla.
-- **`robot-literario.html`** — Herramienta en el navegador para revisar tu texto. Señala repeticiones, ritmo, muletillas, frases largas y puntuación. Sin servidor y sin cookies. Solo en español.
+- **`robot-literario.html`** — Robot Literario. Herramienta en el navegador para revisar un texto. Es un taller, de noche: el texto es una tela que cuelga de un telar y lo que encuentra sale en hilos de seis colores. Señala palabras repetidas, frases largas, muletillas, frases que empiezan igual, ritmo y puntuación. Sin servidor y sin cookies. Solo en español.
 
-Todas estas páginas están incluidas en el `sitemap.xml`. El index, «Gael», «Gael y los que se quedan», Universo Gael, Accesibilidad, Contacto y Aventuras Introspectivas comparten el diseño de diciembre de 2026. Las demás conservan el anterior.
+Todas estas páginas están incluidas en el `sitemap.xml`. Las ocho comparten el diseño de diciembre de 2026.
 
 ### Características
 
@@ -67,6 +67,16 @@ Los mensajes llegan por [Formspree](https://formspree.io), a la dirección que e
 - Los objetos, las formas y los talismanes son dibujos SVG que están al principio del HTML, cada uno con su `id` (`dib-...`).
 - Lo que se deja en el pozo y las cartas se guardan fuera del repositorio. Si el servicio no responde, la página lo dice y sigue funcionando con lo que haya en el dispositivo.
 
+### Robot Literario
+
+Todo ocurre en el navegador: el texto no se envía ni se guarda.
+
+- Los sinónimos están en la lista `sinonimos` del script, y las muletillas, en `muletillas`. Para añadir una palabra se copia una línea.
+- `vacias` son las palabras tan corrientes que no se cuentan como repetidas.
+- `buscar` tiene las seis búsquedas. Cada una devuelve una lista de hallazgos, con su nombre y con los sitios del texto donde está.
+- Los signos pegados a una palabra no cuentan: «—dijo», «dijo» y «dijo—» son la misma.
+- En los flecos de la tela, cada frase es un hilo, y su largo es el número de palabras.
+
 ### Tecnologías
 
 - HTML5 semántico
@@ -90,8 +100,8 @@ Los mensajes llegan por [Formspree](https://formspree.io), a la dirección que e
 ├── assets/                         # Imágenes del sitio
 │   ├── portada-*.webp              # Portadas de los dos libros
 │   ├── logo-gael.webp              # Logotipo de «Gael»
-│   ├── marca-autor.webp            # Marca de autor de las páginas nuevas
-│   ├── marca.webp                  # Marca de autor de las demás páginas
+│   ├── marca-autor.webp            # Marca de autor
+│   ├── marca.webp                  # Marca de autor del diseño anterior. Ya no se usa
 │   ├── roble*.webp                 # Roble entero. Los archivos con número son para el teléfono
 │   ├── copa*.webp, raices*.webp    # Copa y raíces del roble
 │   ├── bosque-*.webp               # Bosque de «Gael»
@@ -109,7 +119,10 @@ Los mensajes llegan por [Formspree](https://formspree.io), a la dirección que e
 │   ├── mapa-estrellas.webp         # El aro del mapa, en Aventuras Introspectivas
 │   ├── plaza*.webp, pozo*.webp     # La plaza, el pozo desde arriba y desde el fondo
 │   ├── gruta*.webp                 # La gruta de La Correspondencia
-│   ├── compartir-*.jpg             # Imágenes que salen al compartir cada libro
+│   ├── taller*.webp               # El taller de Robot Literario, con el libro abierto
+│   ├── nudo.webp, cordon.webp, lazada.webp, varilla.webp, lino.webp # La tela y de dónde cuelga
+│   ├── carretes.webp               # Los seis carretes, con cuatro cantidades de hilo cada uno
+│   ├── compartir-*.jpg             # Imágenes que salen al compartir cada libro y Robot Literario
 │   └── autor.jpg                   # Foto del autor
 ├── favicon.png                     # Icono del sitio
 ├── og-image.jpg                    # Imagen para compartir la página principal y las secundarias
