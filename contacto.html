@@ -3,455 +3,1201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0a13">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131A42">
+<meta name="color-scheme" content="light">
 <link rel="icon" type="image/png" href="favicon.png">
+<title>Contacto — Arruda Van der Ley</title>
 <link rel="canonical" href="https://arrudavanderley.com/contacto.html">
-<title>Contacto - Arruda Van der Ley</title>
 <meta name="description" content="Escríbeme: una pregunta, una reseña, un pensamiento que quieras compartir. Este espacio es para ti.">
-<meta property="og:title" content="Contacto - Arruda Van der Ley">
+<meta property="og:title" content="Contacto — Arruda Van der Ley">
 <meta property="og:description" content="Escríbeme: una pregunta, una reseña, un pensamiento que quieras compartir. Este espacio es para ti.">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Contacto - Arruda Van der Ley">
 <meta property="og:url" content="https://arrudavanderley.com/contacto.html">
 <meta property="og:image" content="https://arrudavanderley.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El nombre Arruda Van der Ley, las portadas de sus dos novelas y un roble con la copa de día y las raíces en la noche">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arrudavanderley.com/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Belleza&amp;family=Cinzel:wght@700&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
 <style>
-:root{
-  color-scheme:dark;
-  --void:#0b0a13;
-  --panel:#17131f;
-  --gold:#c9a35f;
-  --gold-bright:#e0c07f;
-  --cream:#e9e2d0;
-  --muted:#8f8272;
+/* ----- Base ----- */
+html { background: #1A2455; scroll-behavior: smooth; }
+body { margin: 0; }
+a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
+[hidden] { display: none !important; }
+.pagina {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;background:var(--void);}
-body{
-  background:var(--void);
-  color:var(--cream);
-  font-family:'EB Garamond',Georgia,serif;
-  font-size:1.125rem;
-  line-height:1.75;
-  overflow-x:hidden;
+.web * { box-sizing: border-box; min-width: 0; }
+:where(.web) :where(h1,h2,h3,p,ul,figure,blockquote,figcaption) { margin: 0; padding: 0; }
+:where(.web) :where(ul) { list-style: none; }
+:where(.web) :where(img) { display: block; }
+:where(.web) :where(a) { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:where(.web) :where(button) { font-family: inherit; color: inherit; }
+.web a:focus-visible, .web button:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+  border-radius: 3px;
 }
-h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;color:var(--gold-bright);}
-a{color:inherit;text-decoration:none;}
-img{max-width:100%;display:block;}
-a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
-.skip-link{position:absolute;top:0;left:0.6rem;z-index:200;background:var(--gold);color:var(--void);padding:0.6rem 1.1rem;border-radius:4px;text-decoration:none;font-weight:600;line-height:1.3;max-width:calc(100vw - 1.2rem);transform:translateY(-100%);transition:transform 0.2s ease;}
-.skip-link:focus-visible{transform:translateY(0.6rem);}
-
-/* HILO CONDUCTOR */
-.thread-track{position:fixed;left:10px;top:0;bottom:0;width:2px;background:rgba(201,163,95,0.15);z-index:40;}
-.thread-fill{position:absolute;top:0;left:0;width:100%;height:0%;background:linear-gradient(var(--gold-bright),var(--gold));}
-@media(max-width:640px){.thread-track{left:6px;}}
-
-/* NAV */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  display:flex;justify-content:center;gap:1.8rem;flex-wrap:wrap;
-  padding:1.2rem 7rem;
-  opacity:0;transform:translateY(-8px);
-  transition:opacity 0.5s ease,transform 0.5s ease,background 0.4s ease;
-  pointer-events:none;
+.web .letra-titulo {
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
 }
-nav.scrolled{
-  opacity:1;transform:translateY(0);pointer-events:auto;
-  background:rgba(11,10,19,0.78);backdrop-filter:blur(10px);
-  border-bottom:1px solid rgba(201,163,95,0.15);
+.ancho { width: min(1200px, 100% - 48px); margin-inline: auto; position: relative; }
+
+/* ----- Cabecera, menú e idiomas ----- */
+.saltar {
+  position: absolute;
+  left: 24px;
+  top: -60px;
+  z-index: 20;
+  padding: 10px 16px;
+  background: #2D5124;
+  color: #F3F1F0;
 }
-nav a{font-family:'Cormorant Garamond',serif;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);transition:color 0.3s ease;}
-nav a:hover{color:var(--gold-bright);}
-.lang-switch{position:fixed;top:1rem;right:1rem;z-index:101;display:flex;gap:0.5rem;align-items:center;background:rgba(11,10,19,0.55);backdrop-filter:blur(6px);padding:0.4rem 0.7rem;border-radius:20px;border:1px solid rgba(201,163,95,0.28);}
-.lang-btn{font-family:'Cormorant Garamond',serif;font-size:0.72rem;letter-spacing:0.08em;color:var(--muted);background:none;border:none;padding:0.15rem 0.2rem;cursor:pointer;transition:color 0.3s ease;}
-.lang-btn:hover{color:var(--gold-bright);}
-.lang-btn.active{color:var(--gold);border-bottom:1px solid var(--gold);}
-@media(max-width:640px){.lang-switch{top:0.7rem;right:0.7rem;padding:0.3rem 0.5rem;}}
-.share-fab{position:fixed;bottom:1.3rem;right:1.3rem;z-index:101;width:46px;height:46px;border-radius:50%;background:rgba(11,10,19,0.55);backdrop-filter:blur(6px);border:1px solid rgba(201,163,95,0.28);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:color 0.3s ease,border-color 0.3s ease,transform 0.3s ease;}
-.share-fab:hover{color:var(--gold-bright);border-color:rgba(201,163,95,0.55);transform:translateY(-2px);}
-.share-toast{position:fixed;bottom:5rem;right:1.3rem;z-index:101;background:rgba(11,10,19,0.9);border:1px solid rgba(201,163,95,0.3);color:var(--cream);padding:0.55rem 1rem;border-radius:4px;font-size:0.78rem;letter-spacing:0.03em;font-family:'Cormorant Garamond',serif;}
-@media(max-width:640px){.share-fab{bottom:1rem;right:1rem;width:42px;height:42px;} .share-toast{bottom:4.4rem;right:1rem;}}
-
-/* HERO */
-.hero{
-  position:relative;overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:3.5rem 1.5rem 4.5rem;
-  background:radial-gradient(ellipse at 50% 45%, var(--panel) 0%, var(--void) 65%);
+.saltar:focus { top: 10px; }
+.cabecera { position: absolute; left: 0; right: 0; top: 0; z-index: 9; }
+.cabecera[data-abierto=si] { background: var(--menu); box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .5); }
+.web .cabecera-barra { position: relative; display: flex; align-items: center; gap: 26px; min-height: 68px; }
+.marca { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-right: auto; text-decoration: none; }
+.marca img { width: 66px; height: auto; }
+.web .navegacion { display: none; gap: 28px; font-size: 19px; }
+.navegacion a { text-decoration: none; padding: 10px 0; white-space: nowrap; }
+.navegacion a:hover, .menu a:hover { text-decoration: underline; }
+.navegacion a[aria-current], .menu a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
 }
-.geometry-bg{
-  position:absolute;top:50%;left:50%;
-  width:min(150vw,880px);height:min(150vw,880px);
-  transform:translate(-50%,-50%) scale(1);
-  color:var(--gold);opacity:0.16;z-index:1;
-  animation:breathe 9s ease-in-out infinite;
+.idiomas { display: none; gap: 2px; }
+.web .idiomas button {
+  border: 0;
+  background: none;
+  padding: 10px 7px;
+  min-height: 44px;
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-size: 17px;
+  cursor: pointer;
+  opacity: .86;
 }
-@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.035);}}
-.hero>*:not(.geometry-bg){position:relative;z-index:2;}
-.eyebrow{font-family:'Cormorant Garamond',serif;font-size:0.85rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;white-space:pre-line;line-height:1.6;}
-.hero h1{font-size:clamp(3.2rem,11vw,6.5rem);font-weight:700;line-height:1;letter-spacing:0.02em;margin-bottom:1.5rem;}
-.tagline{max-width:36rem;font-size:1.05rem;font-style:italic;color:var(--cream);opacity:0.85;margin:0 auto 2rem;}
-.author-name{font-family:'Cormorant Garamond',serif;font-size:1rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:3rem;}
-.cta-group{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
-.btn-primary,.btn-secondary{padding:0.9rem 2.1rem;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;border-radius:2px;transition:all 0.3s ease;display:inline-block;}
-.btn-primary{background:var(--gold);color:var(--void);}
-.btn-primary:hover{background:var(--gold-bright);transform:translateY(-2px);box-shadow:0 10px 26px rgba(201,163,95,0.25);}
-.btn-secondary{border:1px solid var(--gold);color:var(--gold-bright);}
-.btn-secondary:hover{background:rgba(201,163,95,0.1);transform:translateY(-2px);}
-.scroll-cue{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);color:var(--gold);font-size:1.4rem;animation:bob 2.5s ease-in-out infinite;}
-@keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,10px);}}
-
-/* DIVISORES (vesica piscis, unidad mínima del patrón del hero) */
-.divider{display:flex;justify-content:center;padding:0.25rem 0 2.5rem;color:var(--gold);opacity:0.55;}
-.divider svg{width:56px;height:22px;}
-
-/* SECCIONES */
-section.content{max-width:700px;margin:0 auto;padding:4.5rem 1.5rem;scroll-margin-top:80px;background-color:var(--void);}
-section.content h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:2rem;text-align:center;}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity 0.9s ease,transform 0.9s ease;}
-.reveal.visible{opacity:1;transform:translateY(0);}
-
-.placeholder{border:1px dashed rgba(201,163,95,0.45);border-radius:4px;padding:1.75rem;color:var(--muted);font-style:italic;background:rgba(201,163,95,0.03);font-size:1rem;line-height:1.7;}
-
-/* FRAGMENTO */
-.excerpt-note{text-align:center;color:var(--muted);font-size:0.9rem;font-style:italic;margin-bottom:2.2rem;}
-.excerpt-body{max-width:620px;margin:0 auto;}
-.excerpt-body h3{font-size:1.25rem;text-align:center;margin-bottom:1.4rem;color:var(--gold-bright);}
-.excerpt-body p{margin-bottom:1.3rem;color:var(--cream);}
-
-
-/* AUTOR */
-.author-photo{width:136px;height:136px;border-radius:50%;border:1px solid rgba(201,163,95,0.45);display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;color:var(--muted);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.4);}
-.author-photo img{width:100%;height:100%;object-fit:cover;}
-
-/* COMPRAR */
-.buy-wrap{display:flex;gap:2.8rem;align-items:center;flex-wrap:wrap;justify-content:center;}
-.cover-placeholder{width:210px;height:315px;border:1px dashed rgba(201,163,95,0.45);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-style:italic;font-size:0.9rem;padding:1.5rem;flex-shrink:0;box-shadow:0 20px 50px rgba(0,0,0,0.4);}
-.buy-cards{display:grid;gap:1.1rem;flex:1;min-width:230px;max-width:320px;}
-.buy-card{border:1px solid rgba(201,163,95,0.5);border-radius:4px;padding:1.2rem 1.4rem;display:flex;justify-content:space-between;align-items:center;transition:all 0.3s ease;}
-.print-edition{max-width:600px;margin:2.5rem auto 0;}
-.print-edition figure{margin:0 0 1.8rem;text-align:center;}
-.print-edition img{max-width:100%;width:380px;height:auto;display:block;margin:0 auto;}
-.print-edition h3{text-align:center;}
-.print-edition figcaption{margin-top:0.7rem;font-size:0.8rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;}
-.print-edition h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;color:var(--gold);font-size:1.15rem;margin:1.8rem 0 0.8rem;}
-.edicion-lead{text-align:center;}
-.edicion-closing{text-align:center;margin-top:2rem;}
-.edicion-specs{list-style:none;padding:0;margin:0 0 1.5rem;}
-.edicion-specs li{padding:0.5rem 0;border-bottom:1px solid rgba(201,163,95,0.15);}
-.edicion-specs li:last-child{border-bottom:none;}
-.buy-card:hover{background:rgba(201,163,95,0.06);border-color:var(--gold);transform:translateX(4px);}
-.buy-card .lang{font-family:'Cormorant Garamond',serif;font-size:1.05rem;letter-spacing:0.04em;}
-.buy-card .arrow{color:var(--gold);}
-
-/* PIE */
-footer{text-align:center;padding:4rem 1.5rem 3rem;color:var(--muted);font-size:0.85rem;border-top:1px solid rgba(201,163,95,0.12);margin-top:1.5rem;}
-.footer-mark{width:96px;height:auto;margin:0 auto 1.5rem;opacity:0.9;}
-.footer-a11y{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(201,163,95,0.12);max-width:440px;margin-left:auto;margin-right:auto;}
-.footer-a11y p{font-size:0.75rem;line-height:1.6;}
-.footer-a11y a{font-size:0.75rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px;}
-.footer-a11y a:hover{color:var(--gold);}
-
-@media(prefers-reduced-motion:reduce){
-  .geometry-bg{animation:none;}
-  .reveal{transition:none;opacity:1;transform:none;}
-  .scroll-cue{animation:none;}
+.web .idiomas button[aria-pressed=true] {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
 }
-@media(max-width:640px){
-  .buy-wrap{flex-direction:column;}
-  .cover-placeholder{width:175px;height:262px;}
-  nav{gap:1rem;padding:1rem 5.5rem;}
-  nav a{font-size:0.68rem;}
-  .hero{padding:1.6rem 1.5rem 2rem;}
-  .logo-img{max-width:min(58vw,300px);margin:0 auto 0.8rem;}
-  .eyebrow{margin-bottom:0.8rem;line-height:1.42;}
-  .tagline{margin:0 auto 1rem;}
-  .author-name{margin-bottom:0.5rem;}
+.lenguas { display: flex; justify-content: flex-end; gap: 2px; margin: 0 auto -8px; padding-top: 2px; }
+.web .lenguas button {
+  border: 0;
+  background: none;
+  padding: 8px 8px 9px;
+  min-height: 44px;
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.15;
+  cursor: pointer;
+  opacity: .86;
+}
+.web .lenguas button:last-child { margin-right: -8px; }
+.web .lenguas button[aria-pressed=true] {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
+}
+.web .boton-menu {
+  border: 1.5px solid currentColor;
+  background: none;
+  border-radius: 4px;
+  min-height: 44px;
+  padding: 4px 16px 7px;
+  font-size: 19px;
+  cursor: pointer;
+}
+.menu { padding: 6px 0 18px; }
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  font-size: 23px;
+  text-decoration: none;
+  border-top: 1px solid var(--raya);
 }
 
-.logo-img{max-width:min(85vw,480px);width:100%;height:auto;margin:0 auto 1.5rem;-webkit-mask-image:radial-gradient(ellipse 60% 65% at 50% 50%, black 55%, transparent 100%);mask-image:radial-gradient(ellipse 60% 65% at 50% 50%, black 55%, transparent 100%);}
-.cover-img{width:210px;height:auto;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,0.5);flex-shrink:0;border:1px solid rgba(201,163,95,0.55);outline:1px solid rgba(201,163,95,0.22);outline-offset:4px;}
-@media(max-width:640px){.cover-img{width:175px;}}
-.synopsis-body{max-width:600px;margin:0 auto;}
-.universo-link-line{text-align:center;margin-top:2rem;font-size:0.95rem;color:var(--muted);}
-.universo-link{color:var(--gold);text-transform:uppercase;letter-spacing:0.06em;font-weight:600;text-decoration:underline;text-underline-offset:3px;transition:color 0.3s ease;}
-.universo-link:hover{color:var(--gold-bright);}
-.synopsis-body p{margin-bottom:1.2rem;color:var(--cream);}
-.synopsis-body p:last-child{margin-bottom:0;}
-.synopsis-body p.synopsis-hook{font-style:italic;font-size:1.15rem;color:var(--gold-bright);text-align:center;margin-bottom:1.5rem;}
-.author-bio{max-width:600px;margin:0 auto;}
-.author-bio p{color:var(--cream);margin-bottom:1.5rem;}
-.author-link{display:block;text-align:center;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:0.9rem;letter-spacing:0.05em;}
-.author-link:hover{color:var(--gold-bright);}
-.excerpt-body p.chapter-label{text-align:center;font-family:'Cormorant Garamond',serif;letter-spacing:0.2em;text-transform:uppercase;font-size:0.85rem;color:var(--gold);margin-bottom:2.5rem;}
-.excerpt-section{margin-bottom:3rem;}
-.excerpt-section h3{font-size:1.15rem;text-align:center;margin-bottom:1.4rem;letter-spacing:0.03em;color:var(--gold-bright);}
-.excerpt-section p{margin-bottom:1.3rem;color:var(--cream);}
-.excerpt-section p:first-of-type::first-letter{font-family:'Cormorant Garamond',serif;font-size:3.3rem;line-height:0.72;float:left;padding-right:0.5rem;padding-top:0.25rem;color:var(--gold);}
-.excerpt-body p.excerpt-continues{text-align:center;color:var(--muted);font-style:italic;font-size:0.9rem;margin-top:1rem;}
+/* ----- Botones, títulos y portadas ----- */
+.aviso {
+  font-size: 17px;
+  line-height: 1.4;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: var(--aviso);
+  color: var(--aviso-t);
+  max-width: 420px;
+}
+.web .boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 8px 26px 11px;
+  border-radius: 4px;
+  border: 1.5px solid var(--boton);
+  background: var(--boton);
+  color: var(--boton-t);
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-size: 20px;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.web .boton:hover { filter: brightness(1.12); }
+.web .boton-claro { background: transparent; color: inherit; border-color: currentColor; }
+.web .boton-claro:hover { filter: none; text-decoration: underline; }
+.botones { display: flex; flex-wrap: wrap; gap: 12px; }
+.web .titulo-seccion { font-size: 34px; }
+.portada {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 22px 44px -16px rgba(3, 8, 20, .7), 0 2px 7px rgba(3, 8, 20, .4);
+}
+.portada-blanca {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #d6d2cc, 0 22px 44px -16px rgba(46, 34, 20, .6), 0 2px 7px rgba(46, 34, 20, .28);
+}
 
-.thought{font-style:italic;font-weight:700;color:var(--cream);}
-.isbn{display:block;font-size:0.72rem;letter-spacing:0.03em;color:var(--muted);font-style:normal;font-weight:400;margin-top:0.3rem;}
-.isni-line{text-align:center;font-size:0.78rem;color:var(--muted);letter-spacing:0.05em;margin-top:1.2rem;}
-.review-list{max-width:640px;margin:0 auto 2.5rem;display:flex;flex-direction:column;text-align:center;}
-.review-card{padding:2.2rem 0;border-top:1px solid rgba(201,163,95,0.18);}
-.review-card:first-child{border-top:none;padding-top:0;}
-.review-quote{font-style:italic;color:var(--cream);line-height:1.85;font-size:1.05rem;}
-.review-quote::before{content:"\201C";font-family:'Cormorant Garamond',Georgia,serif;font-style:normal;color:var(--gold);font-size:2.4rem;line-height:0;vertical-align:-0.5rem;margin-right:0.15rem;}
-.review-quote::after{content:"\201D";font-family:'Cormorant Garamond',Georgia,serif;font-style:normal;color:var(--gold);font-size:2.4rem;line-height:0;vertical-align:-0.5rem;margin-left:0.15rem;}
-.review-meta{font-family:'Cormorant Garamond',serif;font-size:0.85rem;letter-spacing:0.04em;color:var(--muted);margin-top:1.1rem;}
-#contacto h1{font-size:clamp(2rem,5vw,2.8rem);margin-bottom:1.5rem;text-align:center;}
-.contact-form{max-width:520px;margin:2rem auto 0;}
-.form-field{margin-bottom:1.4rem;}
-.form-field label{display:block;font-family:'Cormorant Garamond',Georgia,serif;color:var(--gold);font-size:0.95rem;letter-spacing:0.03em;margin-bottom:0.5rem;}
-.form-field input,.form-field select,.form-field textarea{width:100%;background:var(--panel);border:1px solid rgba(201,163,95,0.35);border-radius:4px;color:var(--cream);font-family:'EB Garamond',Georgia,serif;font-size:1rem;padding:0.7rem 0.9rem;transition:border-color 0.3s ease;}
-.form-field input:focus-visible,.form-field select:focus-visible,.form-field textarea:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px;border-color:var(--gold);}
-.form-field textarea{min-height:180px;resize:vertical;}
-.form-honey{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
-.form-submit{display:block;width:100%;padding:0.9rem 1.8rem;border:1px solid var(--gold);border-radius:4px;background:transparent;color:var(--gold-bright);text-decoration:none;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.1rem;letter-spacing:0.04em;cursor:pointer;transition:all 0.3s ease;}
-.form-submit:hover{background:var(--gold);color:var(--void);}
-.form-submit:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
-.form-submit:disabled{opacity:0.5;cursor:not-allowed;}
-.form-status{margin-top:1.2rem;text-align:center;font-size:0.95rem;padding:0.9rem;border-radius:4px;}
-.form-status.success{background:rgba(201,163,95,0.12);color:var(--gold-bright);border:1px solid rgba(201,163,95,0.35);}
-.form-status.error{background:rgba(180,80,80,0.1);color:#e0a0a0;border:1px solid rgba(180,80,80,0.3);}
-.form-status[hidden]{display:none;}
+/* ----- Tarjetas que pasan de lado ----- */
+.pases {
+  --an: min(80vw, 400px);
+  display: flex;
+  gap: 14px;
+  position: relative;
+  z-index: 3;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 8px calc((100% - var(--an))/2) 16px;
+}
+.pases::-webkit-scrollbar { display: none; }
+.web .pases:focus-visible { outline: 3px solid var(--foco); outline-offset: -4px; border-radius: 12px; }
+.pases>li {
+  flex: none;
+  width: var(--an);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 28px;
+  border: 1.5px solid var(--canto);
+}
+.controles { display: flex; align-items: center; justify-content: center; position: relative; z-index: 3; }
+.web .punto {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.punto+.punto::before {
+  content: "";
+  position: absolute;
+  left: -50%;
+  right: 50%;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -.75px;
+  background: var(--pto);
+  opacity: .5;
+  pointer-events: none;
+}
+.punto::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--pto);
+  transform: scale(.7);
+  transition: transform .25s;
+}
+.punto[aria-current=true]::after { transform: scale(1.5); }
+.web .flecha {
+  display: none;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.flecha svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.foto-redonda {
+  border-radius: 50%;
+  box-shadow: 0 0 0 7px #F3F1F0, 0 0 0 8.5px #2D5124, 0 0 0 15px #F3F1F0, 0 0 0 16px rgba(45, 81, 36, .45);
+}
+.web .capitulo { font-size: 22px; line-height: 1.2; color: var(--num); }
+.web .parte { font-size: 29px; line-height: 1.12; margin: 4px 0 20px; }
+
+/* ----- Pie de página ----- */
+.pie { position: relative; z-index: 3; padding: 52px 0 44px; font-size: 18px; }
+.pie-columnas { display: grid; gap: 30px; }
+.pie ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 20px; }
+.pie li a { display: inline-flex; align-items: center; min-height: 44px; font-size: 19px; text-decoration: none; }
+.pie li a:hover { text-decoration: underline; }
+.pie .idiomas { display: flex; margin-left: -7px; }
+.web .compartir {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  background: none;
+  padding: 7px 20px 9px 16px;
+  min-height: 48px;
+  font-size: 19px;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.web .compartir:hover span {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+.compartir svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.compartir circle { fill: currentColor; stroke: none; }
+.compartir+.aviso { margin-top: 12px; }
+.pie-marca { width: 120px; height: auto; margin-bottom: 22px; }
+@media (min-width: 900px) {
+  .pagina { font-size: 20px; }
+  .ancho { width: min(1200px, 100% - 96px); }
+  .web .cabecera-barra { min-height: 84px; }
+  .web .marca img { width: 84px; }
+  .web .navegacion { display: flex; }
+  .cabecera-barra .idiomas { display: flex; }
+  .lenguas { display: none; }
+  .web .boton-menu { display: none; }
+  .menu { display: none; }
+  .web .titulo-seccion { font-size: 48px; }
+  .web .capitulo { font-size: 25px; }
+  .web .parte { font-size: 38px; margin: 4px 0 26px; }
+  .pie-columnas { grid-template-columns: 1.1fr 1.4fr; gap: 60px; }
+  .pie { padding: 72px 0 60px; }
+  .pases { gap: 22px; }
+  .web .flecha { display: inline-flex; margin: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .punto::after { transition: none; }
+}
+
+/* ----- Colores de Contacto ----- */
+.web {
+  --menu: #141C46;
+  --foco: #FFD68E;
+  --raya: rgba(226, 222, 244, .26);
+  --boton: #27377D;
+  --boton-t: #FFFFFF;
+  --aviso: #FFE3B4;
+  --aviso-t: #17204A;
+}
+.pagina { background: #1A2455; color: #F5F2F4; }
+.web .saltar { background: #FFE3B4; color: #17204A; }
+
+/* ----- El cielo a la hora en que se encienden las ventanas. --hz es la altura del horizonte ----- */
+.inicio {
+  --an: max(432px, 100vw + 42px);
+  --hz: calc(.45*var(--an));
+  position: relative;
+  padding-bottom: calc(.80*var(--an));
+  background: linear-gradient(#131A42 0, #1E2A62 250px, #32438A 520px, #5C69B0 calc(100% - var(--hz) - 330px), #8F89C4 calc(100% - var(--hz) - 170px), #CBA5BF calc(100% - var(--hz) - 62px), #F8CFA6 calc(100% - var(--hz)), #1A2455 calc(100% - var(--hz) + 1px));
+}
+.estrellas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  opacity: .55;
+  -webkit-mask-image: linear-gradient(#000 30%, transparent);
+  mask-image: linear-gradient(#000 30%, transparent);
+}
+.lucero { position: absolute; right: 6px; top: 140px; width: 84px; height: 84px; }
+
+/* ----- El mar y el pueblo. .luces es lo que se enciende cuando llega el mensaje ----- */
+.mundo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--hz);
+  background: linear-gradient(#DDB0B4 0, #9890C2 9%, #5366A6 28%, #2A3B7C 62%, #1A2455 100%);
+}
+.mar { position: absolute; inset: 0; background: url("assets/brillos-mar.webp") 0 0/auto 100% repeat-x; }
+.pueblo { position: absolute; right: -22px; bottom: 0; width: var(--an); }
+.pueblo img { width: 100%; height: auto; }
+.luces { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.luz, .alfeizar { opacity: 0; transition: opacity 1.1s; }
+.alfeizar { transition-duration: .2s; }
+.inicio[data-luz=si] .luz, .inicio[data-envio=llego] .alfeizar { opacity: 1; }
+
+/* ----- El título y la carta ----- */
+.dos-columnas { z-index: 2; }
+.presentacion { position: relative; padding-top: 134px; }
+.web .titulo-pagina { font-size: 54px; line-height: 1; color: #FFFFFF; overflow-wrap: anywhere; }
+.entrada { margin-top: 18px; font-size: 22px; line-height: 1.48; max-width: 27em; text-wrap: pretty; }
+.carta {
+  --s: .62;
+  --aw: 104px;
+  --ar: 6px;
+  --foco: #A3620C;
+  position: relative;
+  margin: 34px -12px 0;
+  padding: 26px 22px 40px;
+  border-radius: 5px;
+  background: linear-gradient(#FBF9F6, #F4F1F0);
+  color: #17204A;
+  box-shadow: 0 24px 50px -18px rgba(12, 17, 48, .62), 0 2px 6px rgba(12, 17, 48, .3);
+}
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ----- Los campos ----- */
+.campo { margin-bottom: 20px; }
+.web .campo label, .web .motivo legend {
+  display: block;
+  padding: 0;
+  margin-bottom: 6px;
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-size: 21px;
+  line-height: 1.2;
+  color: #27377D;
+}
+.web .campo input, .web .campo textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-bottom: 2px solid #4C5CA3;
+  border-radius: 4px 4px 0 0;
+  padding: 9px 12px 8px;
+  background-color: #FFFFFF;
+  font-family: inherit;
+  font-size: 21px;
+  line-height: 1.5;
+  color: #17204A;
+  caret-color: #B4553D;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.web .campo textarea {
+  min-height: 194px;
+  max-height: 70vh;
+  field-sizing: content;
+  resize: vertical;
+  padding: 3px 12px 9px;
+  line-height: 36px;
+  background-image: linear-gradient(transparent 35px, #CBD0E8 35px);
+  background-size: 100% 36px;
+  background-position: 0 -1px;
+  background-attachment: local;
+}
+.web .carta :is(input,textarea):focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 9px rgba(255, 214, 142, .75);
+}
+
+/* ----- Los sellos ----- */
+.motivo { min-inline-size: 0; margin: 0 0 20px; padding: 0; border: 0; }
+.sellos { display: grid; grid-template-columns: repeat(2, auto); gap: 6px; }
+.sello { position: relative; }
+.sello input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.sello label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 70px;
+  padding: 6px 7px;
+  border-radius: 5px;
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-size: 18px;
+  line-height: 1.1;
+  color: #17204A;
+  overflow-wrap: anywhere;
+}
+.sello svg {
+  flex: none;
+  width: 44px;
+  height: auto;
+  filter: drop-shadow(0 1px 2px rgba(23, 32, 74, .45));
+  transition: transform .25s;
+}
+.sello input:hover+label svg { transform: rotate(-3deg); }
+.sello input:checked+label { background: #FFFFFF; box-shadow: inset 0 0 0 2px #27377D; }
+.sello input:checked+label svg { transform: rotate(-5deg) scale(1.08); }
+.sello input:focus-visible+label {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+  box-shadow: inset 0 0 0 2px #27377D, 0 0 0 9px rgba(255, 214, 142, .75);
+}
+
+/* ----- El botón y el aviso ----- */
+.envio { position: relative; min-height: 142px; }
+.web .envio .boton { min-width: 190px; }
+.web .envio .boton:disabled { opacity: 1; cursor: wait; background: #5A68A5; border-color: #5A68A5; }
+.estado { margin-top: 12px; font-size: 19px; line-height: 1.36; font-weight: 500; color: #1F5A49; }
+.estado[data-tipo=mal] { padding-right: 112px; color: #9A2C27; }
+
+/* ----- El pájaro y la rama. data-envio dice dónde está: espera, enviando, vuela o llego ----- */
+.ave {
+  position: absolute;
+  right: var(--ar);
+  bottom: calc(17px*var(--s));
+  z-index: 4;
+  width: var(--aw);
+  height: calc(.7253*var(--aw));
+  pointer-events: none;
+}
+.ave svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: opacity .35s; }
+.web .ave-volando, .inicio[data-envio=vuela] .ave-posada, .inicio[data-envio=llego] .ave-posada {
+  opacity: 0;
+  transition: none;
+}
+.web .inicio[data-envio=vuela] .ave-volando { opacity: 1; }
+.ave-cabeza { transform-box: view-box; transform-origin: 62px 66px; transition: transform .45s; }
+.carta:focus-within .ave-cabeza { transform: rotate(-10deg); }
+.inicio[data-envio=enviando] .ave-cabeza { transform: rotate(9deg); }
+.ala { transform-box: view-box; transform-origin: 82px 68px; }
+.inicio[data-envio=vuela] .ala { animation: aletea .24s infinite alternate ease-in-out; }
+.timbre { fill: var(--timbre, #2F6A5A); }
+.carta:has([value=Reseña]:checked) { --timbre: #B4553D; }
+.carta:has([value=Pregunta]:checked) { --timbre: #222F6B; }
+.carta:has([value=Otro]:checked) { --timbre: #5B78B4; }
+.rama {
+  position: absolute;
+  right: calc(var(--ar) + .451*var(--aw) - 230px*var(--s));
+  bottom: calc(-188px*var(--s));
+  z-index: 3;
+  width: calc(920px*var(--s));
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+.pie { background: linear-gradient(#1A2455, #141B44); }
+@keyframes aletea {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-.55); }
+}
+
+/* ----- Teléfonos muy estrechos ----- */
+@media (max-width: 349px) {
+  .web .titulo-pagina { font-size: 46px; }
+  .carta { padding-inline: 16px; }
+  .sello label { gap: 6px; padding-inline: 5px; font-size: 16.5px; }
+  .sello svg { width: 38px; }
+}
+
+/* ----- Teléfonos anchos ----- */
+@media (min-width: 430px) {
+  .carta { --s: .74; }
+}
+@media (min-width: 520px) {
+  .carta { --s: .92; }
+}
+
+/* ----- Pantallas medianas ----- */
+@media (min-width: 600px) {
+  .inicio { --an: 720px; padding-bottom: 500px; }
+  .lucero { right: 24px; top: 120px; width: 120px; height: 120px; }
+  .pueblo { left: 0; right: auto; }
+  .dos-columnas { width: min(640px, 100% - 48px); }
+  .presentacion { padding-top: 150px; }
+  .web .titulo-pagina { font-size: 66px; }
+  .entrada { font-size: 23px; }
+  .carta { --s: 1; --aw: 138px; --ar: 22px; margin: 40px 0 0; padding: 36px 42px 50px; }
+  .datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; }
+  .sellos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .sello label {
+    flex-direction: column;
+    gap: 9px;
+    min-height: 122px;
+    padding: 12px 4px 10px;
+    font-size: 19px;
+    text-align: center;
+  }
+  .sello svg { width: 56px; }
+  .estado { max-width: 20em; font-size: 20px; }
+  .estado[data-tipo=mal] { max-width: calc(100% - 134px); padding-right: 0; }
+  .rama { right: calc(var(--ar) + .451*var(--aw) - 870px*var(--s)); width: calc(1560px*var(--s)); }
+}
+
+/* ----- Ordenador ----- */
+@media (min-width: 900px) {
+  .inicio {
+    --an: clamp(720px, 45vw, 900px);
+    padding-bottom: 158px;
+    background: linear-gradient(#131A42 0, #1B265B 200px, #28367A calc(100% - var(--hz) - 300px), #46569F calc(100% - var(--hz) - 196px), #8F89C4 calc(100% - var(--hz) - 116px), #CBA5BF calc(100% - var(--hz) - 48px), #F8CFA6 calc(100% - var(--hz)), #1A2455 calc(100% - var(--hz) + 1px));
+  }
+  .lucero { right: calc(min(600px, 54vw) + 50px); top: 78px; }
+  .pueblo { left: min(0px, 50% + min(600px, 50% - 48px) - min(600px, 54vw) - 740px); }
+  .dos-columnas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(600px, 54vw);
+    gap: 0 56px;
+    align-items: start;
+    width: min(1200px, 100% - 96px);
+  }
+  .presentacion { padding-top: 178px; }
+  .web .titulo-pagina { font-size: min(88px, 7.2vw); }
+  .entrada { margin-top: 26px; font-size: 23px; }
+  .carta { --s: .9; --aw: 138px; --ar: 26px; margin: 116px 0 0; padding: 36px 44px 48px; }
+  .envio { min-height: 128px; }
+  .sello label { font-size: min(19px, 1.9vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sello svg, .ave-cabeza, .luz, .alfeizar, .ave svg { transition: none; }
+}
+@media (forced-colors:active) {
+  .sello input:checked+label { outline: 3px solid Highlight; outline-offset: -3px; }
+}
+
+/* ----- Detalles ----- */
+.derechos { margin-top: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 </style>
+<noscript><style>#menu[hidden], #resto[hidden] { display: block !important } #boton-menu, #seguir, #velar, #compartir, .idiomas, .lenguas, .controles, .guia, .elegir-libro { display: none !important } .cabecera { background: var(--menu) } .cabecera { position: relative } @media (min-width: 900px) { #menu[hidden] { display: none !important } }</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": "https://arrudavanderley.com/contacto.html#pagina",
+  "url": "https://arrudavanderley.com/contacto.html",
+  "name": "Contacto",
+  "inLanguage": [
+    "es",
+    "en",
+    "pt"
+  ],
+  "isPartOf": {
+    "@id": "https://arrudavanderley.com/#web"
+  },
+  "about": {
+    "@id": "https://arrudavanderley.com/#autor"
+  }
+}
+</script>
 </head>
-<body>
-<a href="#contenido" class="skip-link" data-i18n="skip-link">Saltar al contenido</a>
+<body class="web">
+<div class="pagina">
+  <a class="saltar" href="#contenido" data-i18n="saltar">Saltar al contenido</a>
+  <div class="cabecera" id="cabecera" data-abierto="no">
+    <div class="lenguas ancho" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
+      <button type="button" lang="es" data-idioma="es" aria-pressed="true">Español</button>
+      <button type="button" lang="en" data-idioma="en" aria-pressed="false">English</button>
+      <button type="button" lang="pt" data-idioma="pt" aria-pressed="false">Português</button>
+    </div>
+    <header class="cabecera-barra ancho">
+      <a class="marca" href="index.html" aria-label="Arruda Van der Ley, inicio" data-i18n-aria="a-inicio">
+        <img src="assets/marca-autor.webp" alt="" width="300" height="110">
+      </a>
+      <nav class="navegacion letra-titulo" aria-label="Principal" data-i18n-aria="a-principal">
+        <a href="gael.html">Gael</a>
+        <a href="gaelylosquesequedan.html" lang="es">Los que se quedan</a>
+        <a href="universogael.html" data-i18n="nav-universo">Universo Gael</a>
+        <a href="index.html" data-i18n="nav-autor">El autor</a>
+      </nav>
+      <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
+        <button type="button" data-idioma="es" aria-pressed="true" aria-label="Español">ES</button>
+        <button type="button" data-idioma="en" aria-pressed="false" aria-label="English">EN</button>
+        <button type="button" data-idioma="pt" aria-pressed="false" aria-label="Português">PT</button>
+      </div>
+      <button class="boton-menu letra-titulo" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu" data-i18n="menu-abrir">Menú</button>
+    </header>
+    <div class="menu ancho" id="menu" hidden>
+      <nav class="letra-titulo" aria-label="Menú" data-i18n-aria="a-menu">
+        <a href="gael.html">Gael</a>
+        <a href="gaelylosquesequedan.html" lang="es">Los que se quedan</a>
+        <a href="universogael.html" data-i18n="nav-universo">Universo Gael</a>
+        <a href="index.html" data-i18n="nav-autor">El autor</a>
+        <a href="contacto.html" aria-current="page" data-i18n="contacto">Contacto</a>
+      </nav>
+    </div>
+  </div>
+  <main id="contenido" tabindex="-1">
 
-<div class="thread-track" aria-hidden="true"><div class="thread-fill" id="threadFill"></div></div>
+    <!-- La hora en que se encienden las ventanas -->
+    <section class="inicio" data-envio="espera" data-luz="no">
+      <img class="estrellas" src="assets/estrellas.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async">
+      <div class="ancho dos-columnas">
+        <svg class="lucero" viewBox="-42 -42 84 84" aria-hidden="true">
+          <defs>
+            <radialGradient id="ct-g3">
+              <stop offset="0" stop-color="#FFF6DC" stop-opacity=".9"></stop>
+              <stop offset=".2" stop-color="#FFEFC8" stop-opacity=".32"></stop>
+              <stop offset="1" stop-color="#FFEFC8" stop-opacity="0"></stop>
+            </radialGradient>
+          </defs>
+          <circle r="40" fill="url(#ct-g3)"></circle>
+          <path d="M0 -15L2.600 -2.600L15 0L2.600 2.600L0 15L-2.600 2.600L-15 0L-2.600 -2.600Z" fill="#FFFBEE"></path>
+        </svg>
+        <div class="presentacion">
+          <h1 class="titulo-pagina letra-titulo" data-i18n="contacto">Contacto</h1>
+          <p class="entrada" data-i18n="contact-intro">Si Gael te ha dejado algo —⁠una pregunta, una reseña, un pensamiento que quieras compartir⁠— este espacio es para ti.</p>
+        </div>
 
-<div class="lang-switch" role="group" aria-label="Idioma / Language">
-  <button type="button" class="lang-btn active" data-lang="es">ES</button>
-  <button type="button" class="lang-btn" data-lang="en">EN</button>
-  <button type="button" class="lang-btn" data-lang="pt">PT</button>
+        <!-- La carta. Los mensajes llegan por Formspree -->
+        <form class="carta" id="formulario" action="https://formspree.io/f/xgogggpk" method="POST">
+          <input name="_subject" type="hidden" value="Nuevo mensaje desde arrudavanderley.com">
+          <input name="_next" type="hidden" value="https://arrudavanderley.com/contacto.html?enviado=1">
+          <div class="trampa" aria-hidden="true">
+            <label for="_honey">No llenar</label>
+            <input id="_honey" autocomplete="off" name="_gotcha" tabindex="-1" type="text">
+          </div>
+          <div class="datos">
+            <div class="campo">
+              <label for="cf-name" data-i18n="contact-label-name">Nombre</label>
+              <input id="cf-name" type="text" name="name" autocomplete="name" required>
+            </div>
+            <div class="campo">
+              <label for="cf-email" data-i18n="contact-label-email">Correo electrónico</label>
+              <input id="cf-email" type="email" name="email" autocomplete="email" required>
+            </div>
+          </div>
+
+          <!-- El motivo, en sellos -->
+          <fieldset class="motivo">
+            <legend data-i18n="contact-label-subject">Motivo</legend>
+            <div class="sellos">
+              <div class="sello">
+                <input id="cf-subject-comentario" type="radio" name="motivo" value="Comentario" checked>
+                <label for="cf-subject-comentario">
+                  <svg viewBox="0 0 56 68" aria-hidden="true">
+                    <path d="M0 0H0.95A1.85 1.85 0 0 0 4.65 0H6.55A1.85 1.85 0 0 0 10.25 0H12.15A1.85 1.85 0 0 0 15.85 0H17.75A1.85 1.85 0 0 0 21.45 0H23.35A1.85 1.85 0 0 0 27.05 0H28.95A1.85 1.85 0 0 0 32.65 0H34.55A1.85 1.85 0 0 0 38.25 0H40.15A1.85 1.85 0 0 0 43.85 0H45.75A1.85 1.85 0 0 0 49.45 0H51.35A1.85 1.85 0 0 0 55.05 0H56V0.98A1.85 1.85 0 0 0 56 4.68V6.65A1.85 1.85 0 0 0 56 10.35V12.32A1.85 1.85 0 0 0 56 16.02V17.98A1.85 1.85 0 0 0 56 21.68V23.65A1.85 1.85 0 0 0 56 27.35V29.32A1.85 1.85 0 0 0 56 33.02V34.98A1.85 1.85 0 0 0 56 38.68V40.65A1.85 1.85 0 0 0 56 44.35V46.32A1.85 1.85 0 0 0 56 50.02V51.98A1.85 1.85 0 0 0 56 55.68V57.65A1.85 1.85 0 0 0 56 61.35V63.32A1.85 1.85 0 0 0 56 67.02V68H55.05A1.85 1.85 0 0 0 51.35 68H49.45A1.85 1.85 0 0 0 45.75 68H43.85A1.85 1.85 0 0 0 40.15 68H38.25A1.85 1.85 0 0 0 34.55 68H32.65A1.85 1.85 0 0 0 28.95 68H27.05A1.85 1.85 0 0 0 23.35 68H21.45A1.85 1.85 0 0 0 17.75 68H15.85A1.85 1.85 0 0 0 12.15 68H10.25A1.85 1.85 0 0 0 6.55 68H4.65A1.85 1.85 0 0 0 0.95 68H0V67.02A1.85 1.85 0 0 0 0 63.32V61.35A1.85 1.85 0 0 0 0 57.65V55.68A1.85 1.85 0 0 0 0 51.98V50.02A1.85 1.85 0 0 0 0 46.32V44.35A1.85 1.85 0 0 0 0 40.65V38.68A1.85 1.85 0 0 0 0 34.98V33.02A1.85 1.85 0 0 0 0 29.32V27.35A1.85 1.85 0 0 0 0 23.65V21.68A1.85 1.85 0 0 0 0 17.98V16.02A1.85 1.85 0 0 0 0 12.32V10.35A1.85 1.85 0 0 0 0 6.65V4.68A1.85 1.85 0 0 0 0 0.98Z" fill="#FFFDF7"></path>
+                    <g>
+                      <rect x="5" y="5" width="46" height="58" fill="#2F6A5A"></rect>
+                      <circle cx="28" cy="33" r="20" fill="#3F8069"></circle>
+                      <g transform="translate(23.500 53) rotate(14) scale(2.45)">
+                        <path d="M0 0C.6-1.6 1.2-2.2.9-3.4C2.2-3.2 3.3-4 3.2-5.3C2.8-6 2-6.2 1.9-6.9C3.2-6.9 4.3-7.9 4-9.4C3.5-10.2 2.5-10.3 2.3-11C3.2-11.3 3.8-12.4 3.3-13.6C2.5-15.2 1.2-15.6 0-16.6C-1.2-15.6-2.5-15.2-3.3-13.6C-3.8-12.4-3.2-11.3-2.3-11C-2.5-10.3-3.5-10.2-4-9.4C-4.3-7.9-3.2-6.9-1.9-6.9C-2-6.2-2.8-6-3.2-5.3C-3.3-4-2.2-3.2-.9-3.4C-1.2-2.2-.6-1.6 0 0Z" fill="#F6D28E"></path>
+                        <path d="M0 0C.6-1.6 1.2-2.2.9-3.4C2.2-3.2 3.3-4 3.2-5.3C2.8-6 2-6.2 1.9-6.9C3.2-6.9 4.3-7.9 4-9.4C3.5-10.2 2.5-10.3 2.3-11C3.2-11.3 3.8-12.4 3.3-13.6C2.5-15.2 1.2-15.6 0-16.6Z" fill="#E2AE5C"></path>
+                        <path d="M0 2V-14M0 -4l2 -1.300M0 -4l-2 -1.300M0 -8l2.500 -1.500M0 -8l-2.500 -1.500M0 -11.500l1.600 -1.100M0 -11.500l-1.600 -1.100" stroke="#8A5A2A" stroke-width=".42" fill="none" stroke-linecap="round"></path>
+                      </g>
+                    </g>
+                  </svg>
+                  <span data-i18n="contact-opt-comment">Comentario</span>
+                </label>
+              </div>
+              <div class="sello">
+                <input id="cf-subject-resena" type="radio" name="motivo" value="Reseña">
+                <label for="cf-subject-resena">
+                  <svg viewBox="0 0 56 68" aria-hidden="true">
+                    <path d="M0 0H0.95A1.85 1.85 0 0 0 4.65 0H6.55A1.85 1.85 0 0 0 10.25 0H12.15A1.85 1.85 0 0 0 15.85 0H17.75A1.85 1.85 0 0 0 21.45 0H23.35A1.85 1.85 0 0 0 27.05 0H28.95A1.85 1.85 0 0 0 32.65 0H34.55A1.85 1.85 0 0 0 38.25 0H40.15A1.85 1.85 0 0 0 43.85 0H45.75A1.85 1.85 0 0 0 49.45 0H51.35A1.85 1.85 0 0 0 55.05 0H56V0.98A1.85 1.85 0 0 0 56 4.68V6.65A1.85 1.85 0 0 0 56 10.35V12.32A1.85 1.85 0 0 0 56 16.02V17.98A1.85 1.85 0 0 0 56 21.68V23.65A1.85 1.85 0 0 0 56 27.35V29.32A1.85 1.85 0 0 0 56 33.02V34.98A1.85 1.85 0 0 0 56 38.68V40.65A1.85 1.85 0 0 0 56 44.35V46.32A1.85 1.85 0 0 0 56 50.02V51.98A1.85 1.85 0 0 0 56 55.68V57.65A1.85 1.85 0 0 0 56 61.35V63.32A1.85 1.85 0 0 0 56 67.02V68H55.05A1.85 1.85 0 0 0 51.35 68H49.45A1.85 1.85 0 0 0 45.75 68H43.85A1.85 1.85 0 0 0 40.15 68H38.25A1.85 1.85 0 0 0 34.55 68H32.65A1.85 1.85 0 0 0 28.95 68H27.05A1.85 1.85 0 0 0 23.35 68H21.45A1.85 1.85 0 0 0 17.75 68H15.85A1.85 1.85 0 0 0 12.15 68H10.25A1.85 1.85 0 0 0 6.55 68H4.65A1.85 1.85 0 0 0 0.95 68H0V67.02A1.85 1.85 0 0 0 0 63.32V61.35A1.85 1.85 0 0 0 0 57.65V55.68A1.85 1.85 0 0 0 0 51.98V50.02A1.85 1.85 0 0 0 0 46.32V44.35A1.85 1.85 0 0 0 0 40.65V38.68A1.85 1.85 0 0 0 0 34.98V33.02A1.85 1.85 0 0 0 0 29.32V27.35A1.85 1.85 0 0 0 0 23.65V21.68A1.85 1.85 0 0 0 0 17.98V16.02A1.85 1.85 0 0 0 0 12.32V10.35A1.85 1.85 0 0 0 0 6.65V4.68A1.85 1.85 0 0 0 0 0.98Z" fill="#FFFDF7"></path>
+                    <g>
+                      <rect x="5" y="5" width="46" height="58" fill="#B4553D"></rect>
+                      <circle cx="28" cy="30" r="17" fill="#C96B4B"></circle>
+                      <path d="M28 44C23 40 16 39 9.500 40.500V22C16 20.500 23 21.500 28 25.500C33 21.500 40 20.500 46.500 22V40.500C40 39 33 40 28 44Z" transform="translate(0 6)" fill="#FFF4DE"></path>
+                      <path d="M28 31.500V50" stroke="#C9A27E" stroke-width="1.500"></path>
+                      <path d="M13.500 32.500q6 -1 11 1.500M13.500 37q6 -1 11 1.500M13.500 41.500q6 -1 11 1.500M42.500 32.500q-6 -1-11 1.500M42.500 37q-6 -1-11 1.500M42.500 41.500q-6 -1-11 1.500" stroke="#C9A27E" stroke-width="1.300" fill="none" stroke-linecap="round"></path>
+                      <path d="M9.500 46.500V49C16 47.500 23 48.500 28 52.500C33 48.500 40 47.500 46.500 49V46.500C40 45 33 46 28 50C23 46 16 45 9.500 46.500Z" fill="#7C3530"></path>
+                      <path transform="translate(28 17)" d="M0 -6.5L1.56 -1.56L6.5 0L1.56 1.56L0 6.5L-1.56 1.56L-6.5 0L-1.56 -1.56Z" fill="#FFE3A3"></path>
+                    </g>
+                  </svg>
+                  <span data-i18n="contact-opt-review">Reseña</span>
+                </label>
+              </div>
+              <div class="sello">
+                <input id="cf-subject-pregunta" type="radio" name="motivo" value="Pregunta">
+                <label for="cf-subject-pregunta">
+                  <svg viewBox="0 0 56 68" aria-hidden="true">
+                    <path d="M0 0H0.95A1.85 1.85 0 0 0 4.65 0H6.55A1.85 1.85 0 0 0 10.25 0H12.15A1.85 1.85 0 0 0 15.85 0H17.75A1.85 1.85 0 0 0 21.45 0H23.35A1.85 1.85 0 0 0 27.05 0H28.95A1.85 1.85 0 0 0 32.65 0H34.55A1.85 1.85 0 0 0 38.25 0H40.15A1.85 1.85 0 0 0 43.85 0H45.75A1.85 1.85 0 0 0 49.45 0H51.35A1.85 1.85 0 0 0 55.05 0H56V0.98A1.85 1.85 0 0 0 56 4.68V6.65A1.85 1.85 0 0 0 56 10.35V12.32A1.85 1.85 0 0 0 56 16.02V17.98A1.85 1.85 0 0 0 56 21.68V23.65A1.85 1.85 0 0 0 56 27.35V29.32A1.85 1.85 0 0 0 56 33.02V34.98A1.85 1.85 0 0 0 56 38.68V40.65A1.85 1.85 0 0 0 56 44.35V46.32A1.85 1.85 0 0 0 56 50.02V51.98A1.85 1.85 0 0 0 56 55.68V57.65A1.85 1.85 0 0 0 56 61.35V63.32A1.85 1.85 0 0 0 56 67.02V68H55.05A1.85 1.85 0 0 0 51.35 68H49.45A1.85 1.85 0 0 0 45.75 68H43.85A1.85 1.85 0 0 0 40.15 68H38.25A1.85 1.85 0 0 0 34.55 68H32.65A1.85 1.85 0 0 0 28.95 68H27.05A1.85 1.85 0 0 0 23.35 68H21.45A1.85 1.85 0 0 0 17.75 68H15.85A1.85 1.85 0 0 0 12.15 68H10.25A1.85 1.85 0 0 0 6.55 68H4.65A1.85 1.85 0 0 0 0.95 68H0V67.02A1.85 1.85 0 0 0 0 63.32V61.35A1.85 1.85 0 0 0 0 57.65V55.68A1.85 1.85 0 0 0 0 51.98V50.02A1.85 1.85 0 0 0 0 46.32V44.35A1.85 1.85 0 0 0 0 40.65V38.68A1.85 1.85 0 0 0 0 34.98V33.02A1.85 1.85 0 0 0 0 29.32V27.35A1.85 1.85 0 0 0 0 23.65V21.68A1.85 1.85 0 0 0 0 17.98V16.02A1.85 1.85 0 0 0 0 12.32V10.35A1.85 1.85 0 0 0 0 6.65V4.68A1.85 1.85 0 0 0 0 0.98Z" fill="#FFFDF7"></path>
+                    <g>
+                      <rect x="5" y="5" width="46" height="58" fill="#222F6B"></rect>
+                      <circle cx="28" cy="30" r="21" fill="#2E3E82"></circle>
+                      <path d="M19.5 24L22 16.5L29 13.5L36 17L37 24.5L32 30.5L28.5 36L28.5 42" fill="none" stroke="#B9C2EE" stroke-width="1.300"></path>
+                      <circle cx="19.5" cy="24" r="2.100" fill="#FFFFFF"></circle>
+                      <circle cx="22" cy="16.5" r="2.100" fill="#FFFFFF"></circle>
+                      <circle cx="29" cy="13.5" r="2.100" fill="#FFFFFF"></circle>
+                      <circle cx="36" cy="17" r="2.100" fill="#FFFFFF"></circle>
+                      <circle cx="37" cy="24.5" r="2.100" fill="#FFFFFF"></circle>
+                      <circle cx="32" cy="30.5" r="2.100" fill="#FFFFFF"></circle>
+                      <circle cx="28.5" cy="36" r="2.100" fill="#FFFFFF"></circle>
+                      <circle cx="28.5" cy="42" r="2.100" fill="#FFFFFF"></circle>
+                      <path transform="translate(28.5 52)" d="M0 -5.2L1.25 -1.25L5.2 0L1.25 1.25L0 5.2L-1.25 1.25L-5.2 0L-1.25 -1.25Z" fill="#FFE3A3"></path>
+                      <circle cx="11" cy="15" r=".9" fill="#FFFFFF" opacity=".75"></circle>
+                      <circle cx="45" cy="33" r=".9" fill="#FFFFFF" opacity=".75"></circle>
+                      <circle cx="13" cy="42" r=".9" fill="#FFFFFF" opacity=".75"></circle>
+                      <circle cx="44" cy="49" r=".9" fill="#FFFFFF" opacity=".75"></circle>
+                      <circle cx="47" cy="13" r=".9" fill="#FFFFFF" opacity=".75"></circle>
+                      <circle cx="10" cy="55" r=".9" fill="#FFFFFF" opacity=".75"></circle>
+                    </g>
+                  </svg>
+                  <span data-i18n="contact-opt-question">Pregunta</span>
+                </label>
+              </div>
+              <div class="sello">
+                <input id="cf-subject-otro" type="radio" name="motivo" value="Otro">
+                <label for="cf-subject-otro">
+                  <svg viewBox="0 0 56 68" aria-hidden="true">
+                    <path d="M0 0H0.95A1.85 1.85 0 0 0 4.65 0H6.55A1.85 1.85 0 0 0 10.25 0H12.15A1.85 1.85 0 0 0 15.85 0H17.75A1.85 1.85 0 0 0 21.45 0H23.35A1.85 1.85 0 0 0 27.05 0H28.95A1.85 1.85 0 0 0 32.65 0H34.55A1.85 1.85 0 0 0 38.25 0H40.15A1.85 1.85 0 0 0 43.85 0H45.75A1.85 1.85 0 0 0 49.45 0H51.35A1.85 1.85 0 0 0 55.05 0H56V0.98A1.85 1.85 0 0 0 56 4.68V6.65A1.85 1.85 0 0 0 56 10.35V12.32A1.85 1.85 0 0 0 56 16.02V17.98A1.85 1.85 0 0 0 56 21.68V23.65A1.85 1.85 0 0 0 56 27.35V29.32A1.85 1.85 0 0 0 56 33.02V34.98A1.85 1.85 0 0 0 56 38.68V40.65A1.85 1.85 0 0 0 56 44.35V46.32A1.85 1.85 0 0 0 56 50.02V51.98A1.85 1.85 0 0 0 56 55.68V57.65A1.85 1.85 0 0 0 56 61.35V63.32A1.85 1.85 0 0 0 56 67.02V68H55.05A1.85 1.85 0 0 0 51.35 68H49.45A1.85 1.85 0 0 0 45.75 68H43.85A1.85 1.85 0 0 0 40.15 68H38.25A1.85 1.85 0 0 0 34.55 68H32.65A1.85 1.85 0 0 0 28.95 68H27.05A1.85 1.85 0 0 0 23.35 68H21.45A1.85 1.85 0 0 0 17.75 68H15.85A1.85 1.85 0 0 0 12.15 68H10.25A1.85 1.85 0 0 0 6.55 68H4.65A1.85 1.85 0 0 0 0.95 68H0V67.02A1.85 1.85 0 0 0 0 63.32V61.35A1.85 1.85 0 0 0 0 57.65V55.68A1.85 1.85 0 0 0 0 51.98V50.02A1.85 1.85 0 0 0 0 46.32V44.35A1.85 1.85 0 0 0 0 40.65V38.68A1.85 1.85 0 0 0 0 34.98V33.02A1.85 1.85 0 0 0 0 29.32V27.35A1.85 1.85 0 0 0 0 23.65V21.68A1.85 1.85 0 0 0 0 17.98V16.02A1.85 1.85 0 0 0 0 12.32V10.35A1.85 1.85 0 0 0 0 6.65V4.68A1.85 1.85 0 0 0 0 0.98Z" fill="#FFFDF7"></path>
+                    <g>
+                      <rect x="5" y="5" width="46" height="58" fill="#5B78B4"></rect>
+                      <circle cx="39" cy="19" r="7" fill="#FFE3A3"></circle>
+                      <path d="M5 44H51V63H5Z" fill="#2B4A8A"></path>
+                      <path d="M27.500 47C26.500 39 25 34.500 21 30C16 26 11 25.500 7.500 20.500C15 19.500 23.500 20.500 27.500 26C31.500 20.500 40 19.500 47.500 20.500C44 25.500 39 26 34 30C30 34.500 28.500 39 27.500 47Z" fill="#17224E"></path>
+                      <path d="M27.500 26C31.500 20.500 40 19.500 47.500 20.500C42 22.500 34 24 30 31Z" fill="#33477F"></path>
+                      <path d="M15 47.500h25M10 52h16M31 53h14M17 57.500h22" stroke="#BFD0F0" stroke-width="1.500" stroke-linecap="round"></path>
+                    </g>
+                  </svg>
+                  <span data-i18n="contact-opt-other">Otro</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+          <div class="campo">
+            <label for="cf-message" data-i18n="contact-label-message">Mensaje</label>
+            <textarea id="cf-message" name="message" required></textarea>
+          </div>
+          <div class="envio">
+            <button class="boton" id="enviar" type="submit" data-i18n="contact-submit">Enviar mensaje</button>
+            <p class="estado" id="estado" role="status"></p>
+          </div>
+          <picture>
+            <source media="(min-width: 600px)" srcset="assets/rama.webp" width="2340" height="450"></source>
+            <img class="rama" src="assets/rama-telefono.webp" alt="" width="1711" height="558" fetchpriority="high">
+          </picture>
+
+          <!-- El pájaro, posado y volando -->
+          <div class="ave">
+            <svg class="ave-posada" viewBox="-16 6 182 132" role="img" aria-label="Un pájaro espera el mensaje, posado en una rama de roble" data-i18n-aria="a-ave">
+              <path d="M78 115L76.500 130M92 117L91.500 130" stroke="#33263F" stroke-width="3" stroke-linecap="round"></path>
+              <path d="M76.500 129.500q-5.500 -1.500-8.500 3.500M76.500 129.500q0 2.500 .5 4.500M76.500 129.500q4 -1 6 3M91.500 129.500q-5.500 -1.500-8 3.500M91.500 129.500q0 2.500 .5 4.500M91.500 129.500q4.500 -1 6.500 3.500" fill="none" stroke="#33263F" stroke-width="2.600" stroke-linecap="round"></path>
+              <path d="M34 58C28 78 34 101 55 112C75 122 101 121 117 110C130 116 146 119 158 118.500C161.500 118 162 114 159 112C143 103 129 92 122 80C113 63 99 53 83 49Z" fill="#B75B3F"></path>
+              <path d="M34 58C28 78 34 101 55 112C70 119.500 88 121 102 117.500C84 116 68 104 62 88C59.500 80 59.500 74 61 66Z" fill="#EDC59E"></path>
+              <path d="M37 98C41 104 47 108.500 55 112C70 119.500 88 121 102 117.500C80 117.500 56 112 37 98Z" fill="#D9A47F" opacity=".75"></path>
+              <path d="M85 51C99 55.500 112 65 120.500 80" fill="none" stroke="#FAD7B0" stroke-width="2" stroke-linecap="round" opacity=".9"></path>
+              <path d="M127 104C137 110 147 113.500 156 115.500" fill="none" stroke="#8C413B" stroke-width="1.600" stroke-linecap="round" opacity=".8"></path>
+              <path d="M74 70C88 59 107 70 118 85C125 95 137 102 149 106.500C128 113 104 111 89 101C77 93 68 80 74 70Z" fill="#8C413B"></path>
+              <path d="M84 84C95 94 110 100 127 102.500M82 76C95 84 108 92 122 96.500" fill="none" stroke="#EDC59E" stroke-width="1.800" stroke-linecap="round" opacity=".72"></path>
+              <path d="M88 71C101 72 112 80 119.500 89.500" fill="none" stroke="#FAD7B0" stroke-width="1.700" stroke-linecap="round" opacity=".8"></path>
+              <circle cx="89" cy="93.500" r="1.700" fill="#EDC59E" opacity=".85"></circle>
+              <circle cx="96" cy="98.500" r="1.500" fill="#EDC59E" opacity=".85"></circle>
+              <g class="ave-cabeza">
+                <path d="M30 46C28 29 41 18 58 18.500C75 19.500 86 32 85 49C84 65 72 75 57 74.500C42 74 31.500 63 30 46Z" fill="#B75B3F"></path>
+                <path d="M58 18.500C75 19.500 86 32 85 49C84.300 57 81 64 76 68.500C81 51 75 29 58 18.500Z" fill="#CF7B57" opacity=".75"></path>
+                <path d="M30.300 50C38 42 50 45 56 53C61 60 62 68 60 74.400C44 75 32 65 30.300 50Z" fill="#EDC59E"></path>
+                <path d="M31.500 41.500L11.500 50Q10 51 11.800 51.700L32 55.500Q36.500 48.500 31.500 41.500Z" fill="#33263F"></path>
+                <path d="M12 50.900L33.700 48.900" stroke="#907E96" stroke-width="1.200" fill="none"></path>
+                <circle cx="48.500" cy="38.500" r="4.600" fill="#231A35"></circle>
+                <circle cx="46.900" cy="36.700" r="1.500" fill="#FFF6E4"></circle>
+              </g>
+            </svg>
+            <svg class="ave-volando" viewBox="-16 6 182 132" aria-hidden="true">
+              <g class="ala ala-lejana">
+                <g transform="translate(-13 5) rotate(-13 80 66)">
+                  <path d="M76 68C73 44 88 18 121 1C124.500 -.500 127 1.500 125.500 5L119 21C122.500 20 124 22.500 122.500 25.500L112 40C115.500 39.500 116.500 42 114.500 45C109 55 104 63 97 71Z" fill="#8C413B"></path>
+                  <path d="M77.500 54C80 36 94 18 121 1" fill="none" stroke="#CF7B57" stroke-width="1.800" stroke-linecap="round" opacity=".7"></path>
+                  <path d="M87 62C89 46 99 30 116 15M95 65C99 54 105 44 113 35" fill="none" stroke="#EDC59E" stroke-width="1.800" stroke-linecap="round" opacity=".7"></path>
+                </g>
+              </g>
+              <path d="M40 64C52 50 84 46 110 58C128 66 146 68 161 64C164.500 63.500 165 67 162 69C150 78 134 84 118 84C100 94 72 95 54 86C44 80 38 72 40 64Z" fill="#B75B3F"></path>
+              <path d="M38 68C42 80 54 88 70 91C87 93.500 104 90 117 84C96 84 74 78 60 64Z" fill="#EDC59E"></path>
+              <path d="M104 56C126 66 146 68 160 64.500" fill="none" stroke="#FAD7B0" stroke-width="2" stroke-linecap="round" opacity=".9"></path>
+              <path d="M128 74C138 74 148 71.500 157 67.500" fill="none" stroke="#8C413B" stroke-width="1.600" stroke-linecap="round" opacity=".8"></path>
+              <g transform="translate(-4 9)">
+                <path d="M30 46C28 29 41 18 58 18.500C75 19.500 86 32 85 49C84 65 72 75 57 74.500C42 74 31.500 63 30 46Z" fill="#B75B3F"></path>
+                <path d="M58 18.500C75 19.500 86 32 85 49C84.300 57 81 64 76 68.500C81 51 75 29 58 18.500Z" fill="#CF7B57" opacity=".75"></path>
+                <path d="M30.300 50C38 42 50 45 56 53C61 60 62 68 60 74.400C44 75 32 65 30.300 50Z" fill="#EDC59E"></path>
+                <path d="M31.500 41.500L11.500 50Q10 51 11.800 51.700L32 55.500Q36.500 48.500 31.500 41.500Z" fill="#33263F"></path>
+                <path d="M12 50.900L33.700 48.900" stroke="#907E96" stroke-width="1.200" fill="none"></path>
+                <circle cx="48.500" cy="38.500" r="4.600" fill="#231A35"></circle>
+                <circle cx="46.900" cy="36.700" r="1.500" fill="#FFF6E4"></circle>
+                <g class="mensaje">
+                  <path d="M-14 47L19 43L22.500 68L-10.500 72.500Z" fill="#FFFDF6" stroke="#6E77B4" stroke-width="1.600" stroke-linejoin="round"></path>
+                  <path d="M-14 47L6.500 60.500L19 43" fill="none" stroke="#6E77B4" stroke-width="1.400" stroke-linejoin="round"></path>
+                  <path class="timbre" d="M13 61l6 -.800l.800 5.600l-6 .800z" fill="#B8463A"></path>
+                </g>
+              </g>
+              <g class="ala">
+                <path d="M76 68C73 44 88 18 121 1C124.500 -.500 127 1.500 125.500 5L119 21C122.500 20 124 22.500 122.500 25.500L112 40C115.500 39.500 116.500 42 114.500 45C109 55 104 63 97 71Z" fill="#B75B3F"></path>
+                <path d="M77.500 54C80 36 94 18 121 1" fill="none" stroke="#FAD7B0" stroke-width="1.800" stroke-linecap="round" opacity=".7"></path>
+                <path d="M87 62C89 46 99 30 116 15M95 65C99 54 105 44 113 35" fill="none" stroke="#EDC59E" stroke-width="1.800" stroke-linecap="round" opacity=".7"></path>
+              </g>
+            </svg>
+          </div>
+        </form>
+      </div>
+
+      <!-- El mar y el pueblo. La ventana de la casa de la orilla se enciende cuando llega un mensaje -->
+      <div class="mundo">
+        <div class="mar"></div>
+        <div class="pueblo">
+          <img src="assets/pueblo.webp" alt="Un pueblo junto al mar a la hora en que se encienden las ventanas. En la orilla, una casa tiene la suya todavía apagada." width="1440" height="1040" fetchpriority="high" data-i18n-alt="a-pueblo">
+          <svg class="luces" viewBox="0 0 720 520" aria-hidden="true">
+            <defs>
+              <radialGradient id="ct-g1">
+                <stop offset="0" stop-color="#FFE3A8" stop-opacity=".85"></stop>
+                <stop offset=".3" stop-color="#FFD083" stop-opacity=".38"></stop>
+                <stop offset="1" stop-color="#FFC877" stop-opacity="0"></stop>
+              </radialGradient>
+              <radialGradient id="ct-g2" cy=".62" r=".75">
+                <stop offset="0" stop-color="#FFF6DC"></stop>
+                <stop offset="1" stop-color="#FFD68E"></stop>
+              </radialGradient>
+            </defs>
+            <g class="luz">
+              <ellipse cx="508.2" cy="345.8" rx="78" ry="66" fill="url(#ct-g1)"></ellipse>
+              <rect x="495.74" y="330.3" width="25" height="31" fill="url(#ct-g2)"></rect>
+              <path d="M508.2 330.3v31M495.74 344.2h25" stroke="#5B3B4A" stroke-width="1.6"></path>
+              <path d="M490.7 364.7h35" stroke="#FFE9BC" stroke-width="3"></path>
+              <path d="M500.2 414h16" stroke="#FFE9BC" stroke-width="2.2" stroke-linecap="round" opacity="0.95"></path>
+              <path d="M494.2 422h20" stroke="#FFD68E" stroke-width="2.2" stroke-linecap="round" opacity="0.9"></path>
+              <path d="M499.2 430h24" stroke="#FFD68E" stroke-width="2.1" stroke-linecap="round" opacity="0.85"></path>
+              <path d="M497.2 438.5h18" stroke="#FFE9BC" stroke-width="2" stroke-linecap="round" opacity="0.75"></path>
+              <path d="M501.2 447h24" stroke="#FFC479" stroke-width="2" stroke-linecap="round" opacity="0.65"></path>
+              <path d="M494.7 456h17" stroke="#FFD68E" stroke-width="1.9" stroke-linecap="round" opacity="0.52"></path>
+              <path d="M500.7 465h19" stroke="#FFC479" stroke-width="1.8" stroke-linecap="round" opacity="0.4"></path>
+              <path d="M501.2 475h12" stroke="#FFD68E" stroke-width="1.7" stroke-linecap="round" opacity="0.28"></path>
+            </g>
+            <svg class="alfeizar" x="493.2" y="344.1" width="29" height="21.03" viewBox="-16 6 182 132">
+              <path d="M34 58C28 78 34 101 55 112C75 122 101 121 117 110C130 116 146 119 158 118.500C161.500 118 162 114 159 112C143 103 129 92 122 80C113 63 99 53 83 49Z" fill="#B75B3F"></path>
+              <path d="M34 58C28 78 34 101 55 112C70 119.500 88 121 102 117.500C84 116 68 104 62 88C59.500 80 59.500 74 61 66Z" fill="#EDC59E"></path>
+              <path d="M37 98C41 104 47 108.500 55 112C70 119.500 88 121 102 117.500C80 117.500 56 112 37 98Z" fill="#D9A47F" opacity=".75"></path>
+              <path d="M85 51C99 55.500 112 65 120.500 80" fill="none" stroke="#FAD7B0" stroke-width="2" stroke-linecap="round" opacity=".9"></path>
+              <path d="M127 104C137 110 147 113.500 156 115.500" fill="none" stroke="#8C413B" stroke-width="1.600" stroke-linecap="round" opacity=".8"></path>
+              <path d="M74 70C88 59 107 70 118 85C125 95 137 102 149 106.500C128 113 104 111 89 101C77 93 68 80 74 70Z" fill="#8C413B"></path>
+              <path d="M84 84C95 94 110 100 127 102.500M82 76C95 84 108 92 122 96.500" fill="none" stroke="#EDC59E" stroke-width="1.800" stroke-linecap="round" opacity=".72"></path>
+              <path d="M88 71C101 72 112 80 119.500 89.500" fill="none" stroke="#FAD7B0" stroke-width="1.700" stroke-linecap="round" opacity=".8"></path>
+              <circle cx="89" cy="93.500" r="1.700" fill="#EDC59E" opacity=".85"></circle>
+              <circle cx="96" cy="98.500" r="1.500" fill="#EDC59E" opacity=".85"></circle>
+              <path d="M30 46C28 29 41 18 58 18.500C75 19.500 86 32 85 49C84 65 72 75 57 74.500C42 74 31.500 63 30 46Z" fill="#B75B3F"></path>
+              <path d="M58 18.500C75 19.500 86 32 85 49C84.300 57 81 64 76 68.500C81 51 75 29 58 18.500Z" fill="#CF7B57" opacity=".75"></path>
+              <path d="M30.300 50C38 42 50 45 56 53C61 60 62 68 60 74.400C44 75 32 65 30.300 50Z" fill="#EDC59E"></path>
+              <path d="M31.500 41.500L11.500 50Q10 51 11.800 51.700L32 55.500Q36.500 48.500 31.500 41.500Z" fill="#33263F"></path>
+              <path d="M12 50.900L33.700 48.900" stroke="#907E96" stroke-width="1.200" fill="none"></path>
+              <circle cx="48.500" cy="38.500" r="4.600" fill="#231A35"></circle>
+              <circle cx="46.900" cy="36.700" r="1.500" fill="#FFF6E4"></circle>
+            </svg>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="pie">
+    <div class="ancho pie-columnas">
+      <div>
+        <img class="pie-marca" src="assets/marca-autor.webp" alt="Marca de autor de Arruda Van der Ley" width="300" height="110" data-i18n-alt="a-marca">
+        <button class="compartir letra-titulo" id="compartir" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 10.7L15.7 6.5M8.3 13.3L15.7 17.5"></path><circle cx="6" cy="12" r="2.8"></circle><circle cx="18" cy="5.2" r="2.8"></circle><circle cx="18" cy="18.8" r="2.8"></circle></svg>
+          <span data-i18n="compartir">Compartir esta página</span>
+        </button>
+        <p class="aviso" id="compartir-aviso" role="status" hidden></p>
+      </div>
+      <div>
+        <ul class="letra-titulo">
+          <li><a href="gael.html">Gael</a></li>
+          <li><a href="gaelylosquesequedan.html" lang="es">Los que se quedan</a></li>
+          <li><a href="universogael.html" data-i18n="nav-universo">Universo Gael</a></li>
+          <li><a href="aventurasintrospectivas.html" data-i18n="aventuras">Aventuras Introspectivas</a></li>
+          <li><a href="robot-literario.html" data-i18n="robot">Robot Literario</a></li>
+          <li><a href="contacto.html" aria-current="page" data-i18n="contacto">Contacto</a></li>
+          <li><a href="accesibilidad.html" data-i18n="accesibilidad">Accesibilidad</a></li>
+        </ul>
+        <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
+          <button type="button" data-idioma="es" aria-pressed="true" aria-label="Español">ES</button>
+          <button type="button" data-idioma="en" aria-pressed="false" aria-label="English">EN</button>
+          <button type="button" data-idioma="pt" aria-pressed="false" aria-label="Português">PT</button>
+        </div>
+        <p class="derechos">© 2026<span id="anio"></span> Arruda Van der Ley. <span data-i18n="derechos">Todos los derechos reservados.</span></p>
+      </div>
+    </div>
+  </footer>
 </div>
 
-<nav id="nav">
-  <a href="index.html" data-i18n="back-link">&larr; Inicio</a>
-</nav>
-
-<main id="contenido" tabindex="-1">
-<section class="content reveal" id="contacto">
-  <h1 data-i18n="contact-h1">Contacto</h1>
-  <p class="edicion-lead" data-i18n="contact-intro">Si Gael te ha dejado algo &mdash;una pregunta, una reseña, un pensamiento que quieras compartir&mdash; este espacio es para ti.</p>
-
-  <form class="contact-form" id="contactForm" action="https://formspree.io/f/xgogggpk" method="POST">
-    <input type="hidden" name="_subject" value="Nuevo mensaje desde arrudavanderley.com">
-    <input type="hidden" name="_next" value="https://arrudavanderley.com/contacto.html?enviado=1">
-    <div class="form-honey"><label for="_honey">No llenar</label><input type="text" id="_honey" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-
-    <div class="form-field">
-      <label for="cf-name" data-i18n="contact-label-name">Nombre</label>
-      <input type="text" id="cf-name" name="name" required>
-    </div>
-
-    <div class="form-field">
-      <label for="cf-email" data-i18n="contact-label-email">Correo electrónico</label>
-      <input type="email" id="cf-email" name="email" required>
-    </div>
-
-    <div class="form-field">
-      <label for="cf-subject" data-i18n="contact-label-subject">Motivo</label>
-      <select id="cf-subject" name="motivo">
-        <option value="Comentario" data-i18n="contact-opt-comment">Comentario</option>
-        <option value="Reseña" data-i18n="contact-opt-review">Reseña</option>
-        <option value="Pregunta" data-i18n="contact-opt-question">Pregunta</option>
-        <option value="Otro" data-i18n="contact-opt-other">Otro</option>
-      </select>
-    </div>
-
-    <div class="form-field">
-      <label for="cf-message" data-i18n="contact-label-message">Mensaje</label>
-      <textarea id="cf-message" name="message" required></textarea>
-    </div>
-
-    <button type="submit" class="form-submit" id="cfSubmit" data-i18n="contact-submit">Enviar mensaje</button>
-    <div class="form-status" id="cfStatus" hidden></div>
-  </form>
-</section>
-</main>
-
-<footer>
-  <img src="assets/marca.webp" alt="Marca de autor de Arruda Van der Ley" class="footer-mark" width="288" height="288">
-  <p style="margin-top:1rem;">© 2026<span id="copyright-range"></span> Arruda Van der Ley</p>
-  <p data-i18n="footer-rights" style="margin-top:1rem;">Todos los derechos reservados.</p>
-  <script>
-  (function(){var y=new Date().getFullYear();if(y>2026){document.getElementById('copyright-range').textContent=' - '+y;}})();
-  </script>
-  <div class="footer-a11y">
-    <p data-i18n="footer-a11y-text">Esta página ha sido diseñada teniendo en cuenta principios de accesibilidad digital, buscando ofrecer una experiencia de navegación clara, cómoda e inclusiva para todas las personas.</p>
-    <a href="accesibilidad.html" data-i18n="footer-a11y-link">Accesibilidad</a>
-    <span aria-hidden="true" style="margin:0 0.5rem;opacity:0.5;">·</span>
-    <a href="contacto.html" data-i18n="footer-contact-link">Contacto</a>
-  </div>
-</footer>
-
 <script>
-const nav = document.getElementById('nav');
-const threadFill = document.getElementById('threadFill');
-
-function onScroll(){
-  const scrollTop = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-  threadFill.style.height = pct + '%';
-  if(scrollTop > 120){ nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
-}
-window.addEventListener('scroll', onScroll, {passive:true});
-onScroll();
-
-const revealEls = document.querySelectorAll('.reveal');
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); } });
-},{threshold:0,rootMargin:'0px 0px -10% 0px'});
-revealEls.forEach(el=>io.observe(el));
-
-const translations = {
+// ===== Idiomas =====
+// El español está escrito en la propia página. Aquí van el inglés y el portugués.
+// Cada texto se une con su traducción por la clave que lleva en data-i18n.
+const traducciones = {
   es: {
-    'skip-link':'Saltar al contenido',
-    'back-link':'\u2190 Inicio',
-    'contact-h1':'Contacto',
-    'contact-intro':'Si Gael te ha dejado algo \u2014una pregunta, una rese\u00f1a, un pensamiento que quieras compartir\u2014 este espacio es para ti.',
-    'contact-label-name':'Nombre',
-    'contact-label-email':'Correo electr\u00f3nico',
-    'contact-label-subject':'Motivo',
-    'contact-opt-comment':'Comentario',
-    'contact-opt-review':'Rese\u00f1a',
-    'contact-opt-question':'Pregunta',
-    'contact-opt-other':'Otro',
-    'contact-label-message':'Mensaje',
-    'contact-submit':'Enviar mensaje',
-    'contact-success':'Gracias por escribir. Tu mensaje ha llegado \u2014 te responder\u00e9 en cuanto pueda.',
-    'contact-error':'Algo no sali\u00f3 bien. Intenta de nuevo en un momento.',
-    'contact-sending':'Enviando...',
-    'footer-a11y-text':'Esta p\u00e1gina ha sido dise\u00f1ada teniendo en cuenta principios de accesibilidad digital, buscando ofrecer una experiencia de navegaci\u00f3n clara, c\u00f3moda e inclusiva para todas las personas.',
-    'footer-a11y-link':'Accesibilidad',
-    'footer-contact-link':'Contacto',
-    'footer-rights':'Todos los derechos reservados.',
-    'share-copied':'Enlace copiado'
+    "titulo": "Contacto — Arruda Van der Ley",
+    "menu-cerrar": "Cerrar",
+    "copiado": "Enlace copiado",
+    "contact-sending": "Enviando...",
+    "contact-success": "Gracias por escribir. Tu mensaje ha llegado\u00a0— te responderé en cuanto pueda.",
+    "contact-error": "Algo no salió bien. Intenta de nuevo en un momento.",
   },
   en: {
-    'skip-link':'Skip to content',
-    'back-link':'\u2190 Home',
-    'contact-h1':'Contact',
-    'contact-intro':"If Gael left something with you \u2014 a question, a review, a thought you'd like to share \u2014 this space is for you.",
-    'contact-label-name':'Name',
-    'contact-label-email':'Email address',
-    'contact-label-subject':'Subject',
-    'contact-opt-comment':'Comment',
-    'contact-opt-review':'Review',
-    'contact-opt-question':'Question',
-    'contact-opt-other':'Other',
-    'contact-label-message':'Message',
-    'contact-submit':'Send message',
-    'contact-success':"Thank you for writing. Your message has arrived \u2014 I'll reply as soon as I can.",
-    'contact-error':'Something went wrong. Please try again in a moment.',
-    'contact-sending':'Sending...',
-    'footer-a11y-text':'This page has been designed with digital accessibility principles in mind, aiming to offer a navigation experience that is clear, comfortable, and inclusive for everyone.',
-    'footer-a11y-link':'Accessibility',
-    'footer-contact-link':'Contact',
-    'footer-rights':'All rights reserved.',
-    'share-copied':'Link copied'
+    "titulo": "Contact — Arruda Van der Ley",
+    "menu-cerrar": "Close",
+    "copiado": "Link copied",
+    "contact-sending": "Sending...",
+    "contact-success": "Thank you for writing. Your message has arrived\u00a0— I'll reply as soon as I can.",
+    "contact-error": "Something went wrong. Please try again in a moment.",
+    "saltar": "Skip to content",
+    "menu-abrir": "Menu",
+    "nav-universo": "Gael Universe",
+    "nav-autor": "The author",
+    "aventuras": "Introspective Adventures",
+    "robot": "Literary Robot",
+    "contacto": "Contact",
+    "accesibilidad": "Accessibility",
+    "compartir": "Share this page",
+    "derechos": "All rights reserved.",
+    "contact-intro": "If Gael left something with you\u00a0— a question, a review, a thought you'd like to share\u00a0— this space is for you.",
+    "contact-label-name": "Name",
+    "contact-label-email": "Email address",
+    "contact-label-subject": "Subject",
+    "contact-opt-comment": "Comment",
+    "contact-opt-review": "Review",
+    "contact-opt-question": "Question",
+    "contact-opt-other": "Other",
+    "contact-label-message": "Message",
+    "contact-submit": "Send message",
+    "a-principal": "Main",
+    "a-menu": "Menu",
+    "a-idioma": "Language",
+    "a-marca": "Author’s mark of Arruda Van der Ley",
+    "a-inicio": "Arruda Van der Ley, home",
+    "a-pueblo": "A village by the sea at the hour when windows light up. On the shore, one house still has its window dark.",
+    "a-ave": "A bird waits for the message, perched on an oak branch",
   },
   pt: {
-    'skip-link':'Pular para o conte\u00fado',
-    'back-link':'\u2190 Início',
-    'contact-h1':'Contato',
-    'contact-intro':'Se Gael deixou algo em voc\u00ea \u2014uma pergunta, uma resenha, um pensamento que queira compartilhar\u2014 este espa\u00e7o \u00e9 para voc\u00ea.',
-    'contact-label-name':'Nome',
-    'contact-label-email':'E-mail',
-    'contact-label-subject':'Motivo',
-    'contact-opt-comment':'Coment\u00e1rio',
-    'contact-opt-review':'Resenha',
-    'contact-opt-question':'Pergunta',
-    'contact-opt-other':'Outro',
-    'contact-label-message':'Mensagem',
-    'contact-submit':'Enviar mensagem',
-    'contact-success':'Obrigado por escrever. Sua mensagem chegou \u2014 responderei assim que poss\u00edvel.',
-    'contact-error':'Algo deu errado. Tente novamente em instantes.',
-    'contact-sending':'Enviando...',
-    'footer-a11y-text':'Esta p\u00e1gina foi desenvolvida levando em conta princ\u00edpios de acessibilidade digital, buscando oferecer uma experi\u00eancia de navega\u00e7\u00e3o clara, confort\u00e1vel e inclusiva para todas as pessoas.',
-    'footer-a11y-link':'Acessibilidade',
-    'footer-contact-link':'Contato',
-    'footer-rights':'Todos os direitos reservados.',
-    'share-copied':'Link copiado'
-  }
+    "titulo": "Contato — Arruda Van der Ley",
+    "menu-cerrar": "Fechar",
+    "copiado": "Link copiado",
+    "contact-sending": "Enviando...",
+    "contact-success": "Obrigado por escrever. Sua mensagem chegou\u00a0— responderei assim que possível.",
+    "contact-error": "Algo deu errado. Tente novamente em instantes.",
+    "saltar": "Pular para o conteúdo",
+    "menu-abrir": "Menu",
+    "nav-universo": "Universo Gael",
+    "nav-autor": "O autor",
+    "aventuras": "Aventuras Introspectivas",
+    "robot": "Robot Literario",
+    "contacto": "Contato",
+    "accesibilidad": "Acessibilidade",
+    "compartir": "Compartilhar esta página",
+    "derechos": "Todos os direitos reservados.",
+    "contact-intro": "Se Gael deixou algo em você —⁠uma pergunta, uma resenha, um pensamento que queira compartilhar⁠— este espaço é para você.",
+    "contact-label-name": "Nome",
+    "contact-label-email": "E-mail",
+    "contact-label-subject": "Motivo",
+    "contact-opt-comment": "Comentário",
+    "contact-opt-review": "Resenha",
+    "contact-opt-question": "Pergunta",
+    "contact-opt-other": "Outro",
+    "contact-label-message": "Mensagem",
+    "contact-submit": "Enviar mensagem",
+    "a-principal": "Principal",
+    "a-menu": "Menu",
+    "a-idioma": "Idioma",
+    "a-marca": "Marca de autor de Arruda Van der Ley",
+    "a-inicio": "Arruda Van der Ley, início",
+    "a-pueblo": "Um povoado junto ao mar na hora em que as janelas se acendem. Na margem, uma casa ainda tem a sua apagada.",
+    "a-ave": "Um pássaro espera a mensagem, pousado num galho de carvalho",
+  },
 };
 
-function applyLanguage(lang){
-  if(!translations[lang]) lang = 'es';
-  const dict = translations[lang];
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const key = el.getAttribute('data-i18n');
-    if(dict[key] !== undefined){ el.textContent = dict[key]; }
-  });
-  document.documentElement.lang = lang;
-  document.querySelectorAll('.lang-btn').forEach(btn=>{
-    btn.classList.toggle('active', btn.dataset.lang === lang);
-  });
-  try{ localStorage.setItem('gael-lang', lang); }catch(e){}
-}
+const guardar = (clave, valor) => { try { localStorage.setItem(clave, valor); } catch (e) {} };
+const guardado = clave => { try { return localStorage.getItem(clave); } catch (e) { return null; } };
+document.querySelectorAll('[data-i18n]').forEach(e => { traducciones.es[e.dataset.i18n] = e.textContent; });
+document.querySelectorAll('[data-i18n-alt]').forEach(e => { traducciones.es[e.dataset.i18nAlt] = e.alt; });
+document.querySelectorAll('[data-i18n-aria]').forEach(e => { traducciones.es[e.dataset.i18nAria] = e.getAttribute('aria-label'); });
 
-document.querySelectorAll('.lang-btn').forEach(btn=>{
-  btn.addEventListener('click', ()=> applyLanguage(btn.dataset.lang));
+let idioma = 'es';
+const texto = clave => traducciones[idioma][clave] || traducciones.es[clave] || '';
+const poner = (elemento, clave) => { elemento.dataset.i18n = clave; elemento.textContent = texto(clave); };
+
+function aplicarIdioma(nuevo) {
+  idioma = traducciones[nuevo] ? nuevo : 'es';
+  document.documentElement.lang = idioma;
+  document.title = texto('titulo');
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = texto(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(e => { e.alt = texto(e.dataset.i18nAlt); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', texto(e.dataset.i18nAria)); });
+  document.querySelectorAll('[data-idioma]').forEach(b => b.setAttribute('aria-pressed', b.dataset.idioma === idioma));
+  guardar('gael-lang', idioma);
+}
+document.querySelectorAll('[data-idioma]').forEach(b => b.addEventListener('click', () => aplicarIdioma(b.dataset.idioma)));
+
+// ===== Menú del teléfono =====
+const cabecera = document.getElementById('cabecera');
+const botonMenu = document.getElementById('boton-menu');
+const menu = document.getElementById('menu');
+
+function ponerMenu(abierto) {
+  menu.hidden = !abierto;
+  cabecera.dataset.abierto = abierto ? 'si' : 'no';
+  botonMenu.setAttribute('aria-expanded', abierto);
+  if (abierto) poner(botonMenu, 'menu-cerrar'); else poner(botonMenu, 'menu-abrir');
+}
+botonMenu.addEventListener('click', () => ponerMenu(menu.hidden));
+menu.addEventListener('click', e => { if (e.target.closest('a')) ponerMenu(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !menu.hidden) { ponerMenu(false); botonMenu.focus(); }
+});
+window.addEventListener('resize', () => { if (window.innerWidth >= 900 && !menu.hidden) ponerMenu(false); });
+
+
+// ===== Compartir =====
+const avisoCompartir = document.getElementById('compartir-aviso');
+document.getElementById('compartir').addEventListener('click', async () => {
+  const direccion = document.querySelector('link[rel="canonical"]').href;
+  if (navigator.share) {
+    try { await navigator.share({ title: document.title, url: direccion }); } catch (e) {}
+    return;
+  }
+  avisoCompartir.hidden = false;
+  try {
+    await navigator.clipboard.writeText(direccion);
+    poner(avisoCompartir, 'copiado');
+  } catch (e) {
+    avisoCompartir.textContent = direccion;
+  }
+  setTimeout(() => { avisoCompartir.hidden = true; }, 4000);
 });
 
-let savedLang = 'es';
-try{ savedLang = localStorage.getItem('gael-lang') || 'es'; }catch(e){}
-applyLanguage(savedLang);
 
-const cfStatus = document.getElementById('cfStatus');
-const currentDict = () => translations[document.documentElement.lang] || translations.es;
+// ===== Año del pie =====
+const anio = new Date().getFullYear();
+if (anio > 2026) document.getElementById('anio').textContent = ' - ' + anio;
 
-const contactForm = document.getElementById('contactForm');
-if(contactForm){
-  contactForm.addEventListener('submit', function(e){
-    e.preventDefault();
-    const cfSubmit = document.getElementById('cfSubmit');
-    const originalLabel = cfSubmit.textContent;
-    cfSubmit.disabled = true;
-    cfSubmit.textContent = currentDict()['contact-sending'];
-    cfStatus.hidden = true;
 
-    fetch(contactForm.action, {
+const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// ===== El formulario =====
+// Los mensajes llegan por Formspree a la dirección que el formulario lleva en action.
+// El name de cada campo es el que sale en el correo, y el value de cada motivo va siempre en español.
+const inicio = document.querySelector('.inicio');
+const formulario = document.getElementById('formulario');
+const botonEnviar = document.getElementById('enviar');
+const estado = document.getElementById('estado');
+
+function avisar(clave, tipo) {
+  poner(estado, clave);
+  estado.dataset.tipo = tipo;
+}
+formulario.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (botonEnviar.disabled) return; // un mensaje cada vez
+  const teniaElFoco = document.activeElement === botonEnviar;
+  botonEnviar.disabled = true;
+  poner(botonEnviar, 'contact-sending');
+  estado.textContent = '';
+  delete estado.dataset.i18n;
+  inicio.dataset.envio = 'enviando';
+  let recibido = false;
+  try {
+    const respuesta = await fetch(formulario.action, {
       method: 'POST',
-      body: new FormData(contactForm),
+      body: new FormData(formulario),
       headers: { 'Accept': 'application/json' }
-    }).then(response => {
-      if(response.ok){
-        cfStatus.textContent = currentDict()['contact-success'];
-        cfStatus.className = 'form-status success';
-        contactForm.reset();
-      } else {
-        cfStatus.textContent = currentDict()['contact-error'];
-        cfStatus.className = 'form-status error';
-      }
-    }).catch(() => {
-      cfStatus.textContent = currentDict()['contact-error'];
-      cfStatus.className = 'form-status error';
-    }).finally(() => {
-      cfStatus.hidden = false;
-      cfSubmit.disabled = false;
-      cfSubmit.textContent = originalLabel;
     });
+    recibido = respuesta.ok;
+  } catch (e) {} // sin conexión
+  botonEnviar.disabled = false;
+  poner(botonEnviar, 'contact-submit');
+  if (teniaElFoco) botonEnviar.focus({ preventScroll: true });
+  if (recibido) {
+    formulario.reset();
+    avisar('contact-success', 'bien');
+    volar();
+  } else { // lo escrito se queda, para poder intentarlo otra vez
+    avisar('contact-error', 'mal');
+    inicio.dataset.envio = 'espera';
+  }
+});
+
+
+// ===== El pájaro lleva el mensaje =====
+// Sale de la rama, cruza el mar y se posa en la casa de la orilla. Entonces se enciende la ventana.
+const ave = document.querySelector('.ave');
+const alfeizar = document.querySelector('.alfeizar');
+
+function llegar() {
+  inicio.dataset.envio = 'llego';
+  inicio.dataset.luz = 'si';
+}
+function volar() {
+  if (sinMovimiento.matches || !ave.animate) { llegar(); return; }
+  inicio.dataset.envio = 'vuela';
+  const salida = ave.getBoundingClientRect();
+  const llegada = alfeizar.getBoundingClientRect();
+  const x = llegada.left + llegada.width / 2 - salida.left - salida.width / 2;
+  const y = llegada.top + llegada.height / 2 - salida.top - salida.height / 2;
+  const lejos = llegada.width / salida.width; // lo que encoge al alejarse
+  const sube = -130 - Math.abs(x) * 0.36; // cuanto más lejos va, más alto vuela
+  const camino = Array.from({ length: 31 }, (_, i) => { // una curva: primero sube y luego baja hacia el pueblo
+    const t = i / 30, u = 1 - t;
+    const a = 3 * u * u * t, b = 3 * u * t * t, c = t * t * t;
+    const px = a * x * 0.04 + b * x * 0.72 + c * x;
+    const py = a * sube + b * Math.min(sube, y - 60) + c * y;
+    return { transform: `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) scale(${(1 + (lejos - 1) * t ** 1.7).toFixed(3)})` };
   });
+  ave.animate(camino, { duration: 2500 + Math.abs(x) * 0.8, easing: 'cubic-bezier(.45, .06, .45, 1)' }).onfinish = llegar;
+  // En el teléfono la vista baja un poco para verlo llegar, sin perder el aviso
+  const falta = llegada.bottom + 56 - window.innerHeight;
+  const margen = estado.getBoundingClientRect().top - 96;
+  if (falta > 0 && margen > 0) window.scrollBy({ top: Math.min(falta, margen), behavior: 'smooth' });
+}
+// Si alguien escribe otra vez, el pájaro vuelve a la rama
+formulario.addEventListener('input', () => {
+  if (inicio.dataset.envio === 'llego') inicio.dataset.envio = 'espera';
+});
+
+
+// ===== Sin JavaScript en el envío =====
+// Formspree devuelve entonces a esta página con ?enviado=1
+if (window.location.search.includes('enviado=1')) {
+  avisar('contact-success', 'bien');
+  llegar();
+  window.history.replaceState({}, document.title, window.location.origin + window.location.pathname);
+  estado.scrollIntoView({ block: 'center' });
 }
 
-if(window.location.search.includes('enviado=1')){
-  cfStatus.textContent = currentDict()['contact-success'];
-  cfStatus.className = 'form-status success';
-  cfStatus.hidden = false;
-  const cleanUrl = window.location.origin + window.location.pathname;
-  window.history.replaceState({}, document.title, cleanUrl);
-}
+
+aplicarIdioma(guardado('gael-lang') || 'es');
 </script>
 </body>
 </html>

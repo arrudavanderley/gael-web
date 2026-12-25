@@ -26,16 +26,16 @@ Este repo contiene el código fuente de la web oficial. Es una web editorial, cl
 - **`universogael.html`** — Universo Gael. El viaje, los nueve temas de la obra con su mapa de estrellas, la mirada del autor, cuatro tarjetas que se amontonan y llevan a los dos libros, a Aventuras Introspectivas y a Robot Literario, y las tarjetas de compra.
 - **`aventurasintrospectivas.html`** — Espacio temático sobre la aventura introspectiva que propone el libro.
 - **`accesibilidad.html`** — Declaración de accesibilidad. La luz de un faro se abre y se convierte en la página, y cada dibujo enseña lo que dice su apartado.
-- **`contacto.html`** — Formulario de contacto directo con el autor.
+- **`contacto.html`** — Formulario de contacto directo con el autor. Es una carta apoyada en la rama de un roble, a la hora en que se encienden las ventanas. Cuando el mensaje llega, un pájaro lo lleva al otro lado del mar y se enciende la ventana de la casa de la orilla.
 - **`robot-literario.html`** — Herramienta en el navegador para revisar tu texto. Señala repeticiones, ritmo, muletillas, frases largas y puntuación. Sin servidor y sin cookies. Solo en español.
 
-Todas estas páginas están incluidas en el `sitemap.xml`. El index, «Gael», «Gael y los que se quedan», Universo Gael y Accesibilidad comparten el diseño de diciembre de 2026. Las demás conservan el anterior.
+Todas estas páginas están incluidas en el `sitemap.xml`. El index, «Gael», «Gael y los que se quedan», Universo Gael, Accesibilidad y Contacto comparten el diseño de diciembre de 2026. Las demás conservan el anterior.
 
 ### Características
 
 - Contenido editorial completo y organizado por secciones
 - Soporte trilingüe ES / EN / PT con selector persistente, excepto `gaelylosquesequedan.html` y `robot-literario.html`, que son solo en español
-- En `index.html`, `gael.html`, `universogael.html` y `accesibilidad.html` el español está escrito en la propia página, y el inglés y el portugués, en la lista `traducciones` del final. Cada texto se une con los suyos por su clave `data-i18n`
+- En `index.html`, `gael.html`, `universogael.html`, `accesibilidad.html` y `contacto.html` el español está escrito en la propia página, y el inglés y el portugués, en la lista `traducciones` del final. Cada texto se une con los suyos por su clave `data-i18n`
 - Accesibilidad cuidada. Navegación por teclado, enlace de salto al contenido, textos alternativos, contraste, respeto a `prefers-reduced-motion`, zoom del navegador y selector de idioma con `aria-pressed`
 - Pie de página con la marca de autor, año automático desde 2026 y línea de derechos reservados
 - Optimizada para SEO y para compartir. Meta tags, Open Graph, `sitemap.xml`, `robots.txt` y URL canónica
@@ -51,6 +51,14 @@ Las tarjetas están en `index.html` y en `universogael.html`, dentro de `<ul cla
 4. Cambia `aria-label` y la clave de `data-i18n-aria`, y añade esa clave en inglés y portugués a la lista `traducciones`.
 
 Las tarjetas dan la vuelta: después de la última viene otra vez la primera. Eso lo hace el script al abrir la página, así que en el HTML cada edición se escribe una sola vez.
+
+### El formulario de contacto
+
+Los mensajes llegan por [Formspree](https://formspree.io), a la dirección que el formulario lleva en `action`.
+
+- Los `name` de los campos (`name`, `email`, `motivo`, `message`) son los que salen en el correo. Los `value` de los cuatro motivos van siempre en español, aunque la página se vea en otro idioma.
+- `_subject` es el asunto del correo. `_next` es la página a la que vuelve quien envía sin JavaScript. `_gotcha` es una trampa para robots: está fuera de la vista y tiene que quedarse vacía.
+- Los avisos de enviando, recibido y error están en la lista `traducciones` del final.
 
 ### Tecnologías
 
@@ -89,6 +97,8 @@ Las tarjetas dan la vuelta: después de la última viene otra vez la primera. Es
 │   ├── puerta-*.webp               # Dibujos de las tarjetas que se amontonan, en Universo Gael
 │   ├── faro*.webp, barco.webp      # La entrada de Accesibilidad
 │   ├── pasarela*.webp              # La escena final de Accesibilidad
+│   ├── pueblo.webp, brillos-mar.webp # El pueblo y el mar de Contacto
+│   ├── rama*.webp                  # La rama de roble de Contacto
 │   ├── compartir-*.jpg             # Imágenes que salen al compartir cada libro
 │   └── autor.jpg                   # Foto del autor
 ├── favicon.png                     # Icono del sitio
