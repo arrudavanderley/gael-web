@@ -307,7 +307,8 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
 }
 .compartir circle { fill: currentColor; stroke: none; }
 .compartir+.aviso { margin-top: 12px; }
-.pie-marca { width: 120px; height: auto; margin-bottom: 22px; }
+.pie-inicio { display: block; width: 120px; margin-bottom: 22px; }
+.pie-marca { width: 100%; height: auto; }
 @media (min-width: 900px) {
   .pagina { font-size: 20px; }
   .ancho { width: min(1200px, 100% - 96px); }
@@ -601,7 +602,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
         <a href="gael.html">Gael</a>
         <a href="gaelylosquesequedan.html" lang="es">Los que se quedan</a>
         <a href="universogael.html" data-i18n="nav-universo">Universo Gael</a>
-        <a href="index.html" data-i18n="nav-autor">El autor</a>
+        <a href="index.html#autor" data-i18n="nav-autor">El autor</a>
       </nav>
       <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
         <button type="button" data-idioma="es" aria-pressed="true" aria-label="Español">ES</button>
@@ -615,7 +616,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
         <a href="gael.html">Gael</a>
         <a href="gaelylosquesequedan.html" lang="es">Los que se quedan</a>
         <a href="universogael.html" data-i18n="nav-universo">Universo Gael</a>
-        <a href="index.html" data-i18n="nav-autor">El autor</a>
+        <a href="index.html#autor" data-i18n="nav-autor">El autor</a>
         <a href="contacto.html" data-i18n="contacto">Contacto</a>
       </nav>
     </div>
@@ -1068,7 +1069,9 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   <footer class="pie">
     <div class="ancho pie-columnas">
       <div>
-        <img class="pie-marca" src="assets/marca-autor.webp" alt="Marca de autor de Arruda Van der Ley" width="300" height="110" data-i18n-alt="a-marca">
+        <a class="pie-inicio" href="index.html" aria-label="Arruda Van der Ley, inicio" data-i18n-aria="a-inicio">
+          <img class="pie-marca" src="assets/marca-autor.webp" alt="" width="300" height="110">
+        </a>
         <button class="compartir letra-titulo" id="compartir" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 10.7L15.7 6.5M8.3 13.3L15.7 17.5"></path><circle cx="6" cy="12" r="2.8"></circle><circle cx="18" cy="5.2" r="2.8"></circle><circle cx="18" cy="18.8" r="2.8"></circle></svg>
           <span data-i18n="compartir">Compartir esta página</span>
@@ -1144,7 +1147,6 @@ const traducciones = {
     "a-principal": "Main",
     "a-menu": "Menu",
     "a-idioma": "Language",
-    "a-marca": "Author’s mark of Arruda Van der Ley",
     "a-inicio": "Arruda Van der Ley, home",
     "a-faro": "A lit lighthouse on a headland, with a path coming down from its door",
     "a-barco": "A ship of roots, with a tree for a mast, sails within the beam of the lighthouse",
@@ -1194,7 +1196,6 @@ const traducciones = {
     "a-principal": "Principal",
     "a-menu": "Menu",
     "a-idioma": "Idioma",
-    "a-marca": "Marca de autor de Arruda Van der Ley",
     "a-inicio": "Arruda Van der Ley, início",
     "a-faro": "Um farol aceso sobre um cabo, com um caminho que desce da sua porta",
     "a-barco": "Um barco de raízes, com uma árvore como mastro, navega dentro da luz do farol",

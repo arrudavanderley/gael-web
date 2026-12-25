@@ -308,7 +308,8 @@ html.velada { background: #071329; }
 }
 .compartir circle { fill: currentColor; stroke: none; }
 .compartir+.aviso { margin-top: 12px; }
-.pie-marca { width: 120px; height: auto; margin-bottom: 22px; }
+.pie-inicio { display: block; width: 120px; margin-bottom: 22px; }
+.pie-marca { width: 100%; height: auto; }
 @media (min-width: 900px) {
   .pagina { font-size: 20px; }
   .ancho { width: min(1200px, 100% - 96px); }
@@ -831,7 +832,7 @@ html.velada { background: #071329; }
         <a href="gael.html" aria-current="page">Gael</a>
         <a href="gaelylosquesequedan.html" lang="es">Los que se quedan</a>
         <a href="universogael.html" data-i18n="nav-universo">Universo Gael</a>
-        <a href="index.html" data-i18n="nav-autor">El autor</a>
+        <a href="index.html#autor" data-i18n="nav-autor">El autor</a>
       </nav>
       <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
         <button type="button" data-idioma="es" aria-pressed="true" aria-label="Español">ES</button>
@@ -845,7 +846,7 @@ html.velada { background: #071329; }
         <a href="gael.html" aria-current="page">Gael</a>
         <a href="gaelylosquesequedan.html" lang="es">Los que se quedan</a>
         <a href="universogael.html" data-i18n="nav-universo">Universo Gael</a>
-        <a href="index.html" data-i18n="nav-autor">El autor</a>
+        <a href="index.html#autor" data-i18n="nav-autor">El autor</a>
         <a href="contacto.html" data-i18n="contacto">Contacto</a>
       </nav>
     </div>
@@ -1142,7 +1143,7 @@ html.velada { background: #071329; }
           <p>
             <b class="letra-titulo">Arruda Van der Ley</b>
             <span data-i18n="oficio">Escritor y educador social.</span>
-            <a href="index.html" data-i18n="conocer">Conocer al autor</a>
+            <a href="index.html#autor" data-i18n="conocer">Conocer al autor</a>
           </p>
         </div>
       </section>
@@ -1151,7 +1152,9 @@ html.velada { background: #071329; }
   <footer class="pie">
     <div class="ancho pie-columnas">
       <div>
-        <img class="pie-marca" src="assets/marca-autor.webp" alt="Marca de autor de Arruda Van der Ley" width="300" height="110" data-i18n-alt="a-marca">
+        <a class="pie-inicio" href="index.html" aria-label="Arruda Van der Ley, inicio" data-i18n-aria="a-inicio">
+          <img class="pie-marca" src="assets/marca-autor.webp" alt="" width="300" height="110">
+        </a>
         <button class="compartir letra-titulo" id="compartir" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 10.7L15.7 6.5M8.3 13.3L15.7 17.5"></path><circle cx="6" cy="12" r="2.8"></circle><circle cx="18" cy="5.2" r="2.8"></circle><circle cx="18" cy="18.8" r="2.8"></circle></svg>
           <span data-i18n="compartir">Compartir esta página</span>
@@ -1250,7 +1253,6 @@ const traducciones = {
     "a-tapa": "Cover of Gael y los que se quedan, with the roots of an oak above and its crown below",
     "a-portada": "Cover of Gael, by Arruda Van der Ley",
     "a-autor": "Portrait of Arruda Van der Ley",
-    "a-marca": "Author’s mark of Arruda Van der Ley",
     "a-inicio": "Arruda Van der Ley, home",
     "a-figura": "Gael, seen from behind, looks at the night among the trees",
     "a-letra-menos": "Smaller text",
@@ -1325,7 +1327,6 @@ const traducciones = {
     "a-tapa": "Capa de Gael y los que se quedan, com as raízes de um carvalho em cima e sua copa embaixo",
     "a-portada": "Capa de Gael, de Arruda Van der Ley",
     "a-autor": "Retrato de Arruda Van der Ley",
-    "a-marca": "Marca de autor de Arruda Van der Ley",
     "a-inicio": "Arruda Van der Ley, início",
     "a-figura": "Gael, de costas, olha a noite entre as árvores",
     "a-letra-menos": "Letra menor",

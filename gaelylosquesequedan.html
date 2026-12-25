@@ -308,7 +308,8 @@ html.velada { background: #071329; }
 }
 .compartir circle { fill: currentColor; stroke: none; }
 .compartir+.aviso { margin-top: 12px; }
-.pie-marca { width: 120px; height: auto; margin-bottom: 22px; }
+.pie-inicio { display: block; width: 120px; margin-bottom: 22px; }
+.pie-marca { width: 100%; height: auto; }
 @media (min-width: 900px) {
   .pagina { font-size: 20px; }
   .ancho { width: min(1200px, 100% - 96px); }
@@ -502,7 +503,7 @@ html.velada { background: #071329; }
 .pregunta .titulo-menor { color: #2D5124; }
 
 /* ----- El autor y la copa ----- */
-.autor { display: grid; gap: 26px; padding-bottom: 64px; }
+.autor { display: grid; gap: 26px; padding-bottom: 64px; scroll-margin-top: 40px; }
 .autor-foto { width: min(230px, 70%); height: auto; margin: 16px 0 14px 16px; }
 .autor .titulo-seccion { margin-bottom: 12px; color: #2D5124; }
 .enlace { margin-top: 16px; }
@@ -935,7 +936,9 @@ html.velada { background: #071329; }
   <footer class="pie">
     <div class="ancho pie-columnas">
       <div>
-        <img class="pie-marca" src="assets/marca-autor.webp" alt="Marca de autor de Arruda Van der Ley" width="300" height="110">
+        <a class="pie-inicio" href="index.html" aria-label="Arruda Van der Ley, inicio">
+          <img class="pie-marca" src="assets/marca-autor.webp" alt="" width="300" height="110">
+        </a>
         <button class="compartir letra-titulo" id="compartir" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 10.7L15.7 6.5M8.3 13.3L15.7 17.5"></path><circle cx="6" cy="12" r="2.8"></circle><circle cx="18" cy="5.2" r="2.8"></circle><circle cx="18" cy="18.8" r="2.8"></circle></svg>Compartir esta página</button>
         <p class="aviso" id="compartir-aviso" role="status" hidden></p>
       </div>
