@@ -377,7 +377,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   z-index: 3;
   left: 50%;
   bottom: 0;
-  width: max(100%, 390px);
+  width: max(100% + 2px, 390px);
   height: auto;
   max-width: none;
   transform: translateX(-50%);
@@ -841,7 +841,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
 
 /* ----- Pantallas medianas ----- */
 @media (min-width: 600px) {
-  .mundo { width: max(100%, 1130px); }
+  .mundo { width: max(100% + 2px, 1130px); }
   .inicio { background: linear-gradient(#050C19 0, #0A1A36 28%, #12315F 52%, #2F639A 71%); }
   .amanecer { background: linear-gradient(#2B4681 0, #5A5C9A 14%, #A0739F 28%, #DD9C98 42%, #FBE0BE 58%); }
   .sol {
@@ -889,7 +889,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
     width: min(600px, 46vw);
     margin: 0;
   }
-  .mundo { width: max(100%, 1440px); }
+  .mundo { width: max(100% + 2px, 1440px); }
   .dos-columnas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; }
   .viaje { padding: 40px 0 70px; }
   .cita { margin: 80px 0; padding: 44px 0 50px; }
