@@ -458,7 +458,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   -webkit-mask-image: radial-gradient(circle at 70% 34%, transparent 0, transparent 47%, #000 50%);
   mask-image: radial-gradient(circle at 70% 34%, transparent 0, transparent 47%, #000 50%);
   opacity: calc(1 - 1.5*var(--p));
-  transform: translate(calc(var(--p)*-60px), calc(var(--p)*70px));
+  transform: translate(calc(var(--p)*-16px), calc(var(--p)*76px));
 }
 .sol-naciente {
   position: absolute;
@@ -484,6 +484,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   border-radius: 99px;
   background: rgba(11, 29, 60, .8);
 }
+.web .amanecer .punto { width: min(44px, (100vw - 64px)/10); }
 .amanecer .titulo-seccion { margin-bottom: 14px; padding-right: 50px; font-size: min(34px, 9vw); }
 .tarjeta { min-height: 326px; padding: 26px 24px 22px; gap: 20px; }
 .web .tarjeta-frase { font-size: 28px; line-height: 1.15; }
@@ -503,6 +504,11 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
 }
 .tarjeta[data-hora=manana] { --canto: rgba(45, 81, 36, .42); --foco: #98631B; color: #20281C; background: #F8F7F4; }
 .tarjeta[data-hora=manana] .tarjeta-frase { color: #2D5124; }
+.tarjeta:nth-child(2) { background-color: #0B1F42; background-position: -150px -60px; }
+.tarjeta:nth-child(3) { background-color: #0D2750; background-position: -400px -260px; }
+.tarjeta:nth-child(5) { background: linear-gradient(#1D3263, #3B4A82 58%, #5C4679); }
+.tarjeta:nth-child(7) { background: linear-gradient(#F5DCCB, #FAE6CD 52%, #FEF2DE); }
+.tarjeta:nth-child(8) { background: linear-gradient(#FBEBD6, #FAF4E9 60%, #F8F7F4); }
 .tarjeta-libro { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 15px; align-items: end; }
 .tarjeta-libro img { border-radius: 2px; box-shadow: 0 10px 20px -8px rgba(3, 8, 20, .6); }
 .tarjeta-libro b { display: block; font-size: 20px; line-height: 1.12; text-wrap: balance; }
@@ -667,7 +673,13 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
 /* ----- Ordenador ----- */
 @media (min-width: 900px) {
   .amanecer { padding: 60px 0 300px; }
-  .luna { right: max(48px, calc(50% - 600px)); top: 56px; width: 64px; height: 64px; }
+  .luna {
+    right: max(48px, calc(50% - 600px));
+    top: 56px;
+    width: 64px;
+    height: 64px;
+    transform: translate(calc(var(--p)*-60px), calc(var(--p)*70px));
+  }
   .sol-naciente { left: 72%; bottom: 120px; width: 170px; height: 170px; margin-left: -85px; }
   .montes { height: 220px; }
   .amanecer .titulo-seccion { margin-bottom: 30px; font-size: 48px; }
@@ -676,10 +688,9 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
     --lado: max(48px, calc(50% - 600px));
     padding-inline: var(--lado);
     scroll-padding-inline: var(--lado);
-    scroll-snap-type: x proximity;
+    scroll-snap-type: none;
   }
-  .pases>li { scroll-snap-align: start; }
-  .tarjeta { min-height: 400px; padding: 38px 36px 30px; }
+  .tarjeta { min-height: 424px; padding: 38px 36px 30px; }
   .web .tarjeta-frase { font-size: 39px; line-height: 1.12; }
   .tarjeta-libro { grid-template-columns: 78px minmax(0, 1fr); gap: 20px; }
   .amanecer .controles { margin-top: 16px; padding: 0; background: none; }
@@ -832,7 +843,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
       <nav class="navegacion letra-titulo" aria-label="Principal" data-i18n-aria="a-principal">
         <a href="gael.html">Gael</a>
         <a href="gaelylosquesequedan.html" lang="es">Los que se quedan</a>
-        <a href="#universo" data-i18n="nav-universo">Universo Gael</a>
+        <a href="universogael.html" data-i18n="nav-universo">Universo Gael</a>
         <a href="#autor" data-i18n="nav-autor">El autor</a>
       </nav>
       <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
@@ -846,7 +857,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
       <nav class="letra-titulo" aria-label="Menú" data-i18n-aria="a-menu">
         <a href="gael.html">Gael</a>
         <a href="gaelylosquesequedan.html" lang="es">Los que se quedan</a>
-        <a href="#universo" data-i18n="nav-universo">Universo Gael</a>
+        <a href="universogael.html" data-i18n="nav-universo">Universo Gael</a>
         <a href="#autor" data-i18n="nav-autor">El autor</a>
         <a href="contacto.html" data-i18n="contacto">Contacto</a>
       </nav>
@@ -940,8 +951,38 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
             </p>
           </div>
         </li>
+        <li class="tarjeta" data-hora="noche">
+          <blockquote class="tarjeta-frase letra-titulo" data-i18n="frase-2">“La vida no es una carrera; es una respiración”</blockquote>
+          <div class="tarjeta-libro">
+            <img src="assets/portada-gael.webp" alt="" width="700" height="1092" loading="lazy" decoding="async">
+            <p>
+              <b class="letra-titulo">Gael</b>
+              <a href="gael.html#fragmento" data-i18n="leer-primeras">Leer las primeras páginas</a>
+            </p>
+          </div>
+        </li>
+        <li class="tarjeta" data-hora="noche">
+          <blockquote class="tarjeta-frase letra-titulo" data-i18n="frase-3">“No somos islas. Somos nudos en una red infinita de afectos.”</blockquote>
+          <div class="tarjeta-libro">
+            <img src="assets/portada-gael.webp" alt="" width="700" height="1092" loading="lazy" decoding="async">
+            <p>
+              <b class="letra-titulo">Gael</b>
+              <a href="gael.html#fragmento" data-i18n="leer-primeras">Leer las primeras páginas</a>
+            </p>
+          </div>
+        </li>
         <li class="tarjeta" data-hora="madrugada">
-          <blockquote class="tarjeta-frase letra-titulo" data-i18n="frase-2">“Cada recuerdo que eliges conservar es un verso que escribes en el poema de tu destino”</blockquote>
+          <blockquote class="tarjeta-frase letra-titulo" data-i18n="frase-4">“Cada recuerdo que eliges conservar es un verso que escribes en el poema de tu destino”</blockquote>
+          <div class="tarjeta-libro">
+            <img src="assets/portada-gael.webp" alt="" width="700" height="1092" loading="lazy" decoding="async">
+            <p>
+              <b class="letra-titulo">Gael</b>
+              <a href="gael.html#fragmento" data-i18n="leer-primeras">Leer las primeras páginas</a>
+            </p>
+          </div>
+        </li>
+        <li class="tarjeta" data-hora="madrugada">
+          <blockquote class="tarjeta-frase letra-titulo" data-i18n="frase-5">“Sé fuerte para ser tierno”</blockquote>
           <div class="tarjeta-libro">
             <img src="assets/portada-gael.webp" alt="" width="700" height="1092" loading="lazy" decoding="async">
             <p>
@@ -951,7 +992,17 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
           </div>
         </li>
         <li class="tarjeta" data-hora="alba">
-          <blockquote class="tarjeta-frase letra-titulo" data-i18n="frase-3">“Se dice de las cosas que se quedan aunque nadie las obligue”</blockquote>
+          <blockquote class="tarjeta-frase letra-titulo" data-i18n="frase-6">“Se dice de las cosas que se quedan aunque nadie las obligue”</blockquote>
+          <div class="tarjeta-libro">
+            <img src="assets/portada-gaelylosquesequedan.webp" alt="" width="720" height="1080" loading="lazy" decoding="async">
+            <p>
+              <b class="letra-titulo" lang="es">Gael y los que se quedan</b>
+              <a href="gaelylosquesequedan.html#fragmento" data-i18n="leer-fragmento">Leer un fragmento</a>
+            </p>
+          </div>
+        </li>
+        <li class="tarjeta" data-hora="alba">
+          <blockquote class="tarjeta-frase letra-titulo" data-i18n="frase-7">“Cuando te llamen, contesta. Cuando llames, espera.”</blockquote>
           <div class="tarjeta-libro">
             <img src="assets/portada-gaelylosquesequedan.webp" alt="" width="720" height="1080" loading="lazy" decoding="async">
             <p>
@@ -961,7 +1012,27 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
           </div>
         </li>
         <li class="tarjeta" data-hora="manana">
-          <blockquote class="tarjeta-frase letra-titulo" data-i18n="frase-4">“La alegría entra sin limpiarse los pies. Déjala pasar.”</blockquote>
+          <blockquote class="tarjeta-frase letra-titulo" data-i18n="frase-8">“Casi todo lo que me ha salvado cabía en una mano. Un trozo de pan. Una bellota. Otra mano.”</blockquote>
+          <div class="tarjeta-libro">
+            <img src="assets/portada-gaelylosquesequedan.webp" alt="" width="720" height="1080" loading="lazy" decoding="async">
+            <p>
+              <b class="letra-titulo" lang="es">Gael y los que se quedan</b>
+              <a href="gaelylosquesequedan.html#fragmento" data-i18n="leer-fragmento">Leer un fragmento</a>
+            </p>
+          </div>
+        </li>
+        <li class="tarjeta" data-hora="manana">
+          <blockquote class="tarjeta-frase letra-titulo" data-i18n="frase-9">“Planta algo que tarde más que tú”</blockquote>
+          <div class="tarjeta-libro">
+            <img src="assets/portada-gaelylosquesequedan.webp" alt="" width="720" height="1080" loading="lazy" decoding="async">
+            <p>
+              <b class="letra-titulo" lang="es">Gael y los que se quedan</b>
+              <a href="gaelylosquesequedan.html#fragmento" data-i18n="leer-fragmento">Leer un fragmento</a>
+            </p>
+          </div>
+        </li>
+        <li class="tarjeta" data-hora="manana">
+          <blockquote class="tarjeta-frase letra-titulo" data-i18n="frase-10">“La alegría entra sin limpiarse los pies. Déjala pasar.”</blockquote>
           <div class="tarjeta-libro">
             <img src="assets/portada-gaelylosquesequedan.webp" alt="" width="720" height="1080" loading="lazy" decoding="async">
             <p>
@@ -975,10 +1046,16 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
         <button class="flecha" type="button" data-paso="-1" aria-label="Frase anterior" data-i18n-aria="a-antes-f">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
         </button>
-        <button class="punto" type="button" data-ir="0" aria-label="Frase 1 de 4" aria-current="true" data-i18n-aria="a-frase-1"></button>
-        <button class="punto" type="button" data-ir="1" aria-label="Frase 2 de 4" aria-current="false" data-i18n-aria="a-frase-2"></button>
-        <button class="punto" type="button" data-ir="2" aria-label="Frase 3 de 4" aria-current="false" data-i18n-aria="a-frase-3"></button>
-        <button class="punto" type="button" data-ir="3" aria-label="Frase 4 de 4" aria-current="false" data-i18n-aria="a-frase-4"></button>
+        <button class="punto" type="button" data-ir="0" aria-label="Frase 1 de 10" aria-current="true" data-i18n-aria="a-frase-1"></button>
+        <button class="punto" type="button" data-ir="1" aria-label="Frase 2 de 10" aria-current="false" data-i18n-aria="a-frase-2"></button>
+        <button class="punto" type="button" data-ir="2" aria-label="Frase 3 de 10" aria-current="false" data-i18n-aria="a-frase-3"></button>
+        <button class="punto" type="button" data-ir="3" aria-label="Frase 4 de 10" aria-current="false" data-i18n-aria="a-frase-4"></button>
+        <button class="punto" type="button" data-ir="4" aria-label="Frase 5 de 10" aria-current="false" data-i18n-aria="a-frase-5"></button>
+        <button class="punto" type="button" data-ir="5" aria-label="Frase 6 de 10" aria-current="false" data-i18n-aria="a-frase-6"></button>
+        <button class="punto" type="button" data-ir="6" aria-label="Frase 7 de 10" aria-current="false" data-i18n-aria="a-frase-7"></button>
+        <button class="punto" type="button" data-ir="7" aria-label="Frase 8 de 10" aria-current="false" data-i18n-aria="a-frase-8"></button>
+        <button class="punto" type="button" data-ir="8" aria-label="Frase 9 de 10" aria-current="false" data-i18n-aria="a-frase-9"></button>
+        <button class="punto" type="button" data-ir="9" aria-label="Frase 10 de 10" aria-current="false" data-i18n-aria="a-frase-10"></button>
         <button class="flecha" type="button" data-paso="1" aria-label="Frase siguiente" data-i18n-aria="a-despues-f">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
         </button>
@@ -1181,9 +1258,15 @@ const traducciones = {
     "robot-texto": "A free tool, in Spanish, that reviews your writing in your own browser, without sending it anywhere.",
     "amanece": "Swipe into dawn",
     "frase-1": "“Recovered dreams light new stars”",
-    "frase-2": "“Every memory you choose to keep is a line you write in the poem of your destiny”",
-    "frase-3": "“It is said of things that stay though no one makes them”",
-    "frase-4": "“Joy comes in without wiping its feet. Let it in.”",
+    "frase-2": "“Life is not a race; it is a breath”",
+    "frase-3": "“We are not islands. We are knots in an infinite web of affection.”",
+    "frase-4": "“Every memory you choose to keep is a line you write in the poem of your destiny”",
+    "frase-5": "“Be strong enough to be tender”",
+    "frase-6": "“It is said of things that stay though no one makes them”",
+    "frase-7": "“When they call you, answer. When you call, wait.”",
+    "frase-8": "“Almost everything that has saved me fit in one hand. A piece of bread. An acorn. Another hand.”",
+    "frase-9": "“Plant something that takes longer than you”",
+    "frase-10": "“Joy comes in without wiping its feet. Let it in.”",
     "leer-fragmento": "Read an excerpt",
     "consigue": "Get your copy",
     "tapa-blanda": "Paperback",
@@ -1205,10 +1288,16 @@ const traducciones = {
     "a-frases": "Lines from both books",
     "a-antes-f": "Previous line",
     "a-despues-f": "Next line",
-    "a-frase-1": "Line 1 of 4",
-    "a-frase-2": "Line 2 of 4",
-    "a-frase-3": "Line 3 of 4",
-    "a-frase-4": "Line 4 of 4",
+    "a-frase-1": "Line 1 of 10",
+    "a-frase-2": "Line 2 of 10",
+    "a-frase-3": "Line 3 of 10",
+    "a-frase-4": "Line 4 of 10",
+    "a-frase-5": "Line 5 of 10",
+    "a-frase-6": "Line 6 of 10",
+    "a-frase-7": "Line 7 of 10",
+    "a-frase-8": "Line 8 of 10",
+    "a-frase-9": "Line 9 of 10",
+    "a-frase-10": "Line 10 of 10",
     "a-autor": "Portrait of Arruda Van der Ley",
     "a-marca": "Author’s mark of Arruda Van der Ley",
     "a-elegir": "Choose a book",
@@ -1252,9 +1341,15 @@ const traducciones = {
     "robot-texto": "Uma ferramenta gratuita, em espanhol, que revisa seus textos no seu próprio navegador, sem enviá-los a lugar nenhum.",
     "amanece": "Deslize e amanhece",
     "frase-1": "“Os sonhos recuperados acendem novas estrelas”",
-    "frase-2": "“Cada lembrança que você escolhe guardar é um verso que escreve no poema do seu destino”",
-    "frase-3": "“Diz-se das coisas que ficam mesmo que ninguém as obrigue”",
-    "frase-4": "“A alegria entra sem limpar os pés. Deixe-a passar.”",
+    "frase-2": "“A vida não é uma corrida; é uma respiração”",
+    "frase-3": "“Não somos ilhas. Somos nós em uma rede infinita de afetos.”",
+    "frase-4": "“Cada lembrança que você escolhe guardar é um verso que escreve no poema do seu destino”",
+    "frase-5": "“Seja forte para ser terno”",
+    "frase-6": "“Diz-se das coisas que ficam mesmo que ninguém as obrigue”",
+    "frase-7": "“Quando chamarem você, responda. Quando você chamar, espere.”",
+    "frase-8": "“Quase tudo o que me salvou cabia em uma mão. Um pedaço de pão. Uma bolota. Outra mão.”",
+    "frase-9": "“Plante algo que demore mais do que você”",
+    "frase-10": "“A alegria entra sem limpar os pés. Deixe-a passar.”",
     "leer-fragmento": "Ler um trecho",
     "consigue": "Garanta seu exemplar",
     "tapa-blanda": "Capa comum",
@@ -1276,10 +1371,16 @@ const traducciones = {
     "a-frases": "Frases dos dois livros",
     "a-antes-f": "Frase anterior",
     "a-despues-f": "Próxima frase",
-    "a-frase-1": "Frase 1 de 4",
-    "a-frase-2": "Frase 2 de 4",
-    "a-frase-3": "Frase 3 de 4",
-    "a-frase-4": "Frase 4 de 4",
+    "a-frase-1": "Frase 1 de 10",
+    "a-frase-2": "Frase 2 de 10",
+    "a-frase-3": "Frase 3 de 10",
+    "a-frase-4": "Frase 4 de 10",
+    "a-frase-5": "Frase 5 de 10",
+    "a-frase-6": "Frase 6 de 10",
+    "a-frase-7": "Frase 7 de 10",
+    "a-frase-8": "Frase 8 de 10",
+    "a-frase-9": "Frase 9 de 10",
+    "a-frase-10": "Frase 10 de 10",
     "a-autor": "Retrato de Arruda Van der Ley",
     "a-marca": "Marca de autor de Arruda Van der Ley",
     "a-elegir": "Escolher livro",
