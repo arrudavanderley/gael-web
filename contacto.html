@@ -19,10 +19,14 @@
 <meta property="og:image:alt" content="El nombre Arruda Van der Ley, las portadas de sus dos novelas y un roble con la copa de día y las raíces en la noche">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://arrudavanderley.com/og-image.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Belleza&amp;family=Cinzel:wght@700&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="assets/letras/belleza.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/letras/garamond.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* ----- Letras ----- */
+@font-face { font-family: Belleza; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/letras/belleza.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(assets/letras/garamond.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400 800; font-display: swap; src: url(assets/letras/garamond-cursiva.woff2) format('woff2'); }
+
 /* ----- Base ----- */
 html { background: #1A2455; scroll-behavior: smooth; }
 body { margin: 0; }
@@ -804,7 +808,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
             <p class="estado" id="estado" role="status"></p>
           </div>
           <picture>
-            <source media="(min-width: 600px)" srcset="assets/rama.webp" width="2340" height="450"></source>
+            <source media="(min-width: 600px)" srcset="assets/rama.webp" width="2340" height="450">
             <img class="rama" src="assets/rama-telefono.webp" alt="" width="1711" height="558" fetchpriority="high">
           </picture>
 

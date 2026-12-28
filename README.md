@@ -28,14 +28,15 @@ Este repo contiene el código fuente de la web oficial. Es una web editorial, cl
 - **`accesibilidad.html`** — Declaración de accesibilidad. La luz de un faro se abre y se convierte en la página, y cada dibujo enseña lo que dice su apartado.
 - **`contacto.html`** — Formulario de contacto directo con el autor. Es una carta apoyada en la rama de un roble, a la hora en que se encienden las ventanas. Cuando el mensaje llega, un pájaro lo lleva al otro lado del mar y se enciende la ventana de la casa de la orilla.
 - **`robot-literario.html`** — Robot Literario. Herramienta en el navegador para revisar un texto. Es un taller, de noche: el texto es una tela que cuelga de un telar y lo que encuentra sale en hilos de seis colores. Señala palabras repetidas, frases largas, muletillas, frases que empiezan igual, ritmo y puntuación. Sin servidor y sin cookies. Solo en español.
+- **`404.html`** — Lo que sale cuando una dirección no existe. Un cruce de caminos con niebla, y un poste con los enlaces.
 
-Todas estas páginas están incluidas en el `sitemap.xml`. Las ocho comparten el diseño de diciembre de 2026.
+Todas estas páginas, menos `404.html`, están incluidas en el `sitemap.xml`. Todas comparten el diseño de diciembre de 2026.
 
 ### Características
 
 - Contenido editorial completo y organizado por secciones
 - Soporte trilingüe ES / EN / PT con selector persistente, excepto `gaelylosquesequedan.html` y `robot-literario.html`, que son solo en español
-- En `index.html`, `gael.html`, `universogael.html`, `accesibilidad.html`, `contacto.html` y `aventurasintrospectivas.html` el español está escrito en la propia página, y el inglés y el portugués, en la lista `traducciones` del final. Cada texto se une con los suyos por su clave `data-i18n`
+- En `index.html`, `gael.html`, `universogael.html`, `accesibilidad.html`, `contacto.html`, `aventurasintrospectivas.html` y `404.html` el español está escrito en la propia página, y el inglés y el portugués, en la lista `traducciones` del final. Cada texto se une con los suyos por su clave `data-i18n`
 - Accesibilidad cuidada. Navegación por teclado, enlace de salto al contenido, textos alternativos, contraste, respeto a `prefers-reduced-motion`, zoom del navegador y selector de idioma con `aria-pressed`
 - Pie de página con la marca de autor, año automático desde 2026 y línea de derechos reservados
 - Optimizada para SEO y para compartir. Meta tags, Open Graph, `sitemap.xml`, `robots.txt` y URL canónica
@@ -77,6 +78,14 @@ Todo ocurre en el navegador: el texto no se envía ni se guarda.
 - Los signos pegados a una palabra no cuentan: «—dijo», «dijo» y «dijo—» son la misma.
 - En los flecos de la tela, cada frase es un hilo, y su largo es el número de palabras.
 
+### Las letras
+
+Las letras (Belleza, EB Garamond y Cinzel) están en `assets/letras`. Así ninguna visita se las pide a otra empresa.
+
+### Dirección que no existe
+
+GitHub Pages enseña `404.html` cuando alguien abre una dirección que no existe. Como puede salir en cualquier carpeta, sus enlaces y sus imágenes empiezan por `/`.
+
 ### Tecnologías
 
 - HTML5 semántico
@@ -97,11 +106,13 @@ Todo ocurre en el navegador: el texto no se envía ni se guarda.
 ├── accesibilidad.html              # Accesibilidad
 ├── contacto.html                   # Contacto
 ├── robot-literario.html            # Herramienta literaria
+├── 404.html                        # Lo que sale cuando una dirección no existe
 ├── assets/                         # Imágenes del sitio
 │   ├── portada-*.webp              # Portadas de los dos libros
 │   ├── logo-gael.webp              # Logotipo de «Gael»
 │   ├── marca-autor.webp            # Marca de autor
 │   ├── marca.webp                  # Marca de autor del diseño anterior. Ya no se usa
+│   ├── *.avif                      # Roble, copa y raíces en AVIF, que pesa la mitad. El .webp queda para navegadores antiguos
 │   ├── roble*.webp                 # Roble entero. Los archivos con número son para el teléfono
 │   ├── copa*.webp, raices*.webp    # Copa y raíces del roble
 │   ├── bosque-*.webp               # Bosque de «Gael»
@@ -122,7 +133,9 @@ Todo ocurre en el navegador: el texto no se envía ni se guarda.
 │   ├── taller*.webp               # El taller de Robot Literario, con el libro abierto
 │   ├── nudo.webp, cordon.webp, lazada.webp, varilla.webp, lino.webp # La tela y de dónde cuelga
 │   ├── carretes.webp               # Los seis carretes, con cuatro cantidades de hilo cada uno
-│   ├── compartir-*.jpg             # Imágenes que salen al compartir cada libro y Robot Literario
+│   ├── cruce*.webp                 # El cruce de caminos de 404.html
+│   ├── letras/                     # Las letras de la web, con su licencia
+│   ├── compartir-*.jpg             # Imágenes que salen al compartir cada libro, Universo Gael, Aventuras y Robot Literario
 │   └── autor.jpg                   # Foto del autor
 ├── favicon.png                     # Icono del sitio
 ├── og-image.jpg                    # Imagen para compartir la página principal y las secundarias

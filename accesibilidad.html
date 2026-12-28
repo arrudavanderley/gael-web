@@ -19,10 +19,14 @@
 <meta property="og:image:alt" content="El nombre Arruda Van der Ley, las portadas de sus dos novelas y un roble con la copa de día y las raíces en la noche">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://arrudavanderley.com/og-image.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Belleza&amp;family=Cinzel:wght@700&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="assets/letras/belleza.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/letras/garamond.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* ----- Letras ----- */
+@font-face { font-family: Belleza; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/letras/belleza.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(assets/letras/garamond.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400 800; font-display: swap; src: url(assets/letras/garamond-cursiva.woff2) format('woff2'); }
+
 /* ----- Base ----- */
 html { background: #0F2C52; scroll-behavior: smooth; }
 body { margin: 0; }
@@ -633,7 +637,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
         <div class="penumbra" aria-hidden="true"></div>
         <div class="luz" aria-hidden="true"></div>
         <picture>
-          <source media="(min-width: 900px)" srcset="assets/faro.webp" width="1280" height="1648"></source>
+          <source media="(min-width: 900px)" srcset="assets/faro.webp" width="1280" height="1648">
           <img class="faro" src="assets/faro-telefono.webp" alt="Un faro encendido sobre un cabo, con un camino que baja desde su puerta" width="708" height="1308" fetchpriority="high" data-i18n-alt="a-faro">
         </picture>
         <img class="barco" src="assets/barco.webp" alt="Un barco de raíces, con un árbol por mástil, navega dentro de la luz del faro" width="570" height="570" fetchpriority="high" data-i18n-alt="a-barco">
@@ -648,10 +652,10 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
           <div class="dibujo">
             <svg viewBox="0 0 200 200" role="img" aria-label="Una pasarela de madera, recta y con barandilla de cuerda, cruza la arena hasta el mar" data-i18n-aria="a-pasarela">
               <defs>
-                <lineargradient id="v1c" x1="0" y1="0" x2="0" y2="1">
+                <linearGradient id="v1c" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0" stop-color="#A9D0E2"></stop>
                   <stop offset="1" stop-color="#FCEBC8"></stop>
-                </lineargradient>
+                </linearGradient>
               </defs>
               <rect width="200" height="84" fill="url(#v1c)"></rect>
               <rect y="83" width="200" height="30" fill="#2F6E9E"></rect>
@@ -823,8 +827,8 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
           <div class="dibujo">
             <svg viewBox="0 0 200 200" role="img" aria-label="La misma letra, oscura sobre blanco y blanca sobre oscuro" data-i18n-aria="a-letra">
               <defs>
-                <clippath id="v3d"><rect width="100" height="200"></rect></clippath>
-                <clippath id="v3n"><rect x="100" width="100" height="200"></rect></clippath>
+                <clipPath id="v3d"><rect width="100" height="200"></rect></clipPath>
+                <clipPath id="v3n"><rect x="100" width="100" height="200"></rect></clipPath>
               </defs>
               <rect width="200" height="200" fill="#FFFFFF"></rect>
               <rect x="100" width="100" height="200" fill="#0F2C52"></rect>
@@ -963,12 +967,12 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
         </div>
         <div class="cuidado">
           <div class="dibujo">
-            <svg viewBox="0 0 200 200" role="img" aria-label="Un ordenador, una tablet y un teléfono con el mismo faro en la pantalla" data-i18n-aria="a-ventanas">
+            <svg viewBox="0 0 200 200" role="img" aria-label="Un ordenador, una tableta y un teléfono con el mismo faro en la pantalla" data-i18n-aria="a-ventanas">
               <defs>
-                <lineargradient id="v6c" x1="0" y1="0" x2="0" y2="1">
+                <linearGradient id="v6c" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0" stop-color="#8FC2DC"></stop>
                   <stop offset=".62" stop-color="#FDEBC6"></stop>
-                </lineargradient>
+                </linearGradient>
               </defs>
               <rect width="200" height="200" fill="#F2D8A2"></rect>
               <rect y="158" width="200" height="42" fill="#E0BE7C"></rect>
@@ -1024,7 +1028,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
           <div>
             <h3 class="titulo-menor letra-titulo" data-i18n="a11y-t6">Un diseño pensado para diferentes personas</h3>
             <div class="texto">
-              <p data-i18n="a11y-p6">Se busca que la experiencia sea agradable tanto en móviles, tablets y ordenadores, teniendo en cuenta la diversidad funcional y las distintas formas de relacionarse con el contenido.</p>
+              <p data-i18n="a11y-p6">Se busca que la experiencia sea agradable tanto en móviles como en tabletas y ordenadores, teniendo en cuenta la diversidad funcional y las distintas formas de relacionarse con el contenido.</p>
             </div>
           </div>
         </div>
@@ -1061,7 +1065,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
     <div class="playa">
       <svg class="ola" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V22C1210 66 980 74 720 54C470 34 230 26 0 58Z" fill="#FAFAF7"></path></svg>
       <picture>
-        <source media="(min-width: 600px)" srcset="assets/pasarela.webp" width="2880" height="1760"></source>
+        <source media="(min-width: 600px)" srcset="assets/pasarela.webp" width="2880" height="1760">
         <img class="" src="assets/pasarela-telefono.webp" alt="Una pasarela de madera llega hasta la orilla. Al final, una persona de pie, otra en silla de ruedas y una niña miran el faro, y su luz las alcanza." width="1170" height="1656" loading="lazy" decoding="async" data-i18n-alt="a-playa">
       </picture>
     </div>
@@ -1185,7 +1189,7 @@ const traducciones = {
     "a11y-t5": "Compatibilidade com ferramentas de assistência (quando possível)",
     "a11y-p5": "Foram cuidados detalhes como a ordem de navegação pelo teclado e os rótulos para leitores de tela, reconhecendo que a acessibilidade é um processo de melhoria contínua.",
     "a11y-t6": "Um design pensado para pessoas diferentes",
-    "a11y-p6": "Busca-se que a experiência seja agradável tanto em celulares, tablets e computadores, levando em conta a diversidade funcional e as diferentes formas de se relacionar com o conteúdo.",
+    "a11y-p6": "Busca-se que a experiência seja agradável tanto em celulares quanto em tablets e computadores, levando em conta a diversidade funcional e as diferentes formas de se relacionar com o conteúdo.",
     "a11y-t7": "O que você pode usar neste site?",
     "a11y-p7": "Você pode pular direto para o conteúdo, navegar com o teclado sem usar o mouse, ler as descrições das imagens, ampliar o texto com o zoom do navegador e ativar a opção de reduzir movimento no seu dispositivo. O site respeita essa preferência e evita animações desnecessárias.",
     "a11y-h2-2": "Um compromisso contínuo",

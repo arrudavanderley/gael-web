@@ -23,10 +23,14 @@
 <meta property="og:image:alt" content="El nombre Arruda Van der Ley, las portadas de sus dos novelas y un roble con la copa de día y las raíces en la noche">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://arrudavanderley.com/og-image.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Belleza&amp;family=Cinzel:wght@700&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="assets/letras/belleza.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/letras/garamond.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* ----- Letras ----- */
+@font-face { font-family: Belleza; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/letras/belleza.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(assets/letras/garamond.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400 800; font-display: swap; src: url(assets/letras/garamond-cursiva.woff2) format('woff2'); }
+
 /* ----- Base ----- */
 html { background: #F3F1F0; scroll-behavior: smooth; }
 body { margin: 0; }
@@ -889,7 +893,11 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
     <div class="noche">
       <svg class="loma" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C250 22 480 2 720 2C960 2 1190 22 1440 50V56H0Z" fill="#1B4470"></path></svg>
       <div class="estrellas" aria-hidden="true"></div>
-      <img class="roble" src="assets/roble.webp" alt="Un roble con la copa a la luz del día y las raíces en la noche, acabadas en nueve estrellas" width="1300" height="1495" srcset="assets/roble-960.webp 960w, assets/roble.webp 1300w" sizes="(max-width: 899px) 380px, 670px" fetchpriority="high" data-i18n-alt="a-roble">
+      <picture>
+        <source type="image/avif" srcset="assets/roble-960.avif" media="(max-width: 899px)">
+        <source type="image/avif" srcset="assets/roble.avif">
+        <img class="roble" src="assets/roble.webp" alt="Un roble con la copa a la luz del día y las raíces en la noche, acabadas en nueve estrellas" width="1300" height="1495" srcset="assets/roble-960.webp 960w, assets/roble.webp 1300w" sizes="(max-width: 899px) 380px, 670px" fetchpriority="high" data-i18n-alt="a-roble">
+      </picture>
       <section class="libro libro-gael ancho" aria-label="Primera novela" data-i18n-aria="a-primera">
         <a class="libro-portada" href="gael.html" aria-label="Ver Gael" data-i18n-aria="a-ver-gael">
           <img class="portada" src="assets/portada-gael.webp" alt="Portada de Gael, de Arruda Van der Ley" width="700" height="1092" loading="lazy" decoding="async" data-i18n-alt="a-portada">
@@ -994,7 +1002,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
           </div>
         </li>
         <li class="tarjeta" data-hora="alba">
-          <blockquote class="tarjeta-frase letra-titulo" data-i18n="frase-6">“Se dice de las cosas que se quedan aunque nadie las obligue”</blockquote>
+          <blockquote class="tarjeta-frase letra-titulo" data-i18n="frase-6">“De quedarse, los que más saben son los que han tenido que irse.”</blockquote>
           <div class="tarjeta-libro">
             <img src="assets/portada-gaelylosquesequedan.webp" alt="" width="720" height="1080" loading="lazy" decoding="async">
             <p>
@@ -1266,7 +1274,7 @@ const traducciones = {
     "frase-3": "“We are not islands. We are knots in an infinite web of affection.”",
     "frase-4": "“Every memory you choose to keep is a line you write in the poem of your destiny”",
     "frase-5": "“Be strong enough to be tender”",
-    "frase-6": "“It is said of things that stay though no one makes them”",
+    "frase-6": "“Those who know the most about staying are the ones who had to leave.”",
     "frase-7": "“When they call you, answer. When you call, wait.”",
     "frase-8": "“Almost everything that has saved me fit in one hand. A piece of bread. An acorn. Another hand.”",
     "frase-9": "“Plant something that takes longer than you”",
@@ -1349,7 +1357,7 @@ const traducciones = {
     "frase-3": "“Não somos ilhas. Somos nós em uma rede infinita de afetos.”",
     "frase-4": "“Cada lembrança que você escolhe guardar é um verso que escreve no poema do seu destino”",
     "frase-5": "“Seja forte para ser terno”",
-    "frase-6": "“Diz-se das coisas que ficam mesmo que ninguém as obrigue”",
+    "frase-6": "“De ficar, quem mais sabe é quem teve que partir.”",
     "frase-7": "“Quando chamarem você, responda. Quando você chamar, espere.”",
     "frase-8": "“Quase tudo o que me salvou cabia em uma mão. Um pedaço de pão. Uma bolota. Outra mão.”",
     "frase-9": "“Plante algo que demore mais do que você”",

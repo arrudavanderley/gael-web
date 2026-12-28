@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#B7CDCB">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>Este camino no lleva a ninguna parte — Arruda Van der Ley</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="/assets/letras/belleza.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/letras/garamond.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ----- Letras ----- */
+@font-face { font-family: Belleza; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/letras/belleza.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/assets/letras/garamond.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400 800; font-display: swap; src: url(/assets/letras/garamond-cursiva.woff2) format('woff2'); }
+
+/* ----- Base ----- */
+html { background: #1F4F47; scroll-behavior: smooth; }
+body { margin: 0; }
+a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
+[hidden] { display: none !important; }
+.pagina {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+.web * { box-sizing: border-box; min-width: 0; }
+:where(.web) :where(h1,h2,h3,p,ul,figure,blockquote,figcaption) { margin: 0; padding: 0; }
+:where(.web) :where(ul) { list-style: none; }
+:where(.web) :where(img) { display: block; }
+:where(.web) :where(a) { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:where(.web) :where(button) { font-family: inherit; color: inherit; }
+.web a:focus-visible, .web button:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.web .letra-titulo {
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.ancho { width: min(1200px, 100% - 48px); margin-inline: auto; position: relative; }
+
+/* ----- Cabecera, menú e idiomas ----- */
+.saltar {
+  position: absolute;
+  left: 24px;
+  top: -60px;
+  z-index: 20;
+  padding: 10px 16px;
+  background: #2D5124;
+  color: #F3F1F0;
+}
+.saltar:focus { top: 10px; }
+.cabecera { position: absolute; left: 0; right: 0; top: 0; z-index: 9; }
+.cabecera[data-abierto=si] { background: var(--menu); box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .5); }
+.web .cabecera-barra { position: relative; display: flex; align-items: center; gap: 26px; min-height: 68px; }
+.marca { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-right: auto; text-decoration: none; }
+.marca img { width: 66px; height: auto; }
+.web .navegacion { display: none; gap: 28px; font-size: 19px; }
+.navegacion a { text-decoration: none; padding: 10px 0; white-space: nowrap; }
+.navegacion a:hover, .menu a:hover { text-decoration: underline; }
+.navegacion a[aria-current], .menu a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
+}
+.idiomas { display: none; gap: 2px; }
+.web .idiomas button {
+  border: 0;
+  background: none;
+  padding: 10px 7px;
+  min-height: 44px;
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-size: 17px;
+  cursor: pointer;
+  opacity: .86;
+}
+.web .idiomas button[aria-pressed=true] {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
+}
+.lenguas { display: flex; justify-content: flex-end; gap: 2px; margin: 0 auto -8px; padding-top: 2px; }
+.web .lenguas button {
+  border: 0;
+  background: none;
+  padding: 8px 8px 9px;
+  min-height: 44px;
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.15;
+  cursor: pointer;
+  opacity: .86;
+}
+.web .lenguas button:last-child { margin-right: -8px; }
+.web .lenguas button[aria-pressed=true] {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
+}
+.web .boton-menu {
+  border: 1.5px solid currentColor;
+  background: none;
+  border-radius: 4px;
+  min-height: 44px;
+  padding: 4px 16px 7px;
+  font-size: 19px;
+  cursor: pointer;
+}
+.menu { padding: 6px 0 18px; }
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  font-size: 23px;
+  text-decoration: none;
+  border-top: 1px solid var(--raya);
+}
+
+/* ----- Botones, títulos y portadas ----- */
+.aviso {
+  font-size: 17px;
+  line-height: 1.4;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: var(--aviso);
+  color: var(--aviso-t);
+  max-width: 420px;
+}
+.web .boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 8px 26px 11px;
+  border-radius: 4px;
+  border: 1.5px solid var(--boton);
+  background: var(--boton);
+  color: var(--boton-t);
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-size: 20px;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.web .boton:hover { filter: brightness(1.12); }
+.web .boton-claro { background: transparent; color: inherit; border-color: currentColor; }
+.web .boton-claro:hover { filter: none; text-decoration: underline; }
+.botones { display: flex; flex-wrap: wrap; gap: 12px; }
+.web .titulo-seccion { font-size: 34px; }
+.portada {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 22px 44px -16px rgba(3, 8, 20, .7), 0 2px 7px rgba(3, 8, 20, .4);
+}
+.portada-blanca {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #d6d2cc, 0 22px 44px -16px rgba(46, 34, 20, .6), 0 2px 7px rgba(46, 34, 20, .28);
+}
+
+/* ----- Tarjetas que pasan de lado ----- */
+.pases {
+  --an: min(80vw, 400px);
+  display: flex;
+  gap: 14px;
+  position: relative;
+  z-index: 3;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 8px calc((100% - var(--an))/2) 16px;
+}
+.pases::-webkit-scrollbar { display: none; }
+.web .pases:focus-visible { outline: 3px solid var(--foco); outline-offset: -4px; border-radius: 12px; }
+.pases>li {
+  flex: none;
+  width: var(--an);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 28px;
+  border: 1.5px solid var(--canto);
+}
+.controles { display: flex; align-items: center; justify-content: center; position: relative; z-index: 3; }
+.web .punto {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.punto+.punto::before {
+  content: "";
+  position: absolute;
+  left: -50%;
+  right: 50%;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -.75px;
+  background: var(--pto);
+  opacity: .5;
+  pointer-events: none;
+}
+.punto::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--pto);
+  transform: scale(.7);
+  transition: transform .25s;
+}
+.punto[aria-current=true]::after { transform: scale(1.5); }
+.web .flecha {
+  display: none;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.flecha svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.foto-redonda {
+  border-radius: 50%;
+  box-shadow: 0 0 0 7px #F3F1F0, 0 0 0 8.5px #2D5124, 0 0 0 15px #F3F1F0, 0 0 0 16px rgba(45, 81, 36, .45);
+}
+.web .capitulo { font-size: 22px; line-height: 1.2; color: var(--num); }
+.web .parte { font-size: 29px; line-height: 1.12; margin: 4px 0 20px; }
+
+/* ----- Pie de página ----- */
+.pie { position: relative; z-index: 3; padding: 52px 0 44px; font-size: 18px; }
+.pie-columnas { display: grid; gap: 30px; }
+.pie ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 20px; }
+.pie li a { display: inline-flex; align-items: center; min-height: 44px; font-size: 19px; text-decoration: none; }
+.pie li a:hover { text-decoration: underline; }
+.pie .idiomas { display: flex; margin-left: -7px; }
+.web .compartir {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  background: none;
+  padding: 7px 20px 9px 16px;
+  min-height: 48px;
+  font-size: 19px;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.web .compartir:hover span {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+.compartir svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.compartir circle { fill: currentColor; stroke: none; }
+.compartir+.aviso { margin-top: 12px; }
+.pie-inicio { display: block; width: 120px; margin-bottom: 22px; }
+.pie-marca { width: 100%; height: auto; }
+@media (min-width: 900px) {
+  .pagina { font-size: 20px; }
+  .ancho { width: min(1200px, 100% - 96px); }
+  .web .cabecera-barra { min-height: 84px; }
+  .web .marca img { width: 84px; }
+  .web .navegacion { display: flex; }
+  .cabecera-barra .idiomas { display: flex; }
+  .lenguas { display: none; }
+  .web .boton-menu { display: none; }
+  .menu { display: none; }
+  .web .titulo-seccion { font-size: 48px; }
+  .web .capitulo { font-size: 25px; }
+  .web .parte { font-size: 38px; margin: 4px 0 26px; }
+  .pie-columnas { grid-template-columns: 1.1fr 1.4fr; gap: 60px; }
+  .pie { padding: 72px 0 60px; }
+  .pases { gap: 22px; }
+  .web .flecha { display: inline-flex; margin: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .punto::after { transition: none; }
+}
+
+/* ----- Colores del cruce ----- */
+.web {
+  --menu: #F1EFE0;
+  --foco: #7A2E22;
+  --raya: rgba(27, 59, 56, .25);
+  --boton: #1D4F49;
+  --boton-t: #FFFFFF;
+  --aviso: #F3DCB0;
+  --aviso-t: #12312F;
+}
+.pagina { background: #5E8A73; color: #12302D; }
+.web .lenguas button, .web .cabecera .idiomas button { opacity: 1; }
+.web .saltar { background: #1D4F49; color: #FFFFFF; }
+
+/* ----- El cruce de caminos ----- */
+.inicio { position: relative; display: flex; flex-direction: column; min-height: 900px; padding-bottom: 128px; }
+.cruce { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.presentacion { padding-top: 150px; }
+.web .titulo-pagina { font-size: 43px; line-height: 1.06; }
+.entrada { margin-top: 16px; font-size: 21px; line-height: 1.48; text-wrap: pretty; }
+
+/* ----- El poste. Cada tabla es un enlace, y su forma de flecha está en a::before ----- */
+.poste { position: relative; left: 10px; width: 270px; margin: auto auto 0; padding-top: 34px; font-size: 23px; }
+.poste::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: -34px;
+  width: 24px;
+  margin-left: -12px;
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(90deg, #8A5C38 0, #7A4E2E 45%, #54331F);
+  box-shadow: 9px 5px 9px -4px rgba(27, 59, 56, .45);
+}
+.poste ul { position: relative; }
+.tabla { filter: drop-shadow(0 4px 4px rgba(27, 59, 56, .35)); }
+.tabla+.tabla { margin-top: 9px; }
+.tabla a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 4px 34px 8px 24px;
+  color: #FFF8E6;
+  text-align: center;
+  text-decoration: none;
+}
+.tabla a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(255, 226, 180, .22), rgba(255, 226, 180, 0) 12%, rgba(43, 22, 10, 0) 84%, rgba(43, 22, 10, .4)), repeating-linear-gradient(91deg, rgba(43, 22, 10, 0) 0, rgba(43, 22, 10, .1) 23px, rgba(43, 22, 10, 0) 41px), #74482A;
+  clip-path: polygon(0 0, calc(100% - 24px) 2%, 100% 50%, calc(100% - 24px) 98%, 1% 100%);
+}
+.tabla:nth-child(odd) { transform: translateX(16px) rotate(-1.6deg); }
+.tabla:nth-child(even) { transform: translateX(-16px) rotate(1.3deg); }
+.tabla:nth-child(even) a { padding: 4px 24px 8px 34px; }
+.tabla:nth-child(even) a::before { clip-path: polygon(100% 0, 24px 2%, 0 50%, 24px 98%, 99% 100%); }
+.tabla a:hover { text-decoration: underline; }
+.pie { --foco: #FFD98A; background: #1F4F47; color: #EDF3EC; }
+
+/* ----- Teléfonos muy estrechos ----- */
+@media (max-width: 349px) {
+  .web .titulo-pagina { font-size: 38px; }
+}
+
+/* ----- Pantallas medianas ----- */
+@media (min-width: 600px) {
+  .cruce { object-position: calc(100vw/2 - 955px) 100%; }
+  .web .titulo-pagina { max-width: 11em; font-size: 58px; }
+  .entrada { max-width: 26em; }
+}
+
+/* ----- Ordenador ----- */
+@media (min-width: 900px) {
+  .cruce { object-position: 50% 100%; }
+  .inicio { display: block; min-height: max(900px, 62.5vw); padding: 0; }
+  .presentacion { padding-top: 236px; }
+  .web .titulo-pagina { width: min(8.2em, 38vw); font-size: min(72px, 5.6vw); }
+  .entrada { width: min(430px, 36vw); margin-top: 26px; font-size: 23px; }
+  .poste {
+    position: absolute;
+    left: calc(50% + max(245px, 17vw));
+    bottom: max(150px, 10.4vw);
+    width: 330px;
+    margin: 0 0 0 -165px;
+    padding-top: 44px;
+    font-size: 27px;
+  }
+  .poste::before { width: 30px; margin-left: -15px; }
+  .tabla a { min-height: 62px; }
+  .tabla+.tabla { margin-top: 11px; }
+}
+
+/* ----- Detalles ----- */
+.derechos { margin-top: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+<noscript><style>#menu[hidden], #resto[hidden] { display: block !important } #boton-menu, #seguir, #velar, #compartir, .idiomas, .lenguas, .controles, .guia, .elegir-libro { display: none !important } .cabecera { background: var(--menu) } .cabecera { position: relative } @media (min-width: 900px) { #menu[hidden] { display: none !important } }</style></noscript>
+</head>
+<body class="web">
+<div class="pagina">
+  <a class="saltar" href="#contenido" data-i18n="saltar">Saltar al contenido</a>
+  <div class="cabecera" id="cabecera" data-abierto="no">
+    <div class="lenguas ancho" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
+      <button type="button" lang="es" data-idioma="es" aria-pressed="true">Español</button>
+      <button type="button" lang="en" data-idioma="en" aria-pressed="false">English</button>
+      <button type="button" lang="pt" data-idioma="pt" aria-pressed="false">Português</button>
+    </div>
+    <header class="cabecera-barra ancho">
+      <a class="marca" href="/" aria-label="Arruda Van der Ley, inicio" data-i18n-aria="a-inicio">
+        <img src="/assets/marca-autor.webp" alt="" width="300" height="110">
+      </a>
+      <nav class="navegacion letra-titulo" aria-label="Principal" data-i18n-aria="a-principal">
+        <a href="/gael.html">Gael</a>
+        <a href="/gaelylosquesequedan.html" lang="es">Los que se quedan</a>
+        <a href="/universogael.html" data-i18n="nav-universo">Universo Gael</a>
+        <a href="/#autor" data-i18n="nav-autor">El autor</a>
+      </nav>
+      <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
+        <button type="button" data-idioma="es" aria-pressed="true" aria-label="Español">ES</button>
+        <button type="button" data-idioma="en" aria-pressed="false" aria-label="English">EN</button>
+        <button type="button" data-idioma="pt" aria-pressed="false" aria-label="Português">PT</button>
+      </div>
+      <button class="boton-menu letra-titulo" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu" data-i18n="menu-abrir">Menú</button>
+    </header>
+    <div class="menu ancho" id="menu" hidden>
+      <nav class="letra-titulo" aria-label="Menú" data-i18n-aria="a-menu">
+        <a href="/gael.html">Gael</a>
+        <a href="/gaelylosquesequedan.html" lang="es">Los que se quedan</a>
+        <a href="/universogael.html" data-i18n="nav-universo">Universo Gael</a>
+        <a href="/#autor" data-i18n="nav-autor">El autor</a>
+        <a href="/contacto.html" data-i18n="contacto">Contacto</a>
+      </nav>
+    </div>
+  </div>
+  <main id="contenido" tabindex="-1">
+
+    <!-- El cruce de caminos -->
+    <section class="inicio">
+      <picture>
+        <source media="(min-width: 600px)" srcset="/assets/cruce.webp" width="2000" height="1250">
+        <img class="cruce" src="/assets/cruce-telefono.webp" alt="Dos caminos se separan en un bosque con niebla, por la mañana" width="975" height="2250" fetchpriority="high" data-i18n-alt="a-cruce">
+      </picture>
+      <div class="ancho presentacion">
+        <h1 class="titulo-pagina letra-titulo" data-i18n="perdida-h1">Este camino no lleva a ninguna parte</h1>
+        <p class="entrada" data-i18n="perdida-p">Puede que la página se haya mudado, o que a la dirección le sobre una letra. Estos caminos sí llevan a algún sitio.</p>
+      </div>
+
+      <!-- El poste. Las tablas son los enlaces -->
+      <nav class="poste letra-titulo" aria-label="Caminos que sí llevan" data-i18n-aria="a-caminos">
+        <ul>
+          <li class="tabla"><a href="/" data-i18n="inicio">Inicio</a></li>
+          <li class="tabla"><a href="/gael.html">Gael</a></li>
+          <li class="tabla"><a href="/gaelylosquesequedan.html" lang="es">Los que se quedan</a></li>
+          <li class="tabla"><a href="/universogael.html" data-i18n="nav-universo">Universo Gael</a></li>
+          <li class="tabla"><a href="/contacto.html" data-i18n="contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </section>
+  </main>
+  <footer class="pie">
+    <div class="ancho pie-columnas">
+      <div>
+        <a class="pie-inicio" href="/" aria-label="Arruda Van der Ley, inicio" data-i18n-aria="a-inicio">
+          <img class="pie-marca" src="/assets/marca-autor.webp" alt="" width="300" height="110">
+        </a>
+      </div>
+      <div>
+        <ul class="letra-titulo">
+          <li><a href="/gael.html">Gael</a></li>
+          <li><a href="/gaelylosquesequedan.html" lang="es">Los que se quedan</a></li>
+          <li><a href="/universogael.html" data-i18n="nav-universo">Universo Gael</a></li>
+          <li><a href="/aventurasintrospectivas.html" data-i18n="aventuras">Aventuras Introspectivas</a></li>
+          <li><a href="/robot-literario.html" data-i18n="robot">Robot Literario</a></li>
+          <li><a href="/contacto.html" data-i18n="contacto">Contacto</a></li>
+          <li><a href="/accesibilidad.html" data-i18n="accesibilidad">Accesibilidad</a></li>
+        </ul>
+        <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
+          <button type="button" data-idioma="es" aria-pressed="true" aria-label="Español">ES</button>
+          <button type="button" data-idioma="en" aria-pressed="false" aria-label="English">EN</button>
+          <button type="button" data-idioma="pt" aria-pressed="false" aria-label="Português">PT</button>
+        </div>
+        <p class="derechos">© 2026<span id="anio"></span> Arruda Van der Ley. <span data-i18n="derechos">Todos los derechos reservados.</span></p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+// ===== Idiomas =====
+// El español está escrito en la propia página. Aquí van el inglés y el portugués.
+// Cada texto se une con su traducción por la clave que lleva en data-i18n.
+const traducciones = {
+  es: {
+    "titulo": "Este camino no lleva a ninguna parte — Arruda Van der Ley",
+    "menu-cerrar": "Cerrar",
+  },
+  en: {
+    "titulo": "This path leads nowhere — Arruda Van der Ley",
+    "menu-cerrar": "Close",
+    "saltar": "Skip to content",
+    "menu-abrir": "Menu",
+    "nav-universo": "Gael Universe",
+    "nav-autor": "The author",
+    "aventuras": "Introspective Adventures",
+    "robot": "Literary Robot",
+    "contacto": "Contact",
+    "accesibilidad": "Accessibility",
+    "derechos": "All rights reserved.",
+    "perdida-h1": "This path leads nowhere",
+    "perdida-p": "The page may have moved, or the address may have one letter too many. These paths do lead somewhere.",
+    "inicio": "Home",
+    "a-principal": "Main",
+    "a-menu": "Menu",
+    "a-idioma": "Language",
+    "a-inicio": "Arruda Van der Ley, home",
+    "a-cruce": "Two paths part ways in a misty forest, in the morning",
+    "a-caminos": "Paths that do lead somewhere",
+  },
+  pt: {
+    "titulo": "Este caminho não leva a lugar nenhum — Arruda Van der Ley",
+    "menu-cerrar": "Fechar",
+    "saltar": "Pular para o conteúdo",
+    "menu-abrir": "Menu",
+    "nav-universo": "Universo Gael",
+    "nav-autor": "O autor",
+    "aventuras": "Aventuras Introspectivas",
+    "robot": "Robot Literario",
+    "contacto": "Contato",
+    "accesibilidad": "Acessibilidade",
+    "derechos": "Todos os direitos reservados.",
+    "perdida-h1": "Este caminho não leva a lugar nenhum",
+    "perdida-p": "Talvez a página tenha se mudado, ou haja uma letra a mais no endereço. Estes caminhos, sim, levam a algum lugar.",
+    "inicio": "Início",
+    "a-principal": "Principal",
+    "a-menu": "Menu",
+    "a-idioma": "Idioma",
+    "a-inicio": "Arruda Van der Ley, início",
+    "a-cruce": "Dois caminhos se separam num bosque com névoa, pela manhã",
+    "a-caminos": "Caminhos que levam",
+  },
+};
+
+const guardar = (clave, valor) => { try { localStorage.setItem(clave, valor); } catch (e) {} };
+const guardado = clave => { try { return localStorage.getItem(clave); } catch (e) { return null; } };
+document.querySelectorAll('[data-i18n]').forEach(e => { traducciones.es[e.dataset.i18n] = e.textContent; });
+document.querySelectorAll('[data-i18n-alt]').forEach(e => { traducciones.es[e.dataset.i18nAlt] = e.alt; });
+document.querySelectorAll('[data-i18n-aria]').forEach(e => { traducciones.es[e.dataset.i18nAria] = e.getAttribute('aria-label'); });
+
+let idioma = 'es';
+const texto = clave => traducciones[idioma][clave] || traducciones.es[clave] || '';
+const poner = (elemento, clave) => { elemento.dataset.i18n = clave; elemento.textContent = texto(clave); };
+
+function aplicarIdioma(nuevo) {
+  idioma = traducciones[nuevo] ? nuevo : 'es';
+  document.documentElement.lang = idioma;
+  document.title = texto('titulo');
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = texto(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(e => { e.alt = texto(e.dataset.i18nAlt); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', texto(e.dataset.i18nAria)); });
+  document.querySelectorAll('[data-idioma]').forEach(b => b.setAttribute('aria-pressed', b.dataset.idioma === idioma));
+  guardar('gael-lang', idioma);
+}
+document.querySelectorAll('[data-idioma]').forEach(b => b.addEventListener('click', () => aplicarIdioma(b.dataset.idioma)));
+
+// ===== Menú del teléfono =====
+const cabecera = document.getElementById('cabecera');
+const botonMenu = document.getElementById('boton-menu');
+const menu = document.getElementById('menu');
+
+function ponerMenu(abierto) {
+  menu.hidden = !abierto;
+  cabecera.dataset.abierto = abierto ? 'si' : 'no';
+  botonMenu.setAttribute('aria-expanded', abierto);
+  if (abierto) poner(botonMenu, 'menu-cerrar'); else poner(botonMenu, 'menu-abrir');
+}
+botonMenu.addEventListener('click', () => ponerMenu(menu.hidden));
+menu.addEventListener('click', e => { if (e.target.closest('a')) ponerMenu(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !menu.hidden) { ponerMenu(false); botonMenu.focus(); }
+});
+window.addEventListener('resize', () => { if (window.innerWidth >= 900 && !menu.hidden) ponerMenu(false); });
+
+
+// ===== Año del pie =====
+const anio = new Date().getFullYear();
+if (anio > 2026) document.getElementById('anio').textContent = ' - ' + anio;
+
+aplicarIdioma(guardado('gael-lang') || 'es');
+</script>
+</body>
+</html>

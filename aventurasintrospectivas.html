@@ -13,16 +13,21 @@
 <meta property="og:description" content="Un espacio interactivo dentro del Universo Gael: invocaciones, mapas y fragmentos que responden a quien los visita.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arrudavanderley.com/aventurasintrospectivas.html">
-<meta property="og:image" content="https://arrudavanderley.com/og-image.jpg">
+<meta property="og:image" content="https://arrudavanderley.com/assets/compartir-aventuras.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="El nombre Arruda Van der Ley, las portadas de sus dos novelas y un roble con la copa de día y las raíces en la noche">
+<meta property="og:image:alt" content="Aventuras Introspectivas. Tres círculos en la noche: la luna, un pozo y una gruta con una carta">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://arrudavanderley.com/og-image.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Belleza&amp;family=Cinzel:wght@700&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+<meta name="twitter:image" content="https://arrudavanderley.com/assets/compartir-aventuras.jpg">
+<link rel="preload" href="assets/letras/belleza.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/letras/garamond.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* ----- Letras ----- */
+@font-face { font-family: Belleza; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/letras/belleza.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(assets/letras/garamond.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400 800; font-display: swap; src: url(assets/letras/garamond-cursiva.woff2) format('woff2'); }
+@font-face { font-family: Cinzel; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/letras/cinzel.woff2) format('woff2'); }
+
 /* ----- Base ----- */
 html { background: #150B28; scroll-behavior: smooth; }
 body { margin: 0; }
@@ -1913,7 +1918,7 @@ textarea.carta-papel {
           <p class="voz letra-titulo" tabindex="-1" data-i18n="corr-estado0-a">Este no es un test. No hay respuestas correctas.</p>
           <p class="texto" data-i18n="corr-estado0-b">Es una experiencia introspectiva en 3 actos, inspirada en la filosofía y los aprendizajes de Gael.</p>
           <button class="boton" id="aceptar" type="button" data-i18n="corr-estado0-btn">Acepto la correspondencia</button>
-          <p class="nota" data-i18n="corr-estado0-sub">Te tomará 15-20 minutos. Toma tu tiempo.</p>
+          <p class="nota" data-i18n="corr-estado0-sub">Te llevará 15-20 minutos. Tómate tu tiempo.</p>
         </div>
         <form class="acto" id="acto-1" novalidate hidden>
           <h3 class="titulo-menor letra-titulo" id="acto-1-titulo" tabindex="-1" data-i18n="corr-acto1-h3">Acto I — Escríbete desde dentro de 3 años</h3>
@@ -1929,7 +1934,7 @@ textarea.carta-papel {
           <textarea class="papel carta-papel" id="carta" aria-labelledby="acto-1-titulo"></textarea>
           <p class="cuenta">
             <span><span id="carta-cuenta">0</span> <span data-i18n="corr-caracteres">caracteres</span></span>
-            <span data-i18n="corr-toma-tu-tiempo-corto">Toma tu tiempo</span>
+            <span data-i18n="corr-toma-tu-tiempo-corto">Tómate tu tiempo</span>
           </p>
           <div class="campo">
             <label for="frase" data-i18n="corr-frase-label">Una frase de tu carta que quieras compartir (anónima)</label>
@@ -2178,7 +2183,7 @@ const traducciones = {
     "corr-dejar2": "También dejé atrás...",
     "corr-dejar3": "Y por último, solté...",
     "corr-talisman-pista": "Me recuerda que...",
-    "corr-mal-carta": "Toma tu tiempo, escribe un poco más desde tu futuro. Al menos unas líneas.",
+    "corr-mal-carta": "Tómate tu tiempo, escribe un poco más desde tu futuro. Al menos unas líneas.",
     "corr-mal-email": "Revisa tu email, parece que hay un error.",
     "corr-falta-email": "Escribe tu email, o desmarca la casilla si prefieres no recibirlo.",
     "corr-mal-equipaje": "Nombra al menos una cosa que dejas atrás para viajar ligero.",
