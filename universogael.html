@@ -594,20 +594,6 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   color: #F6F4F2;
 }
 .mirada .titulo-seccion { margin-bottom: 16px; color: #F6F4F2; }
-.camino { position: relative; margin: 26px 0 30px; padding-left: 58px; }
-.huellas {
-  position: absolute;
-  left: 0;
-  top: 14px;
-  height: calc(100% - 14px);
-  opacity: .42;
-  -webkit-mask-image: linear-gradient(#000 55%, transparent);
-  mask-image: linear-gradient(#000 55%, transparent);
-}
-.oficios li { padding: 13px 0 15px; border-top: 1px solid rgba(246, 244, 242, .22); }
-.oficios h3 { font-size: 22px; line-height: 1.14; color: #F3DCB0; }
-.oficios li p { margin-top: 3px; line-height: 1.42; }
-.mirada .mientras-tanto { font-size: 29px; line-height: 1.2; text-wrap: pretty; }
 
 /* ----- La mañana: la invitación ----- */
 .manana {
@@ -986,18 +972,6 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
     transform: translateY(calc(108px - 78px*var(--k)));
   }
   .mirada { padding: 20px 0 150px; }
-  .mirada .dos-columnas { position: relative; }
-  .camino { position: static; margin: 26px 0 40px; padding-left: 0; }
-  .huellas {
-    left: 64px;
-    top: 196px;
-    height: calc((100% - 230px)/1.7);
-    transform: rotate(-5deg) scale(1.7);
-    transform-origin: 0 0;
-  }
-  .oficios li { padding: 15px 0 17px; }
-  .oficios h3 { font-size: 24px; }
-  .mirada .mientras-tanto { font-size: 37px; line-height: 1.18; }
   .loma { top: -78px; height: 80px; }
   .invitacion { padding: 40px 0 80px; }
   .invitacion .dos-columnas>div { position: sticky; top: 110px; align-self: start; }
@@ -1024,16 +998,6 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   .web .lengua { font-size: 32px; }
   .ficha p+p { font-size: 19px; margin-bottom: 16px; }
   .cielo { width: 220px; }
-}
-@media (min-width: 1160px) {
-  .huellas { left: 118px; top: 158px; height: calc((100% - 190px)/1.7); transform: rotate(-11deg) scale(1.7); }
-  .oficios li {
-    display: grid;
-    grid-template-columns: minmax(0, 15.6em) minmax(0, 1fr);
-    gap: 0 24px;
-    align-items: baseline;
-  }
-  .oficios li p { margin: 0; }
 }
 @media (min-width: 1280px) {
   .web .puerta a { height: var(--al); padding: 40px 42px 0; }
@@ -1311,8 +1275,9 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
       <div class="ancho dos-columnas">
         <h2 class="titulo-seccion letra-titulo" data-i18n="universo-s5-h2">De dónde vienen estas historias</h2>
         <div class="texto">
-          <p data-i18n="universo-s5-p1">Arruda Van der Ley es educador social. Le importan los derechos humanos, la salud mental y los lazos que sostienen a las personas. También la naturaleza y la filosofía budista.</p>
-          <p data-i18n="universo-s5-p2">Por eso en sus libros se escucha incluso a quien hizo daño. Casi siempre tenía miedo, o mucha prisa.</p>
+          <p data-i18n="universo-s5-p1">Arruda Van der Ley escribe desde lo que vive cada día. La acción sociopedagógica le ha enseñado a acompañar a las personas sin dar los pasos por ellas. A escuchar con calma, a trabajar la salud mental y a valorar las capacidades de cada uno.</p>
+          <p data-i18n="universo-s5-p2">Defiende los derechos humanos y sabe que la igualdad ante la ley sigue siendo una lucha. Cree en la riqueza de las culturas que se mezclan con respeto y ganas de aprender. Su pasión por los animales y la educación ambiental le recuerdan que compartimos casa.</p>
+          <p data-i18n="universo-s5-p3">La meditación y la filosofía budista le ayudan a soltar. El estudio y el deporte, a crecer y a vivir mejor. De todo eso están hechos sus libros. En ellos se escucha incluso a quien hizo daño, porque nadie está terminado y todos estamos de paso. Mientras tanto, podemos cuidarnos.</p>
         </div>
       </div>
     </section>
@@ -1601,8 +1566,9 @@ const traducciones = {
     "universo-t9-p": "In Gael’s world, the forests, the lakes, and the animals have a voice too. We are all part of the same thing.",
     "universo-t9-q": "Which tree has watched you grow?",
     "universo-s5-h2": "Where these stories come from",
-    "universo-s5-p1": "Arruda Van der Ley is a social educator. He cares about human rights, mental health, and the ties that hold people up. He cares about nature and Buddhist philosophy too.",
-    "universo-s5-p2": "That is why his books listen even to those who did harm. They were almost always afraid, or in a great hurry.",
+    "universo-s5-p1": "Arruda Van der Ley writes from what he lives each day. Social pedagogy has taught him to walk beside people without taking the steps for them. To listen calmly, to work on mental health, and to value each person’s abilities.",
+    "universo-s5-p2": "He defends human rights and knows that equality before the law is still a struggle. He believes in the richness of cultures that mix with respect and a wish to learn. Environmental education and his passion for animals remind him that we share a home.",
+    "universo-s5-p3": "Meditation and Buddhist philosophy help him let go. Study and sport help him grow and live better. His books are made of all this. They listen even to those who did harm, because no one is finished and all of us are passing through. In the meantime, we can take care of one another.",
     "universo-s6-h2": "An invitation",
     "universo-s6-p1": "Every person finds their own path within a story.",
     "universo-s6-p2": "The two novels can be read separately. If you would rather start at the beginning, read “Gael” first.",
@@ -1697,8 +1663,9 @@ const traducciones = {
     "universo-t9-p": "No mundo de Gael, os bosques, os lagos e os animais também têm voz. Somos parte do mesmo todo.",
     "universo-t9-q": "Que árvore viu você crescer?",
     "universo-s5-h2": "De onde vêm estas histórias",
-    "universo-s5-p1": "Arruda Van der Ley é educador social. Ele se importa com os direitos humanos, a saúde mental e os laços que sustentam as pessoas. Também com a natureza e a filosofia budista.",
-    "universo-s5-p2": "Por isso, em seus livros se escuta até quem fez mal. Quase sempre tinha medo, ou muita pressa.",
+    "universo-s5-p1": "Arruda Van der Ley escreve a partir do que vive a cada dia. A ação sociopedagógica lhe ensinou a acompanhar as pessoas sem dar os passos por elas. A escutar com calma, a trabalhar a saúde mental e a valorizar as capacidades de cada um.",
+    "universo-s5-p2": "Defende os direitos humanos e sabe que a igualdade perante a lei continua sendo uma luta. Acredita na riqueza das culturas que se misturam com respeito e vontade de aprender. Sua paixão pelos animais e a educação ambiental o lembram de que dividimos a mesma casa.",
+    "universo-s5-p3": "A meditação e a filosofia budista o ajudam a soltar. O estudo e o esporte, a crescer e a viver melhor. De tudo isso são feitos os seus livros. Neles se escuta até quem fez mal, porque ninguém está pronto e todos estamos de passagem. Enquanto isso, podemos cuidar uns dos outros.",
     "universo-s6-h2": "Um convite",
     "universo-s6-p1": "Cada pessoa encontra seu próprio caminho dentro de uma história.",
     "universo-s6-p2": "Os dois romances podem ser lidos separadamente. Se você preferir começar pelo princípio, leia antes “Gael”.",
