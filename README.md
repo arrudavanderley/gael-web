@@ -91,6 +91,15 @@ Todo ocurre en el navegador: el texto no se envía ni se guarda.
 
 Las letras (Belleza, EB Garamond y Cinzel) están en `assets/letras`. Así ninguna visita se las pide a otra empresa.
 
+### Enlaces en inglés y en portugués
+
+[arrudavanderley.com/en](https://arrudavanderley.com/en) abre la web en inglés y [arrudavanderley.com/pt](https://arrudavanderley.com/pt), en portugués. Cada página con tres idiomas tiene la suya, como [/pt/gael](https://arrudavanderley.com/pt/gael).
+
+- Los archivos de las carpetas `en/` y `pt/` son puertas. Apuntan el idioma en el navegador y llevan a la página de siempre. También dan el título y la descripción que se ven al compartir el enlace.
+- Los textos de la web no están en las puertas. Se cambian en cada página, en la lista `traducciones`.
+- Si se añade una página con tres idiomas, hay que crear sus dos puertas: se copia una y se cambian la dirección, el título, la descripción y la imagen.
+- El botón de compartir da la puerta del idioma en que se está leyendo.
+
 ### Dirección que no existe
 
 GitHub Pages enseña `404.html` cuando alguien abre una dirección que no existe. Como puede salir en cualquier carpeta, sus enlaces y sus imágenes empiezan por `/`.
@@ -117,6 +126,7 @@ GitHub Pages enseña `404.html` cuando alguien abre una dirección que no existe
 ├── robot-literario.html            # Herramienta literaria
 ├── privacidad.html                 # Privacidad
 ├── 404.html                        # Lo que sale cuando una dirección no existe
+├── en/, pt/                        # Las puertas para abrir la web en inglés y en portugués
 ├── assets/                         # Imágenes del sitio
 │   ├── portada-*.webp              # Portadas de los dos libros
 │   ├── logo-gael.webp              # Logotipo de «Gael»

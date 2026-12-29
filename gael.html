@@ -911,7 +911,7 @@ html.velada { background: #071329; }
                 <p>Solo él conservaba fragmentos. El olor a hierro forjado en el taller de Gareth, el sabor amargo de las ciruelas del jardín... recuerdos difusos, como sueños que se esfumaban al despertar.</p>
                 <p>El silencio de Maceibreth respiraba débilmente en la Plaza del Fénix, un espacio ahogado por la ausencia de risas y el peso de memorias enterradas. En su corazón, como una llaga abierta en el alma del pueblo, se alzaba el Pozo de los Tocafondos. No era un simple agujero en la tierra, era un monumento al desprendimiento voluntario. Sus paredes de piedra musgosa, agrietadas por siglos de abandono, guardaban ecos de confesiones nunca escuchadas y objetos que habían perdido su significado. El aire olía a tierra reseca y a polvo de promesas rotas.</p>
                 <p>Gael se acercó al borde, sintiendo el vacío como un imán para su propio desarraigo. Desde la profundidad, un susurro frío subía, llevando consigo recortes de voces apagadas y el chirrido de cadenas oxidadas. Abajo, apenas iluminado por la luz mortecina del atardecer, podía distinguir un cementerio de pasados. La pata rota de una silla que alguna vez sostuvo conversaciones familiares, el espejo empañado que ya no reflejaba rostros completos, el libro cuyas páginas, manchadas de humedad, mostraban tinta corrida como lágrimas oscuras. Cada objeto era un testigo mudo de una historia que Maceibreth había decidido amputar.</p>
-                <p>Apretó con fuerza la chaqueta desteñida de su padre entre sus manos. La tela áspera le trajo un recuerdo lejano. La imagen de Kaelen, poniéndole la chaqueta por primera vez. Pese a que le quedaba enorme con mangas que le cubrían las manos, Gael se sentía un aventurero, un gigante. "Llevarás esto para que no olvides de donde vienen los sueños", le había dicho; y su hijo, con la inocencia propia de sus siete años, creyó que la chaqueta estaba hecha de sus sueños, materializada cada mañana.</p>
+                <p>Apretó con fuerza la chaqueta desteñida de su padre entre sus manos. La tela áspera le trajo un recuerdo lejano. La imagen de Kaelen, poniéndole la chaqueta por primera vez. Pese a que le quedaba enorme con mangas que le cubrían las manos, Gael se sentía un aventurero, un gigante. "Llevarás esto para que no olvides de dónde vienen los sueños", le había dicho; y su hijo, con la inocencia propia de sus siete años, creyó que la chaqueta estaba hecha de sus sueños, materializada cada mañana.</p>
                 <p>Por un instante, la tentación fue feroz. Liberarse de ese último peso, arrojarla a las profundidades, dejar que el pozo se tragara también su historia como había ocurrido con todo lo demás. Sentía la tela áspera contra sus palmas, el leve abultamiento del bolsillo secreto donde dormía el mapa estrellado. <em>¿Qué sentido tenía aferrarse a un pasado que ni siquiera mi madre recordaba?</em> La desesperación, fría y aguda, le arañó la mente. Levantó el brazo y dejó la chaqueta colgando sobre el abismo oscuro, lista para el vuelo final hacia el olvido.</p>
                 <p>Fue entonces cuando una sombra pequeña se interpuso entre él y el pozo. Una niña, no mayor de ocho años, con trenzas deshilachadas como nidos abandonados y un vestido remendado en tonos decolorados. En sus brazos sostenía con solemnidad una muñeca de trapo, grotescamente incompleta, sin brazos, con un ojo de botón ausente, y un hilo negro cosido torpemente donde debería estar la boca. La niña miró la muñeca con una tristeza que no pertenecía a su edad, mientras sus dedos sucios acariciaban la tela desgastada.</p>
                 <p>—Duérmete, Mile —balbuceó, como un hilillo quebradizo en el silencio de la plaza. Depositó un beso en la cabeza descosida de la muñeca—. Adonde vas, el dolor ya no puede alcanzarte. Adonde vas, nadie volverá a hacerte daño.</p>
@@ -962,7 +962,7 @@ html.velada { background: #071329; }
                 <p>—Me llamo Gael... —replicó con respeto, tragando en seco su inseguridad—. O eso decían. No busco problemas, señora. Solo un lugar donde recordar quién soy.</p>
                 <p>Una sonrisa se dibujó en los labios de Aurora, tan sutil como su voz. Entre sus manos acunaba un fruto oceánico. Su piel era tan traslúcida que revelaba las semillas de su interior palpitando como pequeñas galaxias cautivas.</p>
                 <p>—Toma —dijo, y el gesto de ofrecérselo fue una ceremonia—. En alta mar, el hambre de respuestas a menudo se disfraza de un vacío más simple.</p>
-                <p>Gael dudó, pero, al tomarla, una corriente fría le recorrió los dedos. Un frío que se deslizó hasta anidar en su estómago. Lo sostuvo como si pesara más que el mundo.</p>
+                <p>Gael dudó, pero, al tomarlo, una corriente fría le recorrió los dedos. Un frío que se deslizó hasta anidar en su estómago. Lo sostuvo como si pesara más que el mundo.</p>
                 <p>—¿Por qué? —musitó, la pregunta dirigida a ella, al barco, al mar—. ¿Por qué ayudar a un desconocido?</p>
                 <p>—Porque también yo fui borrada una vez —confesó Aurora, y su mirada amable, casi maternal, parecía leer las páginas arrancadas de su memoria—. Y porque puedo ver que sigues un hilo invisible.</p>
                 <p>Su dedo señaló, sin tocarlo, el mapa estrellado que se asomaba por el bolsillo de Gael.</p>
@@ -1388,9 +1388,11 @@ window.addEventListener('resize', () => { if (window.innerWidth >= 900 && !menu.
 
 
 // ===== Compartir =====
+// Quien lee en inglés o en portugués comparte la puerta de su idioma: /en/ o /pt/
+const enSuIdioma = direccion => idioma === 'es' ? direccion : direccion.replace('.com/', `.com/${idioma}/`);
 const avisoCompartir = document.getElementById('compartir-aviso');
 document.getElementById('compartir').addEventListener('click', async () => {
-  const direccion = document.querySelector('link[rel="canonical"]').href;
+  const direccion = enSuIdioma(document.querySelector('link[rel="canonical"]').href);
   if (navigator.share) {
     try { await navigator.share({ title: document.title, url: direccion }); } catch (e) {}
     return;
