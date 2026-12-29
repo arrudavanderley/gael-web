@@ -731,6 +731,19 @@ textarea.papel { resize: vertical; }
   margin-right: 4px;
 }
 .nota { font-size: 17px; color: #CFC3E6; }
+.privacidad { margin: 0 0 16px; font-size: 18px; line-height: 1.46; color: #E2D9F2; }
+.privacidad a { display: inline-block; margin: -11px 0; padding: 11px 0; white-space: nowrap; }
+.ayuda {
+  max-width: 31em;
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(233, 222, 250, .22);
+  font-size: 19px;
+  line-height: 1.5;
+  color: #EDE6F8;
+  text-wrap: pretty;
+}
+.ayuda a { display: inline-block; margin: -10px 0; padding: 10px 0; color: var(--oro); }
 .lista {
   margin-top: 16px;
   max-height: min(58vh, 560px);
@@ -818,25 +831,8 @@ textarea.carta-papel {
   background: linear-gradient(transparent 34px, rgba(91, 66, 137, .24) 34px) 0 8px/100% 35px local, var(--papel);
   box-shadow: 0 18px 40px -16px rgba(5, 2, 14, .9);
 }
-.acto .campo { margin-top: 26px; }
-.campo label { display: block; margin-bottom: 8px; font-size: 20px; line-height: 1.3; }
-.web .quiero {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  gap: 12px;
-  align-items: center;
-  min-height: 48px;
-  margin-top: 20px;
-  font-size: 20px;
-  line-height: 1.3;
-  cursor: pointer;
-}
-.quiero input { width: 26px; height: 26px; margin: 0; accent-color: #F3DCB0; color-scheme: light; }
-.web .quiero input:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 4px; }
-.campo small { display: block; margin-top: 8px; font-size: 17px; line-height: 1.4; color: #DCD2EC; }
+.solo-tuya { margin-top: 20px; }
 .seguir { margin-top: 28px; }
-.sin-email { max-width: 560px; margin-top: 4px; font-size: 22px; line-height: 1.35; color: var(--oro); }
-.sin-email .botones { margin-top: 20px; }
 .falta { min-height: 1.4em; margin-top: 12px; font-size: 20px; line-height: 1.35; color: #FFC9A8; }
 
 /* ----- Acto II: las piedras caen al suelo ----- */
@@ -866,39 +862,126 @@ textarea.carta-papel {
 .talismanes .cosa label { padding: 14px 8px 15px; }
 .recuerda { margin-top: 20px; }
 
-/* ----- El final: la carta da la vuelta ----- */
+/* ----- El viaje: la carta da la vuelta a tres años. data-paso dice dónde está: viaja, llega, abre o abierta ----- */
 .final { text-align: center; }
 .final .titulo-menor { margin-inline: auto; max-width: 15em; }
-.numero { margin-top: 14px; font-size: 22px; color: var(--oro); }
-.seguido { display: block; }
-.punto-medio, .seguido[hidden] { display: none; }
-.final .nota { margin-top: 4px; font-size: 18px; text-wrap: balance; }
 .vuelta { position: relative; width: min(340px, 100%); margin: 18px auto 6px; }
-.vuelta>svg:first-child { display: block; width: 100%; height: auto; }
-.vuelta[data-vuelve=no] { margin: -46px auto -26px; }
-.vuelta[data-vuelve=no] .orbita { display: none; }
-.vuelta .talisman {
+.orbita { display: block; width: 100%; height: auto; overflow: visible; transition: opacity .8s; }
+.anio { opacity: .62; transition: opacity .4s; }
+.anio[data-luz=si] { opacity: 1; }
+.sobre-sitio {
   position: absolute;
   left: 50%;
-  top: 56%;
-  width: 86px;
-  height: 86px;
-  margin-left: -43px;
-  filter: drop-shadow(0 6px 8px rgba(5, 2, 14, .75));
+  top: 50%;
+  width: 46%;
+  transform: translate(-50%, -69.4%);
+  transition: transform .8s cubic-bezier(.3, 0, .3, 1);
 }
-.viaje { transform-box: view-box; transform-origin: 150px 150px; animation: gira 26s infinite linear; }
-.resumen {
-  padding: 26px 22px 28px;
-  border-radius: 5px;
-  background: var(--papel);
+.sobre svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 10px rgba(5, 2, 14, .6));
+}
+.sobre[data-cual=tuyo] .sobre-gruta, .sobre[data-cual=gruta] .sobre-tuyo { display: none; }
+.vuelta .talisman {
+  position: absolute;
+  left: 64%;
+  top: 78%;
+  width: 46%;
+  height: auto;
+  filter: drop-shadow(0 6px 8px rgba(5, 2, 14, .75));
+  transition: opacity .3s;
+}
+.sobre-forro, .sobre-solapa, .sobre-lacre, .sobre-pliego { transform-box: fill-box; transform-origin: 50% 0; }
+.sobre-forro { transform: scaleY(0); transform-origin: 50% 100%; transition: transform .3s ease-out .42s; }
+.sobre-solapa { transition: transform .24s ease-in .18s; }
+.sobre-lacre { transition: opacity .2s; }
+.sobre-pliego { transition: transform .65s cubic-bezier(.3, 0, .3, 1) .72s; }
+.final:not([data-paso=viaja]) .orbita { opacity: .66; }
+.final:not([data-paso=viaja]) .sobre-sitio { transform: translate(-50%, -64%) scale(1.42); }
+.final[data-paso=llega] .sobre { cursor: pointer; }
+.final[data-paso=abre] :is(.talisman,.sobre-lacre) { opacity: 0; }
+.final[data-paso=abre] .sobre-solapa { transform: scaleY(0); }
+.final[data-paso=abre] .sobre-forro { transform: none; }
+.final[data-paso=abre] .sobre-pliego { transform: translateY(-23px); }
+.final[data-paso=abierta] .vuelta { display: none; }
+#abrir-sobre { margin-top: 10px; scroll-margin: 24px; transition: opacity .3s; }
+.final[data-paso=abre] #abrir-sobre { opacity: 0; }
+#carta-abierta { scroll-margin-top: 0; padding-top: 16px; }
+
+/* ----- La hoja de la carta ----- */
+.hoja {
+  position: relative;
+  margin: 0 -8px;
+  border-radius: 4px;
+  background: #FCF5E7;
   color: var(--tinta);
   text-align: left;
-  box-shadow: 0 18px 40px -16px rgba(5, 2, 14, .9);
+  box-shadow: 0 24px 60px -18px rgba(3, 1, 10, .95);
+  animation: sale .8s ease-out;
 }
-.resumen .letra-titulo { font-size: 26px; color: #4B2F87; }
-.resumen p+p { margin-top: 12px; }
-.resumen .resumen-carta { white-space: pre-line; overflow-wrap: anywhere; font-size: 21px; line-height: 1.5; }
-.resumen .resumen-dato { font-size: 19px; line-height: 1.4; overflow-wrap: anywhere; }
+.hoja-cielo { position: relative; aspect-ratio: 420/230; overflow: hidden; border-radius: 4px 4px 0 0; }
+.hoja-cielo>svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hoja-luna { position: absolute; left: 74%; top: 29%; width: 68px; height: 68px; margin: -34px 0 0 -34px; }
+.hoja-luna-nombre {
+  position: absolute;
+  left: 74%;
+  top: calc(29% + 23px);
+  width: 156px;
+  margin-left: -78px;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.2;
+  color: #FFF8E8;
+}
+.web .hoja-dia { margin: 18px 22px 0; text-align: right; font-weight: 400; font-size: 25px; color: #4B2F87; }
+.hoja-carta {
+  margin: 20px 22px 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-size: 21px;
+  line-height: 1.5;
+}
+.hoja-reverso { padding: 44px 22px 0; text-align: center; overflow-wrap: anywhere; line-height: 1.4; }
+.medalla { position: relative; width: 204px; margin: 0 auto; aspect-ratio: 1; }
+.medalla::before {
+  content: "";
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #5F43A6, #291B5C 72%);
+}
+.medalla>svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
+.medalla .medalla-talisman { position: absolute; left: 25%; top: 25%; width: 50%; height: 50%; }
+.hoja-rotulo { margin: 24px 0 5px; font-size: 25px; color: #4B2F87; }
+.hoja-cosas { display: inline-block; margin-top: 4px; text-align: left; }
+.hoja-cosas li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 3px 0;
+}
+.hoja-cosas svg { width: 26px; height: 23px; margin-top: 3px; }
+.hoja-lacre {
+  display: block;
+  width: 92px;
+  height: 92px;
+  margin: 30px 18px 0 auto;
+  transform: translateY(24px) rotate(-7deg);
+  filter: drop-shadow(0 5px 7px rgba(20, 8, 24, .5));
+}
+.solo-tu { margin: 58px auto 0; max-width: 27em; font-size: 20px; line-height: 1.45; text-wrap: pretty; }
+.guardar { justify-content: center; margin-top: 20px; }
+.hecho { min-height: 1.4em; margin-top: 14px; font-size: 20px; line-height: 1.4; color: var(--oro); }
+.web .hecho:focus { outline: none; }
+
+/* ----- La frase para la gruta ----- */
+.dejar-frase { margin-top: 52px; text-align: left; }
+.dejar-frase .cuenta { justify-content: flex-end; }
+.dejar-frase .boton { margin-top: 18px; }
 .otros { margin-top: 44px; text-align: left; }
 .otros h4 { margin: 0 0 14px; font-weight: 400; font-size: 27px; line-height: 1.12; color: var(--oro); }
 .muro li { padding: 12px 0 13px; border-top: 1px solid rgba(233, 222, 250, .2); }
@@ -918,8 +1001,8 @@ textarea.carta-papel {
 @keyframes adios {
   from { opacity: 0; letter-spacing: .16em; }
 }
-@keyframes gira {
-  to { transform: rotate(360deg); }
+@keyframes sale {
+  from { opacity: 0; transform: translateY(46px); }
 }
 
 /* ----- Teléfonos muy estrechos ----- */
@@ -958,7 +1041,14 @@ textarea.carta-papel {
   .que-dejar .ofrenda, .gruta .acto, .fondo .ancho { max-width: 760px; margin-inline: auto; }
   .soltar { padding-top: 40px; }
   .boca { width: min(80vw, 680px); }
-  .seguido:not([hidden]), .seguido:not([hidden])+.seguido .punto-medio { display: inline; }
+  .hoja { width: min(600px, 100%); margin: 10px auto 0; }
+  .hoja-cielo { aspect-ratio: 420/178; }
+  .hoja-luna { width: 104px; height: 104px; margin: -52px 0 0 -52px; top: 24%; }
+  .hoja-luna-nombre { top: calc(24% + 36px); font-size: 18px; }
+  .web .hoja-dia { margin: 26px 56px 0; font-size: 29px; }
+  .hoja-carta { margin: 26px 56px 0; }
+  .hoja-reverso { padding: 60px 56px 0; }
+  .hoja-lacre { width: 108px; height: 108px; margin-right: 40px; }
   .fondo-luz { height: 470px; }
   .fondo-luz>img { top: -140px; width: 640px; margin-left: -320px; }
   .fondo-luz::before { top: 184px; height: 250px; }
@@ -1027,6 +1117,7 @@ textarea.carta-papel {
   .junto-al-pozo .boton { justify-self: start; margin-top: 30px; }
   .que-dejar { padding: 110px 0 120px; text-align: center; }
   .que-dejar .ofrenda { text-align: left; }
+  .ayuda { margin-inline: auto; }
   .que-dejar>.ancho>.texto { margin-inline: auto; }
   .cosas { gap: 16px; margin-top: 40px; }
   .cosa label { padding: 10px 10px 14px; font-size: 23px; gap: 12px; }
@@ -1045,11 +1136,12 @@ textarea.carta-papel {
   .invitacion { text-align: center; }
   .invitacion>* { margin-inline: auto; }
   .vuelta { width: 420px; }
-  .resumen { padding: 36px 40px 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .luna::before, .objeto, .viaje, .soltar .adios, .soltar .agua i { animation: none!important; }
-  .figura, .trazo, .luna-del-aro, .piedra, .despues>div, .cosa svg { transition: none; }
+  .luna::before, .objeto, .hoja, .soltar .adios, .soltar .agua i { animation: none!important; }
+  .figura, .trazo, .luna-del-aro, .piedra, .despues>div, .cosa svg, .orbita, .anio, .sobre-sitio, .talisman, .sobre-forro, .sobre-solapa, .sobre-lacre, .sobre-pliego {
+    transition: none!important;
+  }
 }
 @media (forced-colors:active) {
   .cosa input:checked+label { outline: 3px solid Highlight; outline-offset: -3px; }
@@ -1593,6 +1685,177 @@ textarea.carta-papel {
         <path d="M29 76H71L73 81H27Z" fill="#F6DC9E"></path>
         <path d="M20 90H80V94H20Z" fill="#6E4A26"></path>
       </symbol>
+      <symbol id="dib-hoja" viewBox="0 0 420 230">
+        <defs>
+          <linearGradient id="hj-ci" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#21165A"></stop>
+            <stop offset=".30" stop-color="#432F7C"></stop>
+            <stop offset=".56" stop-color="#6F4793"></stop>
+            <stop offset=".70" stop-color="#B26F9F"></stop>
+            <stop offset=".81" stop-color="#EFB3A0"></stop>
+            <stop offset=".9" stop-color="#F9D5B4"></stop>
+          </linearGradient>
+          <radialGradient id="hj-lz">
+            <stop offset="0" stop-color="#FFE9BE" stop-opacity=".6"></stop>
+            <stop offset=".3" stop-color="#FFE3B4" stop-opacity=".24"></stop>
+            <stop offset="1" stop-color="#FFE3B4" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <rect x="-2" y="-2" width="424" height="234" fill="url(#hj-ci)"></rect>
+        <circle cx="260.1" cy="92" r="0.5" fill="#FFF3D6" opacity="0.50"></circle>
+        <circle cx="322.6" cy="34.9" r="0.5" fill="#FFF3D6" opacity="0.75"></circle>
+        <circle cx="52.2" cy="60.4" r="0.6" fill="#FFF3D6" opacity="0.44"></circle>
+        <circle cx="47.6" cy="34.9" r="0.6" fill="#FFF3D6" opacity="0.53"></circle>
+        <circle cx="80.3" cy="106.6" r="1" fill="#FFF3D6" opacity="0.25"></circle>
+        <circle cx="331.2" cy="22.1" r="1" fill="#FFF3D6" opacity="0.42"></circle>
+        <circle cx="6.7" cy="107.1" r="0.6" fill="#FFF3D6" opacity="0.43"></circle>
+        <circle cx="397.7" cy="25.2" r="0.6" fill="#FFF3D6" opacity="0.50"></circle>
+        <circle cx="398.3" cy="68.5" r="0.6" fill="#FFF3D6" opacity="0.35"></circle>
+        <circle cx="399.8" cy="50.5" r="0.5" fill="#FFF3D6" opacity="0.46"></circle>
+        <circle cx="73.7" cy="22.9" r="0.5" fill="#FFF3D6" opacity="0.52"></circle>
+        <circle cx="249.2" cy="88.1" r="0.5" fill="#FFF3D6" opacity="0.34"></circle>
+        <circle cx="340" cy="61.8" r="0.8" fill="#FFF3D6" opacity="0.36"></circle>
+        <circle cx="198.8" cy="26.4" r="0.8" fill="#FFF3D6" opacity="0.82"></circle>
+        <circle cx="15.3" cy="93" r="1" fill="#FFF3D6" opacity="0.24"></circle>
+        <circle cx="327.4" cy="48.5" r="0.5" fill="#FFF3D6" opacity="0.51"></circle>
+        <circle cx="370.2" cy="35.1" r="1" fill="#FFF3D6" opacity="0.39"></circle>
+        <circle cx="356.8" cy="10.2" r="0.5" fill="#FFF3D6" opacity="0.49"></circle>
+        <circle cx="215.3" cy="48.1" r="0.6" fill="#FFF3D6" opacity="0.46"></circle>
+        <circle cx="383.1" cy="69.2" r="0.8" fill="#FFF3D6" opacity="0.53"></circle>
+        <circle cx="132.2" cy="62.1" r="0.5" fill="#FFF3D6" opacity="0.32"></circle>
+        <circle cx="251.1" cy="113.1" r="0.5" fill="#FFF3D6" opacity="0.26"></circle>
+        <circle cx="248.3" cy="101.9" r="1" fill="#FFF3D6" opacity="0.41"></circle>
+        <circle cx="65.4" cy="119.6" r="0.5" fill="#FFF3D6" opacity="0.39"></circle>
+        <circle cx="142.3" cy="30" r="0.6" fill="#FFF3D6" opacity="0.65"></circle>
+        <circle cx="183.3" cy="23.3" r="1" fill="#FFF3D6" opacity="0.50"></circle>
+        <circle cx="190.9" cy="121.9" r="0.6" fill="#FFF3D6" opacity="0.42"></circle>
+        <circle cx="124.7" cy="52.8" r="0.6" fill="#FFF3D6" opacity="0.35"></circle>
+        <circle cx="360.1" cy="26.9" r="1" fill="#FFF3D6" opacity="0.48"></circle>
+        <circle cx="153.4" cy="97.2" r="0.8" fill="#FFF3D6" opacity="0.44"></circle>
+        <circle cx="276.9" cy="94.1" r="0.8" fill="#FFF3D6" opacity="0.41"></circle>
+        <circle cx="114.1" cy="119.8" r="0.8" fill="#FFF3D6" opacity="0.43"></circle>
+        <circle cx="353.5" cy="61" r="0.8" fill="#FFF3D6" opacity="0.42"></circle>
+        <circle cx="117.7" cy="39.5" r="0.8" fill="#FFF3D6" opacity="0.49"></circle>
+        <circle cx="343.9" cy="46.6" r="0.6" fill="#FFF3D6" opacity="0.69"></circle>
+        <circle cx="222" cy="25.3" r="0.8" fill="#FFF3D6" opacity="0.81"></circle>
+        <circle cx="200.7" cy="86.2" r="1" fill="#FFF3D6" opacity="0.30"></circle>
+        <circle cx="277.5" cy="54.8" r="0.8" fill="#FFF3D6" opacity="0.60"></circle>
+        <circle cx="17.3" cy="24.6" r="1" fill="#FFF3D6" opacity="0.66"></circle>
+        <circle cx="79.7" cy="94" r="0.6" fill="#FFF3D6" opacity="0.43"></circle>
+        <circle cx="23.1" cy="60.7" r="0.6" fill="#FFF3D6" opacity="0.36"></circle>
+        <circle cx="369.9" cy="18.9" r="0.6" fill="#FFF3D6" opacity="0.61"></circle>
+        <circle cx="229.7" cy="54.2" r="0.8" fill="#FFF3D6" opacity="0.46"></circle>
+        <circle cx="6.3" cy="53" r="0.8" fill="#FFF3D6" opacity="0.66"></circle>
+        <circle cx="359.5" cy="85.9" r="0.8" fill="#FFF3D6" opacity="0.57"></circle>
+        <circle cx="230.4" cy="41" r="0.8" fill="#FFF3D6" opacity="0.57"></circle>
+        <circle cx="144.5" cy="73.4" r="0.8" fill="#FFF3D6" opacity="0.57"></circle>
+        <circle cx="177" cy="100.3" r="0.8" fill="#FFF3D6" opacity="0.36"></circle>
+        <circle cx="70" cy="50.4" r="1" fill="#FFF3D6" opacity="0.72"></circle>
+        <circle cx="149.3" cy="109.6" r="0.5" fill="#FFF3D6" opacity="0.31"></circle>
+        <circle cx="139" cy="112.3" r="0.6" fill="#FFF3D6" opacity="0.29"></circle>
+        <circle cx="363.6" cy="71.5" r="1" fill="#FFF3D6" opacity="0.43"></circle>
+        <circle cx="98.3" cy="39.8" r="1" fill="#FFF3D6" opacity="0.50"></circle>
+        <circle cx="128.7" cy="35.1" r="0.5" fill="#FFF3D6" opacity="0.48"></circle>
+        <path transform="translate(40 92)" d="M0 -3.4L0.75 -0.75L3.4 0L0.75 0.75L0 3.4L-0.75 0.75L-3.4 0L-0.75 -0.75Z" fill="#FFF3D6" opacity="0.9"></path>
+        <path transform="translate(214 20)" d="M0 -3L0.66 -0.66L3 0L0.66 0.66L0 3L-0.66 0.66L-3 0L-0.66 -0.66Z" fill="#FFF3D6" opacity="0.85"></path>
+        <path transform="translate(392 44)" d="M0 -2.8L0.62 -0.62L2.8 0L0.62 0.62L0 2.8L-0.62 0.62L-2.8 0L-0.62 -0.62Z" fill="#FFF3D6" opacity="0.8"></path>
+        <path d="M-10 204.8L34 174.9L58.6 190.7L111.4 137.9L146.6 178.4L176.6 160.8L220.6 199.5L268.1 157.3L301.5 190.7L340.2 166.1L375.4 189L430 169.6V230H-2Z" fill="#8E6AAD"></path>
+        <path d="M111.4 137.9L128.2 157.1L120.2 165.2L110.6 156.4L100.9 168.7L94.7 154.6Z" fill="#FBE6E6"></path>
+        <path d="M268.1 157.3L283 172.2L275.1 178.4L266.7 169.6L257.5 180.2L251.4 172.8Z" fill="#FBE6E6"></path>
+        <path d="M340.2 166.1L351.7 173.5L345.5 177.9L339.4 173.1L332.3 178.4L328.8 173.6Z" fill="#FBE6E6" opacity="0.9"></path>
+        <path d="M-10 210.1L69.2 194.2L150.2 213.6L231.1 199.5L312.1 217.1L430 192.5V230H-2Z" fill="#A97FB4"></path>
+        <path d="M-6 230L-6 193.6Q-6 193.6 1 194.7Q8 195.8 15 196.2Q22 196.6 29 196.3Q36 196 43 195.3Q50 194.6 57 193.8Q64 193.1 71 192.7Q78 192.3 85 192.2Q92 192.2 99 192.2Q106 192.3 113 192Q120 191.8 127 191.2Q134 190.5 141 189.4Q148 188.3 155 187.2Q162 186.1 169 185.4Q176 184.7 183 184.8Q190 184.8 197 185.7Q204 186.5 211 187.8Q218 189.2 225 190.4Q232 191.7 239 192.6Q246 193.4 253 193.7Q260 194 267 193.8Q274 193.7 281 193.5Q288 193.3 295 193.4Q302 193.5 309 193.9Q316 194.3 323 194.7Q330 195.2 337 195.3Q344 195.5 351 195Q358 194.6 365 193.5Q372 192.3 379 190.9Q386 189.4 393 188.1Q400 186.7 407 186Q414 185.2 421 185.3L428 185.3V230Z" fill="#D9ABBE" opacity=".72"></path>
+        <path d="M-6 230L-6 202.8Q-6 202.8 1 201.7Q8 200.5 15 199.9Q22 199.3 29 199.3Q36 199.3 43 199.2Q50 199 57 198.4Q64 197.7 71 196.8Q78 195.8 85 195.3Q92 194.8 99 195.4Q106 196.1 113 197.6Q120 199.2 127 200.8Q134 202.4 141 203.3Q148 204.1 155 203.9Q162 203.7 169 203.2Q176 202.6 183 202.3Q190 202 197 202.1Q204 202.3 211 202.3Q218 202.4 225 201.7Q232 201.1 239 199.7Q246 198.3 253 196.8Q260 195.4 267 194.8Q274 194.2 281 194.9Q288 195.5 295 196.9Q302 198.2 309 199.3Q316 200.5 323 200.9Q330 201.3 337 201.3Q344 201.2 351 201.4Q358 201.5 365 202.2Q372 202.9 379 203.7Q386 204.5 393 204.6Q400 204.8 407 203.8Q414 202.8 421 201.1L428 199.4V230Z" fill="#F1CDBF" opacity=".80"></path>
+        <path d="M-6 230L-6 207Q-6 207 1 207.1Q8 207.2 15 207.2Q22 207.3 29 207.2Q36 207.2 43 206.8Q50 206.5 57 206.1Q64 205.7 71 205.3Q78 205 85 204.9Q92 204.8 99 205.2Q106 205.6 113 206.5Q120 207.3 127 208.4Q134 209.5 141 210.5Q148 211.6 155 212.4Q162 213.1 169 213.4Q176 213.7 183 213.6Q190 213.4 197 212.9Q204 212.4 211 211.8Q218 211.3 225 210.8Q232 210.4 239 210.2Q246 210 253 210.1Q260 210.1 267 210.1Q274 210.1 281 209.9Q288 209.8 295 209.3Q302 208.8 309 208.1Q316 207.3 323 206.5Q330 205.6 337 204.9Q344 204.2 351 203.9Q358 203.5 365 203.8Q372 204 379 204.7Q386 205.4 393 206.3Q400 207.3 407 208.3Q414 209.3 421 210L428 210.7V230Z" fill="#F9E3D0" opacity=".9"></path>
+        <path d="M-6 230L-6 216.1Q-6 216.1 1 216.1Q8 216 15 215.7Q22 215.4 29 215.2Q36 214.9 43 215Q50 215.2 57 215.8Q64 216.5 71 217.6Q78 218.7 85 219.9Q92 221 99 221.7Q106 222.4 113 222.5Q120 222.5 127 222Q134 221.4 141 220.7Q148 219.9 155 219.3Q162 218.7 169 218.4Q176 218.1 183 218.1Q190 218.1 197 218Q204 218 211 217.6Q218 217.3 225 216.6Q232 215.9 239 215.1Q246 214.3 253 213.8Q260 213.4 267 213.5Q274 213.7 281 214.5Q288 215.3 295 216.4Q302 217.6 309 218.6Q316 219.6 323 220.2Q330 220.8 337 220.8Q344 220.9 351 220.6Q358 220.4 365 220.1Q372 219.9 379 219.9Q386 220 393 220.2Q400 220.4 407 220.6Q414 220.8 421 220.5L428 220.3V230Z" fill="#FCF5E7"></path>
+        <path d="M284.6 79.5L281.6 78.2L278.6 76.9L275.4 75.7L272.2 74.6L268.8 73.6L265.5 72.7L262 71.8L258.5 71L254.9 70.3L251.2 69.7L247.5 69.1L243.8 68.7L240 68.3L236.1 68L232.2 67.8L228.3 67.7L224.3 67.6L220.3 67.7L216.3 67.8L212.3 68.1L208.2 68.4L204.1 68.8L200 69.3L195.9 69.9L191.8 70.6L187.6 71.4L183.5 72.2L179.4 73.2L175.3 74.3L171.2 75.5L167.1 76.7L163 78.1L158.9 79.5L154.9 81.1L150.9 82.8L146.9 84.5L143 86.4L139.1 88.3L135.2 90.4L131.4 92.6L127.7 94.8L124 97.2L120.3 99.7L116.7 102.3L113.2 105L109.7 107.8L106.3 110.7L103 113.7L99.8 116.9L96.6 120.1L93.5 123.5L90.5 126.9" fill="none" stroke="#FCE9C2" stroke-width="1.200" stroke-dasharray=".1 5.200" stroke-linecap="round"></path>
+        <circle cx="243.8" cy="68.7" r="11" fill="url(#hj-lz)"></circle>
+        <path transform="translate(243.8 68.7)" d="M0 -5.2L1.14 -1.14L5.2 0L1.14 1.14L0 5.2L-1.14 1.14L-5.2 0L-1.14 -1.14Z" fill="#FFF3D6"></path>
+        <circle cx="183.5" cy="72.2" r="11" fill="url(#hj-lz)"></circle>
+        <path transform="translate(183.5 72.2)" d="M0 -5.2L1.14 -1.14L5.2 0L1.14 1.14L0 5.2L-1.14 1.14L-5.2 0L-1.14 -1.14Z" fill="#FFF3D6"></path>
+        <circle cx="126.2" cy="95.8" r="11" fill="url(#hj-lz)"></circle>
+        <path transform="translate(126.2 95.8)" d="M0 -5.2L1.14 -1.14L5.2 0L1.14 1.14L0 5.2L-1.14 1.14L-5.2 0L-1.14 -1.14Z" fill="#FFF3D6"></path>
+        <g transform="translate(72 163) rotate(-11) scale(0.8)">
+          <rect x="-26" y="-17" width="52" height="34" rx="2" fill="#FBEFD2"></rect>
+          <path d="M-26 15.500L-6 -1M26 15.500L6 -1" stroke="#CDB284" stroke-width="1.600"></path>
+          <path d="M-26 -15.500Q-26 -17 -24.500 -17H24.500Q26 -17 26 -15.500L3 3.500Q0 6 -3 3.500Z" fill="#EFDAAE"></path>
+          <path d="M-26 -15.500L-3 3.500Q0 6 3 3.500L26 -15.500" fill="none" stroke="#BFA06C" stroke-width="1.500"></path>
+          <circle cy="4" r="6" fill="#B8463A"></circle>
+          <circle cy="4" r="3.700" fill="none" stroke="#7E2A2A" stroke-width="1.100"></circle>
+        </g>
+      </symbol>
+      <symbol id="dib-franja" viewBox="0 0 420 60">
+        <defs>
+          <linearGradient id="ht-ci" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#46327F"></stop>
+            <stop offset=".45" stop-color="#7D539B"></stop>
+            <stop offset=".75" stop-color="#C07CA2"></stop>
+            <stop offset="1" stop-color="#EFB3A0"></stop>
+          </linearGradient>
+        </defs>
+        <rect x="-2" y="-2" width="424" height="62" fill="url(#ht-ci)"></rect>
+        <circle cx="194.9" cy="11.2" r="0.6" fill="#FFF3D6" opacity="0.50"></circle>
+        <circle cx="282.1" cy="10.7" r="1" fill="#FFF3D6" opacity="0.89"></circle>
+        <circle cx="39" cy="13.8" r="0.5" fill="#FFF3D6" opacity="0.80"></circle>
+        <circle cx="75.1" cy="19.2" r="1" fill="#FFF3D6" opacity="0.49"></circle>
+        <circle cx="103.1" cy="7.6" r="0.5" fill="#FFF3D6" opacity="0.83"></circle>
+        <circle cx="162.5" cy="16.4" r="0.5" fill="#FFF3D6" opacity="0.91"></circle>
+        <circle cx="89.6" cy="9.1" r="1" fill="#FFF3D6" opacity="0.89"></circle>
+        <circle cx="321.2" cy="18.8" r="1" fill="#FFF3D6" opacity="0.55"></circle>
+        <circle cx="336.3" cy="8.8" r="0.5" fill="#FFF3D6" opacity="0.88"></circle>
+        <circle cx="28.4" cy="11.3" r="1" fill="#FFF3D6" opacity="0.48"></circle>
+        <circle cx="353.1" cy="19.5" r="0.5" fill="#FFF3D6" opacity="0.47"></circle>
+        <circle cx="242.1" cy="18.5" r="0.6" fill="#FFF3D6" opacity="0.58"></circle>
+        <circle cx="370.1" cy="7.9" r="0.5" fill="#FFF3D6" opacity="0.68"></circle>
+        <circle cx="84.4" cy="16.7" r="0.6" fill="#FFF3D6" opacity="0.49"></circle>
+        <circle cx="254.4" cy="19.4" r="0.5" fill="#FFF3D6" opacity="0.55"></circle>
+        <circle cx="310" cy="16.3" r="0.5" fill="#FFF3D6" opacity="0.47"></circle>
+        <circle cx="293.8" cy="19.3" r="0.6" fill="#FFF3D6" opacity="0.49"></circle>
+        <circle cx="212" cy="16.3" r="0.5" fill="#FFF3D6" opacity="0.88"></circle>
+        <circle cx="50.9" cy="18.3" r="0.8" fill="#FFF3D6" opacity="0.65"></circle>
+        <circle cx="240.4" cy="6.3" r="0.8" fill="#FFF3D6" opacity="0.40"></circle>
+        <path d="M-6 62L-6 34.7Q-6 34.7 1 34.7Q8 34.6 15 34Q22 33.5 29 32.8Q36 32.1 43 31.6Q50 31 57 30.7Q64 30.4 71 30.4Q78 30.3 85 30.3Q92 30.3 99 30.2Q106 30 113 29.5Q120 29 127 28.3Q134 27.6 141 26.8Q148 26.1 155 25.6Q162 25.1 169 25.1Q176 25.1 183 25.7Q190 26.3 197 27.3Q204 28.3 211 29.3Q218 30.4 225 31.2Q232 32 239 32.5Q246 32.9 253 32.9Q260 32.9 267 32.6Q274 32.4 281 32.2Q288 32 295 32Q302 32 309 32.3Q316 32.5 323 32.7Q330 33 337 33Q344 33.1 351 32.7Q358 32.3 365 31.5Q372 30.7 379 29.6Q386 28.5 393 27.5Q400 26.5 407 25.9Q414 25.2 421 25.2L428 25.1V62Z" fill="#D9ABBE" opacity=".8"></path>
+        <path d="M-6 62L-6 37.3Q-6 37.3 1 37Q8 36.7 15 36.8Q22 36.8 29 36.8Q36 36.7 43 36.2Q50 35.8 57 35.2Q64 34.6 71 34.4Q78 34.2 85 34.9Q92 35.5 99 36.7Q106 38 113 39.2Q120 40.4 127 41.1Q134 41.7 141 41.5Q148 41.4 155 40.8Q162 40.2 169 39.8Q176 39.4 183 39.3Q190 39.2 197 39.3Q204 39.3 211 39.1Q218 38.8 225 38Q232 37.1 239 36Q246 35 253 34.2Q260 33.5 267 33.6Q274 33.7 281 34.6Q288 35.5 295 36.7Q302 37.8 309 38.6Q316 39.3 323 39.5Q330 39.7 337 39.6Q344 39.5 351 39.5Q358 39.6 365 40Q372 40.4 379 40.9Q386 41.4 393 41.3Q400 41.3 407 40.5Q414 39.7 421 38.4L428 37.1V62Z" fill="#F6D8C6" opacity=".9"></path>
+        <path d="M-6 62L-6 47.2Q-6 47.2 1 48.1Q8 48.9 15 49.3Q22 49.7 29 49.6Q36 49.5 43 49Q50 48.6 57 48.1Q64 47.6 71 47.3Q78 47 85 46.9Q92 46.8 99 46.9Q106 46.9 113 46.8Q120 46.7 127 46.4Q134 46 141 45.3Q148 44.6 155 43.8Q162 43 169 42.5Q176 41.9 183 41.8Q190 41.7 197 42.2Q204 42.7 211 43.5Q218 44.3 225 45.2Q232 46.1 239 46.7Q246 47.4 253 47.6Q260 47.9 267 47.8Q274 47.8 281 47.7Q288 47.5 295 47.6Q302 47.6 309 47.8Q316 48 323 48.4Q330 48.7 337 48.9Q344 49.1 351 48.9Q358 48.7 365 48Q372 47.4 379 46.4Q386 45.4 393 44.5Q400 43.6 407 42.9Q414 42.3 421 42.2L428 42.1V62Z" fill="#FCF5E7"></path>
+      </symbol>
+      <symbol id="dib-orbita" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="86" fill="none" stroke="#A98FCF" stroke-width="1.300" stroke-dasharray=".1 5.630" stroke-linecap="round"></circle>
+        <circle cx="100" cy="14" r="9" fill="#FCF5E7"></circle>
+        <path transform="translate(100 14)" d="M0 -7L1.54 -1.54L7 0L1.54 1.54L0 7L-1.54 1.54L-7 0L-1.54 -1.54Z" fill="#C98A2E"></path>
+        <circle cx="174.5" cy="143" r="9" fill="#FCF5E7"></circle>
+        <path transform="translate(174.5 143)" d="M0 -7L1.54 -1.54L7 0L1.54 1.54L0 7L-1.54 1.54L-7 0L-1.54 -1.54Z" fill="#C98A2E"></path>
+        <circle cx="25.5" cy="143" r="9" fill="#FCF5E7"></circle>
+        <path transform="translate(25.5 143)" d="M0 -7L1.54 -1.54L7 0L1.54 1.54L0 7L-1.54 1.54L-7 0L-1.54 -1.54Z" fill="#C98A2E"></path>
+      </symbol>
+      <symbol id="dib-lacre" viewBox="0 0 100 100">
+        <defs>
+          <path id="marca-alada" d="M7.9 48.5Q7.7 49.5 13 56.6Q18.3 63.7 20.9 66.1Q23.5 68.5 29.2 71.9Q34.8 75.3 39.7 77Q44.5 78.7 50.3 79.8Q56.2 80.8 61.6 80.6Q67 80.3 72.9 79.2Q78.8 78.2 86.9 75.6L95 73L89.8 76.6Q84.5 80.2 74.9 83.4Q65.3 86.7 58.2 86.8Q51 87 43.2 85.1Q35.5 83.2 34.3 83.3L33.2 83.5L33.6 84.4Q34 85.3 41.8 88.8Q49.7 92.3 56.6 93.8Q63.5 95.3 70.8 95Q78 94.7 84.8 92.2Q91.7 89.7 98.7 85.1L105.7 80.5L103.4 84.8Q101.2 89.2 98.8 91.8Q96.3 94.3 90.8 97.5Q85.3 100.7 82.4 101.4L79.5 102.2L79.4 102.8L79.3 103.3L81.2 103.8Q83.2 104.3 91.2 103.7Q99.3 103 104.2 100.9Q109.2 98.8 113.2 96.1Q117.2 93.3 122.4 94.9Q127.7 96.5 131.5 96.5Q135.3 96.5 140.8 95.1Q146.2 93.7 150.4 91.2Q154.7 88.8 154.9 88.2L155.2 87.5L154.2 87.3Q153.3 87.2 147.5 88.4Q141.7 89.7 137.4 89.6Q133.2 89.5 128.8 88.1Q124.3 86.7 121 84Q117.7 81.3 116.8 78.3Q115.8 75.3 116.9 72.5Q118 69.7 121.7 67Q125.3 64.3 129.2 62.7Q133.2 61 137.2 60.3Q141.3 59.7 148.2 59.7Q155 59.7 157.5 60.2Q160 60.7 168.4 63.9Q176.8 67.2 182.4 71Q188 74.8 192.8 79.4Q197.7 84 197.9 85Q198.2 86 190.8 109.1Q183.3 132.2 179.9 139.8Q176.5 147.3 172.8 151.2Q169 155 165.8 156.9L162.7 158.8L162.9 160.4L163.2 162L171.7 161.9Q180.2 161.8 182.2 160.8Q184.2 159.7 187.2 160.8Q190.3 161.8 197.9 161.7L205.5 161.5L205.5 160.1L205.5 158.7L202.6 157.2Q199.7 155.7 198 153.9Q196.3 152.2 195.6 150.2Q194.8 148.3 194.8 145.5Q194.7 142.7 200.8 120.5Q206.8 98.3 207.7 97.8L208.5 97.3L211.4 100.3Q214.3 103.3 218.6 109.8Q222.8 116.2 226.3 124.4Q229.8 132.7 231.5 138.8L233.2 144.8L233.8 144.5Q234.5 144.2 235.8 137.9Q237.2 131.7 239.8 125.8Q242.3 119.8 245.8 114.2Q249.2 108.5 251.2 106.5L253.2 104.5L257.1 115.5Q261 126.5 263.2 136.7Q265.5 146.8 264.8 149.8Q264.2 152.8 260.4 155.9Q256.7 159 256.5 160.3L256.3 161.7L266.2 161.8Q276 161.8 278.7 160.4L281.3 159L284.1 160.5Q286.8 162 289.1 162.1Q291.3 162.2 297.8 162.1Q304.3 162 305.2 161.2L306 160.5L305.4 159.3Q304.8 158.2 300.2 155.1Q295.7 152 293.3 148.4Q291 144.8 286.7 134.2Q282.3 123.5 276.4 105.2Q270.5 86.8 270.5 85.6Q270.5 84.3 271.7 82.8Q272.8 81.2 280.4 75.1Q288 69 295.2 65.7Q302.3 62.3 307.5 61.1Q312.7 59.8 319.3 59.8Q326 59.7 332.1 60.9Q338.2 62.2 342.7 64.8Q347.2 67.3 349 69.3Q350.8 71.3 351.4 74Q352 76.7 351 79.5Q350 82.3 347.2 84.4Q344.3 86.5 340.5 87.9Q336.7 89.3 332.2 89.5Q327.8 89.7 323.2 89Q318.7 88.3 316.5 87.4Q314.3 86.5 313.4 86.8L312.5 87L312.8 87.9Q313.2 88.8 316.3 90.8Q319.5 92.7 326.1 94.6Q332.7 96.5 336.3 96.4Q340 96.3 345.2 94.9Q350.5 93.5 354.8 96.2Q359 98.8 363.6 100.8Q368.2 102.8 371.5 103.5Q374.8 104.2 381.3 103.9L387.8 103.7L387.9 102.7L388 101.7L384.4 100.8Q380.8 99.8 376.2 97Q371.5 94.2 367.8 90.1Q364.2 86 362.9 83.5L361.7 81L362.5 80.8Q363.3 80.7 367.2 83.8Q371.2 86.8 376 89.5Q380.8 92.2 386.5 93.6Q392.2 95 397.8 95.2Q403.5 95.5 410.3 94.1Q417.2 92.7 426 88.7L434.8 84.7L434.8 83.8L434.8 83L434.2 82.8Q433.5 82.5 425.8 84.8Q418 87 410.5 86.9Q403 86.8 392.6 83.2Q382.2 79.5 377.2 76.2L372.2 72.8L373.7 72.9Q375.2 73 382.2 75.6Q389.2 78.2 396.9 79.4Q404.7 80.7 409.1 80.6Q413.5 80.5 419.4 79.3Q425.3 78.2 429.2 76.8Q433.2 75.3 438.5 72.2Q443.8 69.2 447 66.2Q450.2 63.3 455.2 55.8L460.3 48.3L458.9 47.8L457.5 47.3L455.4 50.2Q453.3 53 450.6 55.3Q447.8 57.7 443.7 60.3Q439.5 63 434.5 65.1Q429.5 67.2 418.6 68.9Q407.7 70.7 401.5 70.1L395.3 69.5L407.7 67.2Q420 64.8 426.8 61.8Q433.7 58.7 439.7 53.7Q445.7 48.7 448.6 44.5Q451.5 40.3 453.6 34.9Q455.7 29.5 455.9 22Q456.2 14.5 455.8 12.5Q455.3 10.5 454.4 9.8L453.5 9.2L452.9 9.8Q452.3 10.5 451.8 14.1Q451.3 17.7 450.2 20.7Q449 23.7 444.7 29.8Q440.3 36 434 40.9Q427.7 45.8 420.6 49.2Q413.5 52.5 404.9 53.9Q396.3 55.3 383 55.2Q369.7 55 352.3 51.8Q335 48.5 325.9 48.4Q316.8 48.3 311.3 49.2Q305.8 50.2 297.8 52.7Q289.8 55.2 284 58.1Q278.2 61 271.8 65.6L265.3 70.2L257.6 46.4Q249.8 22.7 251.2 18.9Q252.5 15.2 253.8 14Q255 12.8 257.5 12L260 11.2L259.7 9.6L259.3 8L250.4 7.7Q241.5 7.3 237.5 8.8Q233.5 10.2 231.1 8.9Q228.7 7.7 222.5 7.4Q216.3 7.2 212.7 7.4L209 7.7L208.4 8.6Q207.8 9.5 208 10.3L208.2 11.2L210 11.8Q211.8 12.3 213.5 13.7Q215.2 15 216.5 18.5Q217.8 22 217.2 25.2Q216.7 28.5 214.7 33.5Q212.7 38.5 212.2 41.4Q211.8 44.3 207.4 57.4L203 70.5L196.2 65.5Q189.3 60.5 182.9 57.5Q176.5 54.5 165.9 51.6Q155.3 48.7 147 48.3Q138.7 48 119.2 51.2Q99.8 54.5 92.8 55Q85.7 55.5 77.6 55.4Q69.5 55.3 62.3 53.9Q55.2 52.5 45.8 48Q36.3 43.5 30.6 38.3Q24.8 33.2 21.2 26.7Q17.5 20.2 16.2 14.8L14.8 9.3L13.8 9.5L12.7 9.7L12.3 11.9Q12 14.2 12.3 22.2Q12.7 30.3 15.2 36.3Q17.7 42.3 21.5 47.1Q25.3 51.8 29.8 55.2Q34.2 58.5 39.2 61Q44.3 63.5 50.3 65.2Q56.3 67 64.8 68.2L73.3 69.5L71.4 70Q69.5 70.5 63.7 70.6Q57.8 70.7 47.7 68.8Q37.5 66.8 29.3 62.8Q21.2 58.8 17.2 55.4Q13.3 52 11.8 49.8Q10.3 47.7 9.2 47.6L8.2 47.5L7.9 48.5ZM221.8 51.8L228.7 30.3L229.4 30.9Q230.2 31.5 239.5 60.4L248.8 89.3L241.8 98L234.7 106.7L230.5 100.5Q226.3 94.3 219.8 87.5L213.3 80.7L214.1 77Q214.8 73.3 221.8 51.8Z" fill-rule="evenodd"></path>
+        </defs>
+        <path d="M97.7 46.3Q98.8 50.0 98.8 53.9Q98.8 57.7 97.2 61.3Q95.5 64.8 93.2 67.8Q90.8 70.8 88.9 73.8Q86.9 76.8 85.1 80.0Q83.2 83.2 80.5 85.8Q77.8 88.3 74.4 89.8Q71.0 91.3 67.5 92.2Q64.0 93.2 60.6 94.1Q57.1 94.9 53.6 95.1Q50.0 95.4 46.5 94.6Q43.1 93.9 39.7 93.0Q36.3 92.1 32.7 91.7Q29.0 91.3 25.0 90.5Q21.1 89.8 17.8 87.7Q14.5 85.5 12.4 82.1Q10.4 78.8 9.1 75.2Q7.7 71.5 6.6 68.0Q5.6 64.4 5.2 60.8Q4.8 57.2 5.3 53.6Q5.8 50.0 6.4 46.6Q6.9 43.2 7.0 39.6Q7.1 36.0 7.5 32.3Q8.0 28.6 9.8 25.4Q11.7 22.2 14.6 19.8Q17.4 17.4 20.3 15.3Q23.2 13.1 26.0 10.8Q28.8 8.4 32.1 6.6Q35.3 4.7 38.9 3.9Q42.6 3.1 46.3 2.7Q50.0 2.4 53.8 2.2Q57.6 2.0 61.3 2.8Q65.1 3.6 68.1 6.0Q71.2 8.4 73.5 11.5Q75.7 14.6 78.0 17.2Q80.3 19.7 82.9 21.9Q85.6 24.1 88.1 26.7Q90.6 29.3 92.3 32.5Q94.0 35.7 95.3 39.2Q96.7 42.6 97.7 46.3Z" fill="#AC3C32"></path>
+        <path d="M9 34C18 13 45 3 67 9.500" fill="none" stroke="#DB7A66" stroke-width="3" stroke-linecap="round" opacity=".8"></path>
+        <path d="M91 64C83 86 58 97 36 92" fill="none" stroke="#73221C" stroke-width="3.400" stroke-linecap="round" opacity=".7"></path>
+        <circle cx="50" cy="50" r="38" fill="#9A3128"></circle>
+        <path d="M50 12A38 38 0 0 0 12 50" fill="none" stroke="#6D1F19" stroke-width="2.400" stroke-linecap="round"></path>
+        <path d="M50 88A38 38 0 0 0 88 50" fill="none" stroke="#D06C5A" stroke-width="2.400" stroke-linecap="round"></path>
+        <use href="#marca-alada" transform="translate(14.8 37.9) scale(.1543)" fill="#611A15"></use>
+        <use href="#marca-alada" transform="translate(13.4 36.2) scale(.1543)" fill="#E08A74"></use>
+        <use href="#marca-alada" transform="translate(13.9 36.8) scale(.1543)" fill="#CF5C49"></use>
+      </symbol>
+      <symbol id="dib-roca-1" viewBox="0 0 52 46">
+        <path d="M6 34L3 22L10 9L24 3L38 6L48 17L49 31L42 40L16 41Z" fill="#7C6BAE"></path>
+        <path d="M10 9L24 3L38 6L30 16L16 17Z" fill="#B3A4DA"></path>
+        <path d="M30 16L38 6L48 17L49 31L36 27Z" fill="#5B4A8C"></path>
+      </symbol>
+      <symbol id="dib-roca-2" viewBox="0 0 52 46">
+        <path d="M4 30L8 14L20 5L36 4L47 13L50 28L44 39L20 42L8 39Z" fill="#7C6BAE"></path>
+        <path d="M8 14L20 5L36 4L33 15L18 18Z" fill="#B3A4DA"></path>
+        <path d="M33 15L36 4L47 13L50 28L38 28Z" fill="#5B4A8C"></path>
+      </symbol>
+      <symbol id="dib-roca-3" viewBox="0 0 52 46">
+        <path d="M7 36L2 24L8 12L22 6L34 3L46 11L50 26L45 37L28 42Z" fill="#7C6BAE"></path>
+        <path d="M8 12L22 6L34 3L32 14L17 19Z" fill="#B3A4DA"></path>
+        <path d="M32 14L34 3L46 11L50 26L37 27Z" fill="#5B4A8C"></path>
+      </symbol>
     </defs>
   </svg>
   <main id="contenido" tabindex="-1">
@@ -1783,7 +2046,11 @@ textarea.carta-papel {
           </div>
           <div class="ofrenda" id="ofrenda" hidden>
             <label class="rotulo" id="ofrenda-nombre" for="texto-ofrenda"></label>
-            <textarea class="papel" id="texto-ofrenda" rows="4" maxlength="300"></textarea>
+            <p class="privacidad" id="aviso-pozo">
+              <span data-i18n="aviso-pozo">Cualquiera podrá leer lo que escribas, sin tu nombre. No pongas nada que permita reconocerte a ti o a otra persona.</span>
+              <a href="privacidad.html" data-i18n="mas-privacidad">Más en Privacidad</a>
+            </p>
+            <textarea class="papel" id="texto-ofrenda" rows="4" maxlength="300" aria-describedby="aviso-pozo"></textarea>
             <p class="cuenta"><span><span id="ofrenda-cuenta">0</span>/300</span></p>
             <p class="rotulo" id="forma-pregunta" data-i18n="estado2-forma-label">¿Qué forma tiene?</p>
             <div class="formas" role="radiogroup" aria-labelledby="forma-pregunta">
@@ -1825,6 +2092,7 @@ textarea.carta-papel {
             </div>
             <button class="boton" id="sostener" type="submit" disabled data-i18n="estado2-cta">Sostenerlo sobre el brocal</button>
           </div>
+          <p class="ayuda" id="ayuda"><span data-i18n="ayuda-1">Si sientes que no puedes más, no te quedes a solas con eso. Habla con alguien de confianza. En España, el</span> <a id="ayuda-numero" href="tel:024" data-i18n="ayuda-numero">024</a> <span data-i18n="ayuda-2">te escucha gratis, a cualquier hora. En otros países,</span> <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer" data-i18n="ayuda-3">busca una línea de ayuda</a>.</p>
         </div>
       </form>
       <div class="soltar" id="pozo-3" data-caida="no" tabindex="-1" hidden>
@@ -1868,7 +2136,7 @@ textarea.carta-papel {
       </div>
     </section>
 
-    <!-- La Correspondencia. Una invitación, tres actos y el final -->
+    <!-- La Correspondencia. Una invitación, tres actos y la carta que vuelve -->
     <section class="gruta" id="correspondencia" aria-labelledby="gruta-titulo">
       <div class="gruta-dibujo">
         <picture>
@@ -1916,13 +2184,13 @@ textarea.carta-papel {
         </ol>
         <div class="acto invitacion" id="acto-0">
           <p class="voz letra-titulo" tabindex="-1" data-i18n="corr-estado0-a">Este no es un test. No hay respuestas correctas.</p>
-          <p class="texto" data-i18n="corr-estado0-b">Es una experiencia introspectiva en 3 actos, inspirada en la filosofía y los aprendizajes de Gael.</p>
+          <p class="texto" data-i18n="corr-estado0-b">Es una experiencia introspectiva en tres actos, inspirada en la filosofía y los aprendizajes de Gael.</p>
           <button class="boton" id="aceptar" type="button" data-i18n="corr-estado0-btn">Acepto la correspondencia</button>
           <p class="nota" data-i18n="corr-estado0-sub">Te llevará 15-20 minutos. Tómate tu tiempo.</p>
         </div>
         <form class="acto" id="acto-1" novalidate hidden>
-          <h3 class="titulo-menor letra-titulo" id="acto-1-titulo" tabindex="-1" data-i18n="corr-acto1-h3">Acto I — Escríbete desde dentro de 3 años</h3>
-          <p class="texto" data-i18n="corr-acto1-intro">No escribas desde quien eres hoy. Escribe desde quien ya logró lo que hoy deseas. Cierra los ojos. Son 3 años después. Estás bien. Estás en paz. Mírate.</p>
+          <h3 class="titulo-menor letra-titulo" id="acto-1-titulo" tabindex="-1" data-i18n="corr-acto1-h3">Acto I — Escríbete desde dentro de tres años</h3>
+          <p class="texto" data-i18n="corr-acto1-intro">No escribas desde quien eres hoy. Escribe desde quien ya logró lo que hoy deseas. Cierra los ojos. Son tres años después. Estás bien. Estás en paz. Mírate.</p>
           <div class="inicios" id="inicios">
             <button type="button" data-inicio="0" data-i18n="corr-chip-0">Hola, soy...</button>
             <button type="button" data-inicio="1" data-i18n="corr-chip-1">Para agradecerte...</button>
@@ -1936,27 +2204,9 @@ textarea.carta-papel {
             <span><span id="carta-cuenta">0</span> <span data-i18n="corr-caracteres">caracteres</span></span>
             <span data-i18n="corr-toma-tu-tiempo-corto">Tómate tu tiempo</span>
           </p>
-          <div class="campo">
-            <label for="frase" data-i18n="corr-frase-label">Una frase de tu carta que quieras compartir (anónima)</label>
-            <input class="papel" id="frase" type="text" autocomplete="off">
-            <label class="quiero">
-              <input id="quiere-email" type="checkbox">
-              <span data-i18n="corr-email-checkbox">Quiero que esta carta me vuelva por email dentro de 3 años</span>
-            </label>
-            <div id="email-caja" hidden>
-              <input class="papel" id="email" type="email" placeholder="tu@email.com" autocomplete="email" aria-label="Email">
-              <small data-i18n="corr-email-nota">Usaremos tu email solo para esto. Guardado de forma segura en la gruta de la correspondencia.</small>
-            </div>
-          </div>
-          <button class="boton seguir" id="enviar-carta" type="submit" data-i18n="corr-enviar-btn">Enviar mi carta al futuro</button>
+          <p class="privacidad solo-tuya" data-i18n="corr-solo-tuya">Lo que escribas no sale de este aparato. Solo lo lees tú.</p>
+          <button class="boton seguir" id="enviar-carta" type="submit" data-i18n="corr-enviar-btn">Meter la carta en el sobre</button>
           <p class="falta" id="acto-aviso-1" role="alert"></p>
-          <div class="sin-email" id="sin-email" hidden>
-            <p class="letra-titulo" tabindex="-1" data-i18n="corr-sin-email">Sin tu email, la carta se quedará en la gruta y no podrá volver a ti dentro de 3 años.</p>
-            <div class="botones">
-              <button class="boton" id="poner-email" type="button" data-i18n="corr-sin-email-poner">Escribir mi email</button>
-              <button class="boton boton-claro" id="seguir-sin-email" type="button" data-i18n="corr-sin-email-seguir">Seguir sin email</button>
-            </div>
-          </div>
         </form>
         <form class="acto" id="acto-2" novalidate hidden>
           <h3 class="titulo-menor letra-titulo" id="acto-2-titulo" tabindex="-1" data-i18n="corr-acto2-h3">Acto II — Lo que no puedes llevar</h3>
@@ -2049,64 +2299,159 @@ textarea.carta-papel {
           <button class="boton seguir" id="sellar" type="submit" data-i18n="corr-sellar-btn">Sellar la correspondencia</button>
           <p class="falta" id="acto-aviso-3" role="alert"></p>
         </form>
-        <div class="acto final" id="acto-4" hidden>
-          <h3 class="titulo-menor letra-titulo" tabindex="-1" data-i18n="corr-final-h3">Tu correspondencia ha quedado guardada en la gruta</h3>
-          <p class="numero letra-titulo">
-            <span class="seguido">
-              <span data-i18n="corr-final-num">Correspondencia nº</span>
-              <span id="carta-numero">—</span>
-            </span>
-            <span class="seguido" id="carta-viaja">
-              <span class="punto-medio"> · </span>
-              <span data-i18n="corr-final-viajara">Viajará 3 años</span>
-            </span>
-          </p>
-          <p class="nota" id="carta-estado" role="status"></p>
-          <div class="vuelta" id="carta-vuelta" data-vuelve="si">
-            <svg viewBox="0 0 300 300" aria-hidden="true">
-              <g class="orbita">
-                <circle cx="150" cy="150" r="118" fill="none" stroke="#C9B8EE" stroke-width="1.200" stroke-dasharray="2 7" stroke-linecap="round"></circle>
-                <path d="M150.0 32.0L252.2 209.0" stroke="#C9B8EE" stroke-width=".8" opacity=".5"></path>
-                <path d="M252.2 209.0L47.8 209.0" stroke="#C9B8EE" stroke-width=".8" opacity=".5"></path>
-                <path d="M47.8 209.0L150.0 32.0" stroke="#C9B8EE" stroke-width=".8" opacity=".5"></path>
-                <g class="viaje">
-                  <circle cx="150" cy="32" r="12" fill="url(#cielo-halo)"></circle>
-                  <circle cx="150" cy="32" r="3" fill="#FFF8E6"></circle>
-                </g>
-                <circle cx="150.0" cy="32.0" r="13" fill="url(#cielo-halo)"></circle>
+        <div class="acto final" id="acto-4" data-paso="viaja" hidden>
+          <h3 class="titulo-menor letra-titulo" id="final-titulo" tabindex="-1" aria-live="polite" data-i18n="corr-final-viaja">Tu carta cruza tres años</h3>
+          <div class="vuelta">
+            <svg class="orbita" viewBox="0 0 300 300" aria-hidden="true">
+              <circle cx="150" cy="150" r="118" fill="none" stroke="#C9B8EE" stroke-width="1.200" stroke-dasharray="2 7" stroke-linecap="round"></circle>
+              <path d="M150.0 32.0L252.2 209.0" stroke="#C9B8EE" stroke-width=".8" opacity=".5"></path>
+              <path d="M252.2 209.0L47.8 209.0" stroke="#C9B8EE" stroke-width=".8" opacity=".5"></path>
+              <path d="M47.8 209.0L150.0 32.0" stroke="#C9B8EE" stroke-width=".8" opacity=".5"></path>
+              <g class="anio" id="anio-1" data-luz="no">
+                <circle cx="150.0" cy="32.0" r="16" fill="url(#cielo-halo)"></circle>
                 <path transform="translate(150.0 32.0)" d="M0 -8L1.800 -1.800L8 0L1.800 1.800L0 8L-1.800 1.800L-8 0L-1.800 -1.800Z" fill="#FFF3D0"></path>
                 <text class="cifra" x="150.0" y="15.0" style="font-size: 16px">I</text>
-                <circle cx="252.2" cy="209.0" r="13" fill="url(#cielo-halo)"></circle>
+              </g>
+              <g class="anio" id="anio-2" data-luz="no">
+                <circle cx="252.2" cy="209.0" r="16" fill="url(#cielo-halo)"></circle>
                 <path transform="translate(252.2 209.0)" d="M0 -8L1.800 -1.800L8 0L1.800 1.800L0 8L-1.800 1.800L-8 0L-1.800 -1.800Z" fill="#FFF3D0"></path>
                 <text class="cifra" x="272.1" y="226.5" style="font-size: 16px">II</text>
-                <circle cx="47.8" cy="209.0" r="13" fill="url(#cielo-halo)"></circle>
+              </g>
+              <g class="anio" id="anio-3" data-luz="no">
+                <circle cx="47.8" cy="209.0" r="16" fill="url(#cielo-halo)"></circle>
                 <path transform="translate(47.8 209.0)" d="M0 -8L1.800 -1.800L8 0L1.800 1.800L0 8L-1.800 1.800L-8 0L-1.800 -1.800Z" fill="#FFF3D0"></path>
                 <text class="cifra" x="27.9" y="226.5" style="font-size: 16px">III</text>
               </g>
-              <g transform="translate(150 138) scale(2.150) rotate(-4)">
-                <rect x="-26" y="-17" width="52" height="34" rx="2" fill="#F8E9C9"></rect>
-                <path d="M-26 15.500L-6 -1M26 15.500L6 -1" stroke="#CDB284" stroke-width="1.200"></path>
-                <path d="M-26 -15.500Q-26 -17 -24.500 -17H24.500Q26 -17 26 -15.500L3 3.500Q0 6 -3 3.500Z" fill="#EBD4A6"></path>
-                <path d="M-26 -15.500L-3 3.500Q0 6 3 3.500L26 -15.500" fill="none" stroke="#BFA06C" stroke-width="1.200"></path>
-                <circle cy="3" r="7" fill="#B8463A"></circle>
-                <circle cy="3" r="4.600" fill="none" stroke="#7E2A2A" stroke-width="1"></circle>
+              <g id="estrella" transform="rotate(240 150 150)">
+                <circle cx="150" cy="32" r="15" fill="url(#cielo-halo)"></circle>
+                <circle cx="150" cy="32" r="4" fill="#FFF8E6"></circle>
               </g>
             </svg>
-            <svg class="talisman" id="talisman-final" viewBox="0 0 100 100" aria-hidden="true"><use href="#dib-t-brujula"></use></svg>
+            <div class="sobre-sitio">
+              <div class="sobre" id="sobre" data-cual="tuyo">
+                <svg class="sobre-tuyo" viewBox="-30 -43 60 62" aria-hidden="true">
+                  <rect x="-26" y="-17" width="52" height="34" rx="2" fill="#F8E9C9"></rect>
+                  <path d="M-26 15.500L-6 -1M26 15.500L6 -1" stroke="#CDB284" stroke-width="1.200"></path>
+                  <path d="M-26 -15.500Q-26 -17 -24.500 -17H24.500Q26 -17 26 -15.500L3 3.500Q0 6 -3 3.500Z" fill="#EBD4A6"></path>
+                  <path d="M-26 -15.500L-3 3.500Q0 6 3 3.500L26 -15.500" fill="none" stroke="#BFA06C" stroke-width="1.200"></path>
+                  <circle cy="3" r="7" fill="#B8463A"></circle>
+                  <circle cy="3" r="4.600" fill="none" stroke="#7E2A2A" stroke-width="1"></circle>
+                </svg>
+                <svg class="sobre-gruta" viewBox="-30 -43 60 62" aria-hidden="true">
+                  <defs>
+                    <clipPath id="sobre-boca"><rect x="-30" y="-60" width="60" height="76"></rect></clipPath>
+                    <linearGradient id="sobre-forro" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#7D539B"></stop>
+                      <stop offset=".55" stop-color="#D28DA4"></stop>
+                      <stop offset="1" stop-color="#F6C9A8"></stop>
+                    </linearGradient>
+                  </defs>
+                  <path class="sobre-forro" d="M-26 -16.800L-3 -39Q0 -41.500 3 -39L26 -16.800Z" fill="url(#sobre-forro)" stroke="#D9B46A" stroke-width=".7" stroke-linejoin="round"></path>
+                  <rect x="-26" y="-17" width="52" height="34" rx="2" fill="#B06F98"></rect>
+                  <g clip-path="url(#sobre-boca)">
+                    <g class="sobre-pliego">
+                      <rect x="-22.500" y="-13.500" width="45" height="50" rx="1" fill="#FCF5E7"></rect>
+                      <path d="M-22.500 -12.500Q-22.500 -13.500 -21.500 -13.500H21.500Q22.500 -13.500 22.500 -12.500V-6.500Q12 -8.500 0 -6.600T-22.500 -6.800Z" fill="#6A4596"></path>
+                      <path d="M-22.500 -6.800Q-10 -4.800 0 -6.600T22.500 -6.500V-5Q12 -6.800 0 -4.900T-22.500 -5.200Z" fill="#E9B5AC"></path>
+                      <circle cx="13" cy="-10.300" r="1.300" fill="#FDF2D8"></circle>
+                    </g>
+                  </g>
+                  <path d="M-26 -16.500L-1.500 3.600Q0 4.800 1.500 3.600L26 -16.500V15.500Q26 17 24.500 17H-24.500Q-26 17 -26 15.500Z" fill="#33246F"></path>
+                  <path d="M-25.500 16.400L-5.500 .8M25.500 16.400L5.500 .8" stroke="#55429A" stroke-width=".9"></path>
+                  <path d="M-8.98 12.58L-7.26 11.13L-4.82 10.15L-2.01 9.68L0.62 9.92L2.34 10.26L4.58 11.25L6.44 11.48L7.72 9.57L7.46 11.13L9.13 12.29L6.31 12.00L4.26 12.24L1.70 13.45L-1.11 14.15L-3.93 14.21L-6.68 13.86L-8.41 13.16Z" fill="none" stroke="#CDBDF2" stroke-width=".32" stroke-linejoin="round" opacity=".85"></path>
+                  <circle cx="-8.98" cy="12.58" r="0.62" fill="#FFF6DD"></circle>
+                  <circle cx="-7.26" cy="11.13" r="0.42" fill="#FFF6DD"></circle>
+                  <circle cx="-4.82" cy="10.15" r="0.42" fill="#FFF6DD"></circle>
+                  <circle cx="-2.01" cy="9.68" r="0.62" fill="#FFF6DD"></circle>
+                  <circle cx="0.62" cy="9.92" r="0.42" fill="#FFF6DD"></circle>
+                  <circle cx="2.34" cy="10.26" r="0.42" fill="#FFF6DD"></circle>
+                  <circle cx="4.58" cy="11.25" r="0.62" fill="#FFF6DD"></circle>
+                  <circle cx="6.44" cy="11.48" r="0.42" fill="#FFF6DD"></circle>
+                  <circle cx="7.72" cy="9.57" r="0.42" fill="#FFF6DD"></circle>
+                  <circle cx="7.46" cy="11.13" r="0.62" fill="#FFF6DD"></circle>
+                  <circle cx="9.13" cy="12.29" r="0.42" fill="#FFF6DD"></circle>
+                  <circle cx="6.31" cy="12.00" r="0.42" fill="#FFF6DD"></circle>
+                  <circle cx="4.26" cy="12.24" r="0.62" fill="#FFF6DD"></circle>
+                  <circle cx="1.70" cy="13.45" r="0.42" fill="#FFF6DD"></circle>
+                  <circle cx="-1.11" cy="14.15" r="0.42" fill="#FFF6DD"></circle>
+                  <circle cx="-3.93" cy="14.21" r="0.62" fill="#FFF6DD"></circle>
+                  <circle cx="-6.68" cy="13.86" r="0.42" fill="#FFF6DD"></circle>
+                  <circle cx="-8.41" cy="13.16" r="0.42" fill="#FFF6DD"></circle>
+                  <circle cx="-21" cy="-3" r="0.5" fill="#FFF3D6" opacity="0.9"></circle>
+                  <circle cx="-17" cy="3.5" r="0.35" fill="#FFF3D6" opacity="0.7"></circle>
+                  <circle cx="21.5" cy="-1.5" r="0.4" fill="#FFF3D6" opacity="0.8"></circle>
+                  <circle cx="17" cy="4.5" r="0.5" fill="#FFF3D6" opacity="0.9"></circle>
+                  <circle cx="-22.5" cy="8" r="0.4" fill="#FFF3D6" opacity="0.8"></circle>
+                  <circle cx="22.5" cy="10" r="0.35" fill="#FFF3D6" opacity="0.7"></circle>
+                  <g class="sobre-solapa">
+                    <path d="M-26 -15.500Q-26 -17 -24.500 -17H24.500Q26 -17 26 -15.500L3 3.500Q0 6 -3 3.500Z" fill="#43328A"></path>
+                    <path d="M-26 -15.500L-3 3.500Q0 6 3 3.500L26 -15.500" fill="none" stroke="#E2BE76" stroke-width=".8"></path>
+                    <circle cx="-15" cy="-13" r="0.5" fill="#FFF3D6" opacity="0.9"></circle>
+                    <circle cx="-8" cy="-9.5" r="0.35" fill="#FFF3D6" opacity="0.8"></circle>
+                    <circle cx="9" cy="-12.5" r="0.45" fill="#FFF3D6" opacity="0.9"></circle>
+                    <circle cx="15" cy="-10.5" r="0.35" fill="#FFF3D6" opacity="0.7"></circle>
+                    <circle cx="1" cy="-14.2" r="0.35" fill="#FFF3D6" opacity="0.8"></circle>
+                    <circle cx="-20" cy="-14.8" r="0.3" fill="#FFF3D6" opacity="0.7"></circle>
+                    <circle cx="20.5" cy="-14.5" r="0.45" fill="#FFF3D6" opacity="0.8"></circle>
+                  </g>
+                  <svg class="sobre-lacre" x="-7.700" y="-5.200" width="15.400" height="15.400" viewBox="0 0 100 100"><use href="#dib-lacre"></use></svg>
+                </svg>
+              </div>
+              <svg class="talisman" id="talisman-viaje" viewBox="0 0 100 100" aria-hidden="true"><use href="#dib-t-brujula"></use></svg>
+            </div>
           </div>
-          <div class="resumen">
-            <p class="letra-titulo" id="resumen-desde"></p>
-            <p class="resumen-carta" id="resumen-carta"></p>
-            <p class="resumen-dato" id="resumen-equipaje"></p>
-            <p class="resumen-dato" id="resumen-talisman"></p>
+          <button class="boton" id="abrir-sobre" type="button" hidden data-i18n="corr-abrir">Abrir el sobre</button>
+          <div id="carta-abierta" hidden>
+
+            <!-- La hoja de la carta. El archivo que se guarda la repite, y se dibuja en el script -->
+            <article class="hoja" id="hoja" aria-labelledby="hoja-dia">
+              <div class="hoja-cielo">
+                <svg viewBox="0 0 420 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#dib-hoja"></use></svg>
+                <svg class="hoja-luna" id="hoja-luna" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                <p class="hoja-luna-nombre" data-i18n="hoja-de-luna">La luna de esa noche</p>
+              </div>
+              <h4 class="hoja-dia letra-titulo" id="hoja-dia" tabindex="-1"></h4>
+              <p class="hoja-carta" id="hoja-carta"></p>
+              <div class="hoja-reverso">
+                <div class="medalla">
+                  <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#dib-orbita"></use></svg>
+                  <svg class="medalla-talisman" id="hoja-objeto" viewBox="0 0 100 100" aria-hidden="true"><use href="#dib-t-brujula"></use></svg>
+                </div>
+                <p class="hoja-rotulo letra-titulo" data-i18n="hoja-acompana">Lo que te acompaña</p>
+                <p id="hoja-talisman"></p>
+                <p id="hoja-recuerda"></p>
+                <p class="hoja-rotulo letra-titulo" data-i18n="hoja-atras">Lo que dejaste atrás</p>
+                <ul class="hoja-cosas" id="hoja-cosas"></ul>
+              </div>
+              <svg class="hoja-lacre" viewBox="0 0 100 100" aria-hidden="true"><use href="#dib-lacre"></use></svg>
+            </article>
+            <p class="solo-tu" data-i18n="corr-solo-tu">Esta carta solo la tienes tú. No se ha enviado a ninguna parte, así que guárdala antes de irte.</p>
+            <div class="botones guardar">
+              <button class="boton" id="guardar-carta" type="button" data-i18n="corr-guardar">Guardar mi carta</button>
+              <button class="boton boton-claro" id="enviarmela" type="button" hidden data-i18n="corr-enviarmela">Enviármela</button>
+            </div>
+            <p class="hecho" id="archivo-aviso" role="status"></p>
+            <form class="dejar-frase" id="dejar-frase" novalidate>
+              <div id="frase-campos">
+                <label class="rotulo" for="frase" data-i18n="corr-frase-label">Una frase de tu carta que quieras compartir (anónima)</label>
+                <p class="privacidad" id="aviso-frase">
+                  <span data-i18n="aviso-frase">De tu carta solo saldrá esta frase. Cualquiera podrá leerla. Irá firmada con tu talismán y el año, sin tu nombre. No pongas nada que permita reconocerte a ti o a otra persona.</span>
+                  <a href="privacidad.html" data-i18n="mas-privacidad">Más en Privacidad</a>
+                </p>
+                <textarea class="papel" id="frase" rows="3" maxlength="300" aria-describedby="aviso-frase"></textarea>
+                <p class="cuenta"><span><span id="frase-cuenta">0</span>/300</span></p>
+                <button class="boton" id="mandar-frase" type="submit" data-i18n="corr-dejar-frase">Compartir mi frase</button>
+              </div>
+              <p class="hecho" id="frase-aviso" role="status" tabindex="-1"></p>
+            </form>
+            <div class="otros">
+              <h4 class="letra-titulo" data-i18n="corr-muro-titulo">Frases que han vuelto de otros viajeros</h4>
+              <ul class="muro" id="muro"></ul>
+              <p id="muro-vacio" hidden data-i18n="corr-muro-vacio">Todavía nadie ha compartido una frase. La tuya podría ser la primera en volver.</p>
+            </div>
+            <p class="voz letra-titulo" data-i18n="corr-final-cierre">Quizás la gruta nunca estuvo en la montaña. Quizás siempre estuvo esperando dentro de ti.</p>
+            <button class="boton boton-claro" id="otra-carta" type="button" data-i18n="corr-reiniciar-btn">Empezar otra correspondencia</button>
           </div>
-          <div class="otros">
-            <h4 class="letra-titulo" data-i18n="corr-muro-titulo">Frases que han vuelto de otros viajeros</h4>
-            <ul class="muro" id="muro"></ul>
-            <p id="muro-vacio" hidden data-i18n="corr-muro-vacio">Todavía nadie ha compartido una frase. La tuya podría ser la primera en volver.</p>
-          </div>
-          <p class="voz letra-titulo" data-i18n="corr-final-cierre">Quizás la gruta nunca estuvo en la montaña. Quizás siempre estuvo esperando dentro de ti.</p>
-          <button class="boton boton-claro" id="otra-carta" type="button" data-i18n="corr-reiniciar-btn">Empezar otra correspondencia</button>
         </div>
       </div>
     </section>
@@ -2134,6 +2479,7 @@ textarea.carta-papel {
           <li><a href="robot-literario.html" data-i18n="robot">Robot Literario</a></li>
           <li><a href="contacto.html" data-i18n="contacto">Contacto</a></li>
           <li><a href="accesibilidad.html" data-i18n="accesibilidad">Accesibilidad</a></li>
+          <li><a href="privacidad.html" data-i18n="privacidad">Privacidad</a></li>
         </ul>
         <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
           <button type="button" data-idioma="es" aria-pressed="true" aria-label="Español">ES</button>
@@ -2184,17 +2530,19 @@ const traducciones = {
     "corr-dejar3": "Y por último, solté...",
     "corr-talisman-pista": "Me recuerda que...",
     "corr-mal-carta": "Tómate tu tiempo, escribe un poco más desde tu futuro. Al menos unas líneas.",
-    "corr-mal-email": "Revisa tu email, parece que hay un error.",
-    "corr-falta-email": "Escribe tu email, o desmarca la casilla si prefieres no recibirlo.",
     "corr-mal-equipaje": "Nombra al menos una cosa que dejas atrás para viajar ligero.",
     "corr-mal-talisman": "Elige un talismán que te acompañe.",
-    "corr-resumen-carta": "Tu carta desde",
-    "corr-resumen-equipaje": "Dejaste atrás:",
-    "corr-resumen-talisman": "Talismán:",
-    "corr-confirmar": "¿Quieres empezar una nueva correspondencia? Tu carta actual seguirá guardada localmente hasta que la sobrescribas.",
-    "corr-status-guardada": "carta guardada en la gruta colectiva · volverá en 3 años",
-    "corr-status-no-guardada": "carta guardada en tu dispositivo · no pudimos confirmar que llegara a la gruta colectiva",
-    "corr-status-sin-email": "Carta guardada en la gruta colectiva. Sin tu email, no podrá volver a ti.",
+    "corr-final-h3": "Tu carta ha vuelto en un sobre distinto",
+    "corr-guardada": "Tu carta está en tus descargas.",
+    "corr-guardada-app": "Esta aplicación a veces no deja guardar archivos. Si no encuentras la carta, haz una captura de pantalla.",
+    "corr-no-guardada": "No se ha podido guardar. Haz una captura de pantalla para no perder la carta.",
+    "corr-frase-vacia": "Escribe primero la frase.",
+    "corr-frase-llego": "Tu frase ya está en la gruta.",
+    "corr-frase-no-llego": "La frase no ha llegado a la gruta. Prueba otra vez dentro de un rato.",
+    "corr-confirmar": "¿Quieres empezar otra correspondencia? La carta de ahora se borrará de este aparato. Guárdala antes si quieres conservarla.",
+    "hoja-llego": "Esta carta llegó el",
+    "hoja-titulo": "Tu carta desde",
+    "hoja-archivo": "carta-desde-",
   },
   en: {
     "titulo": "Introspective Adventures — Arruda Van der Ley",
@@ -2229,17 +2577,19 @@ const traducciones = {
     "corr-dejar3": "And lastly, I let go of...",
     "corr-talisman-pista": "It reminds me that...",
     "corr-mal-carta": "Take your time, write a bit more from your future. At least a few lines.",
-    "corr-mal-email": "Check your email, there seems to be an error.",
-    "corr-falta-email": "Write your email, or uncheck the box if you’d rather not receive it.",
     "corr-mal-equipaje": "Name at least one thing you’re leaving behind to travel light.",
     "corr-mal-talisman": "Choose a talisman to accompany you.",
-    "corr-resumen-carta": "Your letter from",
-    "corr-resumen-equipaje": "You left behind:",
-    "corr-resumen-talisman": "Talisman:",
-    "corr-confirmar": "Do you want to start a new correspondence? Your current letter will stay saved locally until you overwrite it.",
-    "corr-status-guardada": "letter saved in the collective cave · will return in 3 years",
-    "corr-status-no-guardada": "letter saved on your device · we couldn’t confirm it reached the collective cave",
-    "corr-status-sin-email": "Letter saved in the collective cave. Without your email, it can’t come back to you.",
+    "corr-final-h3": "Your letter has come back in a different envelope",
+    "corr-guardada": "Your letter is in your downloads.",
+    "corr-guardada-app": "This app sometimes won’t let you save files. If you can’t find the letter, take a screenshot.",
+    "corr-no-guardada": "It couldn’t be saved. Take a screenshot of the letter so you don’t lose it.",
+    "corr-frase-vacia": "Write the line first.",
+    "corr-frase-llego": "Your line is now in the cave.",
+    "corr-frase-no-llego": "The line didn’t reach the cave. Try again in a little while.",
+    "corr-confirmar": "Do you want to start another correspondence? The current letter will be deleted from this device. Save it first if you want to keep it.",
+    "hoja-llego": "This letter arrived on",
+    "hoja-titulo": "Your letter from",
+    "hoja-archivo": "letter-from-",
     "saltar": "Skip to content",
     "menu-abrir": "Menu",
     "nav-universo": "Gael Universe",
@@ -2247,6 +2597,7 @@ const traducciones = {
     "robot": "Literary Robot",
     "contacto": "Contact",
     "accesibilidad": "Accessibility",
+    "privacidad": "Privacy",
     "compartir": "Share this page",
     "derechos": "All rights reserved.",
     "ai-h1": "Introspective Adventures",
@@ -2299,11 +2650,11 @@ const traducciones = {
     "corr-sello-actoIII": "Act III",
     "corr-sello-talisman": "Talisman",
     "corr-estado0-a": "This isn’t a test. There are no right answers.",
-    "corr-estado0-b": "It’s an introspective experience in 3 acts, inspired by Gael’s philosophy and lessons.",
+    "corr-estado0-b": "It’s an introspective experience in three acts, inspired by Gael’s philosophy and lessons.",
     "corr-estado0-btn": "I accept the correspondence",
     "corr-estado0-sub": "It will take you 15-20 minutes. Take your time.",
-    "corr-acto1-h3": "Act I — Write to yourself from 3 years from now",
-    "corr-acto1-intro": "Don’t write as who you are today. Write as who already achieved what you wish for today. Close your eyes. It’s 3 years later. You’re well. You’re at peace. Look at yourself.",
+    "corr-acto1-h3": "Act I — Write to yourself from three years from now",
+    "corr-acto1-intro": "Don’t write as who you are today. Write as who already achieved what you wish for today. Close your eyes. It’s three years later. You’re well. You’re at peace. Look at yourself.",
     "corr-chip-0": "Hi, I’m...",
     "corr-chip-1": "To thank you...",
     "corr-chip-2": "I’m proud...",
@@ -2313,12 +2664,6 @@ const traducciones = {
     "corr-caracteres": "characters",
     "corr-toma-tu-tiempo-corto": "Take your time",
     "corr-frase-label": "A line from your letter you’d like to share (anonymous)",
-    "corr-email-checkbox": "I want this letter to come back to me by email in 3 years",
-    "corr-email-nota": "We’ll only use your email for this. Kept safely in the correspondence’s cave.",
-    "corr-enviar-btn": "Send my letter to the future",
-    "corr-sin-email": "Without your email, the letter will stay in the cave and won’t be able to come back to you in 3 years.",
-    "corr-sin-email-poner": "Write my email",
-    "corr-sin-email-seguir": "Continue without email",
     "corr-acto2-h3": "Act II — What you can’t take with you",
     "corr-acto2-intro": "If you’re going to that future you just described, what can’t you take with you?",
     "corr-equipaje-nota": "Everything you let go of stays behind, in the cave",
@@ -2338,13 +2683,28 @@ const traducciones = {
     "corr-tal-mini_candil-nombre": "Mini oil lamp",
     "corr-tal-mini_candil-desc": "that doesn’t go out in the wind",
     "corr-sellar-btn": "Seal the correspondence",
-    "corr-final-h3": "Your correspondence has been kept safe in the cave",
-    "corr-final-num": "Correspondence No.",
-    "corr-final-viajara": "Will travel 3 years",
     "corr-muro-titulo": "Lines that have returned from other travelers",
     "corr-muro-vacio": "No one has shared a line yet. Yours could be the first to return.",
     "corr-reiniciar-btn": "Start another correspondence",
     "corr-final-cierre": "Maybe the cave was never in the mountain. Maybe it was always waiting inside you.",
+    "corr-solo-tuya": "What you write never leaves this device. Only you read it.",
+    "corr-enviar-btn": "Put the letter in its envelope",
+    "corr-final-viaja": "Your letter is crossing three years",
+    "corr-abrir": "Open the envelope",
+    "hoja-de-luna": "The moon that night",
+    "hoja-acompana": "What goes with you",
+    "hoja-atras": "What you left behind",
+    "corr-guardar": "Save my letter",
+    "corr-enviarmela": "Send it to myself",
+    "corr-solo-tu": "You are the only one who has this letter. It hasn’t been sent anywhere, so save it before you go.",
+    "corr-dejar-frase": "Share my line",
+    "aviso-pozo": "Anyone will be able to read what you write, without your name. Don’t include anything that could identify you or anyone else.",
+    "ayuda-1": "If you feel you can’t go on, don’t stay alone with it. Talk to someone you trust. In the United States,",
+    "ayuda-numero": "988",
+    "ayuda-2": "listens for free, at any hour. In other countries,",
+    "ayuda-3": "find a helpline",
+    "aviso-frase": "Only this line will leave your letter. Anyone will be able to read it. It will be signed with your talisman and the year, without your name. Don’t include anything that could identify you or anyone else.",
+    "mas-privacidad": "More in Privacy",
     "a-principal": "Main",
     "a-menu": "Menu",
     "a-idioma": "Language",
@@ -2391,17 +2751,19 @@ const traducciones = {
     "corr-dejar3": "E por último, soltei...",
     "corr-talisman-pista": "Me lembra que...",
     "corr-mal-carta": "Tome seu tempo, escreva um pouco mais a partir do seu futuro. Pelo menos algumas linhas.",
-    "corr-mal-email": "Confira seu email, parece que há um erro.",
-    "corr-falta-email": "Escreva seu email, ou desmarque a caixa se preferir não recebê-lo.",
     "corr-mal-equipaje": "Nomeie ao menos uma coisa que você deixa para trás para viajar leve.",
     "corr-mal-talisman": "Escolha um talismã para te acompanhar.",
-    "corr-resumen-carta": "Sua carta de",
-    "corr-resumen-equipaje": "Você deixou para trás:",
-    "corr-resumen-talisman": "Talismã:",
-    "corr-confirmar": "Você quer começar uma nova correspondência? Sua carta atual continuará salva localmente até que você a sobrescreva.",
-    "corr-status-guardada": "carta guardada na gruta coletiva · vai voltar em 3 anos",
-    "corr-status-no-guardada": "carta guardada no seu dispositivo · não conseguimos confirmar que chegou à gruta coletiva",
-    "corr-status-sin-email": "Carta guardada na gruta coletiva. Sem o seu email, não poderá voltar para você.",
+    "corr-final-h3": "Sua carta voltou em um envelope diferente",
+    "corr-guardada": "Sua carta está nos seus downloads.",
+    "corr-guardada-app": "Este aplicativo às vezes não deixa guardar arquivos. Se não encontrar a carta, faça uma captura de tela.",
+    "corr-no-guardada": "Não foi possível guardar. Faça uma captura de tela da carta para não perdê-la.",
+    "corr-frase-vacia": "Escreva primeiro a frase.",
+    "corr-frase-llego": "Sua frase já está na gruta.",
+    "corr-frase-no-llego": "A frase não chegou à gruta. Tente de novo daqui a pouco.",
+    "corr-confirmar": "Quer começar outra correspondência? A carta de agora será apagada deste aparelho. Guarde-a antes se quiser conservá-la.",
+    "hoja-llego": "Esta carta chegou em",
+    "hoja-titulo": "Sua carta de",
+    "hoja-archivo": "carta-de-",
     "saltar": "Pular para o conteúdo",
     "menu-abrir": "Menu",
     "nav-universo": "Universo Gael",
@@ -2409,6 +2771,7 @@ const traducciones = {
     "robot": "Robot Literario",
     "contacto": "Contato",
     "accesibilidad": "Acessibilidade",
+    "privacidad": "Privacidade",
     "compartir": "Compartilhar esta página",
     "derechos": "Todos os direitos reservados.",
     "ai-h1": "Aventuras Introspectivas",
@@ -2461,11 +2824,11 @@ const traducciones = {
     "corr-sello-actoIII": "Ato III",
     "corr-sello-talisman": "Talismã",
     "corr-estado0-a": "Este não é um teste. Não há respostas certas.",
-    "corr-estado0-b": "É uma experiência introspectiva em 3 atos, inspirada na filosofia e nos aprendizados de Gael.",
+    "corr-estado0-b": "É uma experiência introspectiva em três atos, inspirada na filosofia e nos aprendizados de Gael.",
     "corr-estado0-btn": "Aceito a correspondência",
     "corr-estado0-sub": "Vai levar de 15 a 20 minutos. Tome seu tempo.",
-    "corr-acto1-h3": "Ato I — Escreva-se de dentro de 3 anos",
-    "corr-acto1-intro": "Não escreva a partir de quem você é hoje. Escreva a partir de quem já conquistou o que hoje deseja. Feche os olhos. São 3 anos depois. Você está bem. Você está em paz. Olhe para si.",
+    "corr-acto1-h3": "Ato I — Escreva-se de dentro de três anos",
+    "corr-acto1-intro": "Não escreva a partir de quem você é hoje. Escreva a partir de quem já conquistou o que hoje deseja. Feche os olhos. São três anos depois. Você está bem. Você está em paz. Olhe para si.",
     "corr-chip-0": "Olá, sou...",
     "corr-chip-1": "Para te agradecer...",
     "corr-chip-2": "Estou orgulhoso...",
@@ -2475,12 +2838,6 @@ const traducciones = {
     "corr-caracteres": "caracteres",
     "corr-toma-tu-tiempo-corto": "Tome seu tempo",
     "corr-frase-label": "Uma frase da sua carta que queira compartilhar (anônima)",
-    "corr-email-checkbox": "Quero que esta carta volte para mim por email dentro de 3 anos",
-    "corr-email-nota": "Usaremos seu email só para isso. Guardado com segurança na gruta da correspondência.",
-    "corr-enviar-btn": "Enviar minha carta para o futuro",
-    "corr-sin-email": "Sem o seu email, a carta vai ficar na gruta e não poderá voltar para você dentro de 3 anos.",
-    "corr-sin-email-poner": "Escrever meu email",
-    "corr-sin-email-seguir": "Seguir sem email",
     "corr-acto2-h3": "Ato II — O que você não pode levar",
     "corr-acto2-intro": "Se você vai para esse futuro que acabou de descrever, o que você não pode levar consigo?",
     "corr-equipaje-nota": "Cada coisa que você solta fica para trás, na gruta",
@@ -2500,13 +2857,28 @@ const traducciones = {
     "corr-tal-mini_candil-nombre": "Mini lamparina",
     "corr-tal-mini_candil-desc": "que não se apaga com o vento",
     "corr-sellar-btn": "Selar a correspondência",
-    "corr-final-h3": "Sua correspondência ficou guardada na gruta",
-    "corr-final-num": "Correspondência nº",
-    "corr-final-viajara": "Viajará 3 anos",
     "corr-muro-titulo": "Frases que voltaram de outros viajantes",
     "corr-muro-vacio": "Ainda ninguém compartilhou uma frase. A sua pode ser a primeira a voltar.",
     "corr-reiniciar-btn": "Começar outra correspondência",
     "corr-final-cierre": "Talvez a gruta nunca tenha estado na montanha. Talvez sempre estivesse esperando dentro de você.",
+    "corr-solo-tuya": "O que você escrever não sai deste aparelho. Só você lê.",
+    "corr-enviar-btn": "Colocar a carta no envelope",
+    "corr-final-viaja": "Sua carta atravessa três anos",
+    "corr-abrir": "Abrir o envelope",
+    "hoja-de-luna": "A lua dessa noite",
+    "hoja-acompana": "O que te acompanha",
+    "hoja-atras": "O que você deixou para trás",
+    "corr-guardar": "Guardar minha carta",
+    "corr-enviarmela": "Enviar para mim",
+    "corr-solo-tu": "Só você tem esta carta. Ela não foi enviada a lugar nenhum, então guarde-a antes de ir embora.",
+    "corr-dejar-frase": "Compartilhar minha frase",
+    "aviso-pozo": "Qualquer pessoa poderá ler o que você escrever, sem o seu nome. Não coloque nada que permita reconhecer você ou outra pessoa.",
+    "ayuda-1": "Se você sente que não aguenta mais, não fique a sós com isso. Fale com alguém de confiança. No Brasil, o",
+    "ayuda-numero": "188",
+    "ayuda-2": "escuta você de graça, a qualquer hora. Em outros países,",
+    "ayuda-3": "procure uma linha de ajuda",
+    "aviso-frase": "Da sua carta só sairá esta frase. Qualquer pessoa poderá ler. Ela irá assinada com o seu talismã e o ano, sem o seu nome. Não coloque nada que permita reconhecer você ou outra pessoa.",
+    "mas-privacidad": "Mais em Privacidade",
     "a-principal": "Principal",
     "a-menu": "Menu",
     "a-idioma": "Idioma",
@@ -2592,7 +2964,8 @@ const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
 const pieza = id => document.getElementById(id);
 
 // ===== La base de datos =====
-// Se lee con un permiso de solo lectura. Lo que deja la gente entra por un servicio aparte, el Worker.
+// Se lee con un permiso de solo lectura. Lo que deja la gente, en el pozo o como frase, entra por un servicio aparte, el Worker.
+// Las cartas no pasan por aquí.
 const TURSO_URL = 'https://gael-web-arrudavanderley.aws-sa-east-1.turso.io/v2/pipeline';
 const TURSO_TOKEN = 'eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicm8iLCJpYXQiOjE3OTM5OTk1NzksImlkIjoiMDFhMWE4NjEtMjQwMS03YmU5LTk4YjAtNjBiZWM0YzQxZmY1Iiwia2lkIjoicURJaGN1eWJ0ZC1YUFdmak5seVhiSzJ3Z0tuVUluQjY1TVprZ2Y2enZ3RSIsInJpZCI6IjI1MjM2NjliLWMwNjUtNDU2Yi05Yjk0LWRlNGJiZjUzYjI1MSJ9.fkKvbw-1Sd1nuPp9QcGZLIbeg200s5nGnMxcUbmnc4qLw3hC3r6UVB5W3pkn_TXp8ZwzQbDg5biisola55NzCg';
 const WORKER_URL = 'https://gael-worker.arrudapedagogosocial.workers.dev';
@@ -2615,6 +2988,15 @@ async function mandar(ruta, datos) { // devuelve si ha llegado de verdad
   } catch (e) { return false; }
 }
 const preguntar = pregunta => window.confirm(pregunta);
+function bajar(archivo) {
+  const direccion = URL.createObjectURL(archivo), enlace = document.createElement('a');
+  enlace.href = direccion;
+  enlace.download = archivo.name;
+  document.body.append(enlace);
+  enlace.click();
+  enlace.remove();
+  setTimeout(() => URL.revokeObjectURL(direccion), 60000);
+}
 
 // ===== Para mover las cosas =====
 const suave = k => k * k * (3 - 2 * k);
@@ -3743,13 +4125,16 @@ lista.addEventListener('scroll', () => { if (pintadas < ofrendas.length && lista
 cargarOfrendas();
 
 // ===== La Correspondencia =====
-// Lo que se escribe queda en este dispositivo, por si se vuelve más tarde. Al sellar, viaja a la gruta colectiva.
-const gruta = pieza('correspondencia');
+// La carta no sale de este aparato: se escribe, se sella y vuelve en el momento, en una hoja que se puede guardar.
+// Lo único que se envía, y solo si alguien quiere, es una frase para la gruta. Está al final, en «La frase».
 const carta = pieza('carta');
 let correspondencia = {};
 try { correspondencia = JSON.parse(guardado('gael-correspondencia') || '{}') || {}; } catch (e) {}
-let cartaLlego = null; // null: todavía no se ha sellado
 const guardarCarta = () => guardar('gael-correspondencia', JSON.stringify(correspondencia));
+if (correspondencia.email || correspondencia.wantsEmail || correspondencia.frase) { // de cuando la carta se enviaba
+  ['email', 'wantsEmail', 'frase'].forEach(dato => delete correspondencia[dato]);
+  guardarCarta();
+}
 const dentroDeTres = () => new Date().getFullYear() + 3;
 
 function marcarSellos(activo) {
@@ -3768,23 +4153,15 @@ function avisar(n, clave) { // debajo del botón de cada acto
   if (clave) poner(aviso, clave); else { delete aviso.dataset.i18n; aviso.textContent = ''; }
 }
 const contarLetras = () => { pieza('carta-cuenta').textContent = carta.value.length; };
-const sinEmail = pieza('sin-email');
-const preguntarPorEmail = si => { sinEmail.hidden = !si; pieza('enviar-carta').hidden = si; };
-const pedirEmail = () => { pieza('email-caja').hidden = !pieza('quiere-email').checked; preguntarPorEmail(false); };
 
 pieza('aceptar').addEventListener('click', () => {
   if (correspondencia.carta) carta.value = correspondencia.carta;
-  if (correspondencia.frase) pieza('frase').value = correspondencia.frase;
-  if (correspondencia.email) pieza('email').value = correspondencia.email;
-  if (correspondencia.wantsEmail) pieza('quiere-email').checked = true;
-  pedirEmail();
   contarLetras();
   acto(1);
 });
 
 // Acto I: la carta
 carta.addEventListener('input', contarLetras);
-pieza('quiere-email').addEventListener('change', pedirEmail);
 pieza('inicios').addEventListener('click', e => { // frases para empezar
   const boton = e.target.closest('button');
   if (!boton) return;
@@ -3796,34 +4173,14 @@ pieza('inicios').addEventListener('click', e => { // frases para empezar
 });
 pieza('acto-1').addEventListener('submit', e => {
   e.preventDefault();
-  const escrita = carta.value.trim(), email = pieza('email').value.trim(), quiere = pieza('quiere-email').checked;
-  if (escrita.length < 30) { avisar(1, 'corr-mal-carta'); carta.focus(); return; }
-  if (quiere && !email) { avisar(1, 'corr-falta-email'); pieza('email').focus(); return; }
-  if (quiere && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { avisar(1, 'corr-mal-email'); pieza('email').focus(); return; }
+  if (carta.value.trim().length < 30) { avisar(1, 'corr-mal-carta'); carta.focus(); return; }
   avisar(1);
-  if (quiere) { guardarActo1(); return; }
-  preguntarPorEmail(true); // sin email la carta no puede volver: se dice antes de seguir
-  sinEmail.firstElementChild.focus({ preventScroll: true });
-  sinEmail.scrollIntoView({ behavior: sinMovimiento.matches ? 'auto' : 'smooth', block: 'nearest' });
-});
-pieza('poner-email').addEventListener('click', () => {
-  pieza('quiere-email').checked = true;
-  pedirEmail();
-  pieza('email').focus();
-});
-pieza('seguir-sin-email').addEventListener('click', () => {
-  if (carta.value.trim().length < 30) { preguntarPorEmail(false); avisar(1, 'corr-mal-carta'); carta.focus(); return; }
-  guardarActo1();
-});
-function guardarActo1() {
-  const quiere = pieza('quiere-email').checked;
-  Object.assign(correspondencia, { carta: carta.value.trim(), frase: pieza('frase').value.trim(), email: quiere ? pieza('email').value.trim() : '', wantsEmail: quiere, createdAt: new Date().toISOString() });
+  Object.assign(correspondencia, { carta: carta.value.trim(), createdAt: new Date().toISOString() });
   guardarCarta();
-  preguntarPorEmail(false);
   (correspondencia.equipaje || []).forEach((t, i) => { pieza('dejar-' + (i + 1)).value = t || ''; });
   acto(2);
   soltarPiedras();
-}
+});
 
 // Acto II: el equipaje. Al escribir, la piedra cae y se queda en el suelo de la gruta
 const huecos = [1, 2, 3].map(i => pieza('dejar-' + i));
@@ -3851,92 +4208,405 @@ pieza('acto-2').addEventListener('submit', e => {
   acto(3);
 });
 
-// Acto III: el talismán
+// Acto III: el talismán. Al sellar, la carta sale de viaje
 const talismanes = [...pieza('talismanes').querySelectorAll('input')];
 talismanes.forEach(t => { t.checked = t.value === correspondencia.talismanTipo; });
 pieza('talismanes').addEventListener('change', e => { correspondencia.talismanTipo = e.target.value; guardarCarta(); avisar(3); });
-pieza('acto-3').addEventListener('submit', async e => {
+pieza('acto-3').addEventListener('submit', e => {
   e.preventDefault();
-  const boton = pieza('sellar');
-  if (boton.disabled) return;
   const elegido = talismanes.find(t => t.checked);
   if (!elegido) { avisar(3, 'corr-mal-talisman'); talismanes[0].focus(); return; }
   avisar(3);
-  const recuerda = pieza('talisman-texto').value.trim();
-  Object.assign(correspondencia, { talismanTexto: recuerda, talismanTipo: elegido.value });
+  Object.assign(correspondencia, { talismanTexto: pieza('talisman-texto').value.trim(), talismanTipo: elegido.value });
   guardarCarta();
-  boton.disabled = true;
-  cartaLlego = await mandar('/api/carta', {
-    carta_completa: correspondencia.carta || '',
-    frase_destacada: correspondencia.frase || null,
-    email_futuro: correspondencia.wantsEmail ? correspondencia.email : null,
-    quiere_email: correspondencia.wantsEmail ? 1 : 0,
-    equipaje: JSON.stringify(correspondencia.equipaje || null),
-    talisman_tipo: elegido.value,
-    talisman_texto: recuerda || null,
-    fecha_devolucion: new Date(Date.now() + 3 * 365.25 * 24 * 60 * 60 * 1000).toISOString()
-  });
-  boton.disabled = false;
-  contarCorrespondencia();
-  const numero = pieza('carta-numero');
-  numero.parentElement.hidden = true; // hasta que se sepa
+  llegada = new Date();
+  contarHoja();
   acto(4);
-  try { numero.textContent = (await leerBase('SELECT COUNT(*) as c FROM cartas_futuro'))[0].c; numero.parentElement.hidden = false; }
-  catch (e) { numero.parentElement.hidden = true; } // si no se puede contar, la carta no lleva número
+  viajar();
+});
+
+// El viaje: la carta cruza tres años, uno por cada estrella del círculo, y vuelve en un sobre distinto
+const acercar = (cosa, sitio) => cosa.scrollIntoView({ behavior: sinMovimiento.matches ? 'auto' : 'smooth', block: sitio });
+const final = pieza('acto-4');
+const sobre = pieza('sobre');
+let llegada = null; // el día en que vuelve
+let viaje = 0;      // para que un viaje que se deja a medias no toque el siguiente
+function pasaUnAnio(n) {
+  pieza('anio-' + n).dataset.luz = 'si';
+  const cambia = () => { if (n === 3) sobre.dataset.cual = 'gruta'; };
+  if (sinMovimiento.matches || !sobre.animate) { cambia(); return; }
+  sobre.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: 210, easing: 'ease-in' }).onfinish = () => {
+    cambia();
+    sobre.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 270, easing: 'ease-out' });
+  };
+}
+async function viajar() {
+  const este = ++viaje;
+  final.dataset.paso = 'viaja';
+  sobre.dataset.cual = 'tuyo';
+  [1, 2, 3].forEach(n => { pieza('anio-' + n).dataset.luz = 'no'; });
+  poner(pieza('final-titulo'), 'corr-final-viaja');
+  pieza('abrir-sobre').hidden = true;
+  pieza('carta-abierta').hidden = true;
+  let anios = 0;
+  await espera(500);
+  await animar(4400, k => {
+    if (este !== viaje) return;
+    const vuelta = 0.35 * k + 0.65 * suave(k);
+    pieza('estrella').setAttribute('transform', `rotate(${(240 + 360 * vuelta).toFixed(1)} 150 150)`);
+    while (anios < 3 && vuelta >= (anios + 1) / 3 - 0.0005) pasaUnAnio(++anios);
+  });
+  await espera(560);
+  if (este !== viaje) return;
+  final.dataset.paso = 'llega';
+  poner(pieza('final-titulo'), 'corr-final-h3');
+  pieza('abrir-sobre').hidden = false;
+  acercar(pieza('abrir-sobre'), 'nearest'); // en un teléfono pequeño, el botón puede quedar fuera de la vista
+}
+pieza('abrir-sobre').addEventListener('click', async () => {
+  if (final.dataset.paso !== 'llega') return;
+  const este = viaje;
+  final.dataset.paso = 'abre';
+  acercar(sobre, 'center');
+  await espera(1500);
+  if (este !== viaje) return;
+  final.dataset.paso = 'abierta';
+  pieza('abrir-sobre').hidden = true;
+  pieza('carta-abierta').hidden = false;
+  llevar(pieza('carta-abierta'), pieza('hoja-dia'));
+  prepararArchivo();
   cargarMuro();
 });
 
-// El final: la carta gira tres años y vuelve
-function contarCorrespondencia() {
-  if (cartaLlego === null) return;
-  const nombre = correspondencia.talismanTipo ? texto('corr-tal-' + correspondencia.talismanTipo + '-nombre') : '—';
-  const c = correspondencia.carta || '';
-  const vuelve = cartaLlego && correspondencia.wantsEmail; // solo viaja y vuelve si llegó a la gruta y hay un email
-  pieza('carta-estado').textContent = texto(!cartaLlego ? 'corr-status-no-guardada' : vuelve ? 'corr-status-guardada' : 'corr-status-sin-email');
-  pieza('carta-viaja').hidden = !vuelve;
-  pieza('carta-vuelta').dataset.vuelve = vuelve ? 'si' : 'no';
-  pieza('resumen-desde').textContent = texto('corr-resumen-carta') + ' ' + dentroDeTres() + ':';
-  pieza('resumen-carta').textContent = '“' + c.slice(0, 500) + (c.length > 500 ? '...' : '') + '”';
-  pieza('resumen-equipaje').textContent = texto('corr-resumen-equipaje') + ' ' + ((correspondencia.equipaje || []).filter(Boolean).join(', ') || '—');
-  pieza('resumen-talisman').textContent = texto('corr-resumen-talisman') + ' ' + nombre + (correspondencia.talismanTexto ? ' — ' + correspondencia.talismanTexto : '');
-  if (correspondencia.talismanTipo) dibujar(pieza('talisman-final'), 't-' + correspondencia.talismanTipo);
+// Lo que lleva la hoja, en la página y en el archivo. Está fechada dentro de tres años
+function loDeLaHoja() {
+  const fecha = new Date(llegada);
+  fecha.setFullYear(fecha.getFullYear() + 3);
+  fecha.setHours(22, 0, 0, 0); // la luna, la de esa noche
+  const enLetras = d => new Intl.DateTimeFormat({ es: 'es-ES', en: 'en-US', pt: 'pt-BR' }[idioma], { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+  const tipo = correspondencia.talismanTipo;
+  return {
+    fecha, dia: enLetras(fecha), carta: correspondencia.carta || '', atras: (correspondencia.equipaje || []).filter(Boolean),
+    talisman: { tipo, nombre: texto('corr-tal-' + tipo + '-nombre') + ' ' + texto('corr-tal-' + tipo + '-desc'), texto: correspondencia.talismanTexto || '' },
+    rotulos: { luna: texto('hoja-de-luna'), talisman: texto('hoja-acompana'), atras: texto('hoja-atras'), cierre: texto('corr-final-cierre'), llego: texto('hoja-llego') + ' ' + enLetras(llegada) + '.' }
+  };
 }
-let frases = null;
+function contarHoja() {
+  if (!llegada) return;
+  const h = loDeLaHoja();
+  pieza('hoja-luna').innerHTML = dibujoDeLaLuna(h.fecha);
+  pieza('hoja-dia').textContent = h.dia;
+  pieza('hoja-carta').textContent = h.carta;
+  pieza('hoja-talisman').textContent = h.talisman.nombre;
+  pieza('hoja-recuerda').textContent = h.talisman.texto;
+  pieza('hoja-recuerda').hidden = !h.talisman.texto;
+  pieza('hoja-cosas').replaceChildren(...h.atras.map((t, i) => {
+    const e = document.createElement('li'), d = svg('svg', { viewBox: '0 0 52 46', 'aria-hidden': 'true' }), p = document.createElement('span');
+    d.append(svg('use', { href: '#dib-roca-' + (i + 1) }));
+    p.textContent = t;
+    e.append(d, p);
+    return e;
+  }));
+  dibujar(pieza('talisman-viaje'), 't-' + h.talisman.tipo);
+  dibujar(pieza('hoja-objeto'), 't-' + h.talisman.tipo);
+}
+
+// El archivo se prepara al abrir el sobre, para que esté listo al pulsar
+let archivo = null;
+let encargo = 0;
+async function prepararArchivo() {
+  const este = ++encargo;
+  let nuevo = null;
+  archivo = null;
+  try {
+    const titulo = texto('hoja-titulo') + ' ' + dentroDeTres(), nombre = texto('hoja-archivo') + dentroDeTres() + '.pdf';
+    nuevo = new File([await hacerPdf(await dibujarHojas(loDeLaHoja()), titulo, idioma)], nombre, { type: 'application/pdf' });
+  } catch (e) {}
+  if (este !== encargo) return;
+  archivo = nuevo;
+  // «Enviármela» solo sale donde el aparato sabe compartir archivos. Lo envía la aplicación que elija quien lee
+  pieza('enviarmela').hidden = !(archivo && navigator.canShare && navigator.canShare({ files: [archivo] }));
+}
+const dentroDeUnaApp = /Instagram|FBAN|FBAV|Barcelona|TikTok|musical_ly|Line\//.test(navigator.userAgent);
+pieza('guardar-carta').addEventListener('click', async () => {
+  if (!archivo) await prepararArchivo();
+  if (archivo) bajar(archivo);
+  poner(pieza('archivo-aviso'), !archivo ? 'corr-no-guardada' : dentroDeUnaApp ? 'corr-guardada-app' : 'corr-guardada');
+});
+pieza('enviarmela').addEventListener('click', async () => {
+  try { await navigator.share({ files: [archivo] }); } catch (e) {}
+});
+
+// ===== La frase =====
+// Lo único que se envía. El Worker espera también los campos de cuando se guardaba la carta entera: van vacíos o con un texto fijo.
+const SIN_CARTA = 'La carta se quedó en el aparato de quien la escribió. Aquí solo llega la frase que quiso compartir.';
+const frase = pieza('frase');
+const avisoFrase = pieza('frase-aviso');
+let frases = null; // las de la gruta. null: todavía no se han leído
+let mia = null;    // la que acaba de dejar quien visita la página
+frase.addEventListener('input', () => { pieza('frase-cuenta').textContent = frase.value.length; });
+pieza('dejar-frase').addEventListener('submit', async e => {
+  e.preventDefault();
+  const boton = pieza('mandar-frase'), escrita = frase.value.trim().replace(/\s+/g, ' ');
+  if (boton.disabled) return;
+  if (!escrita) { poner(avisoFrase, 'corr-frase-vacia'); frase.focus(); return; }
+  boton.disabled = true;
+  const nueva = { frase_destacada: escrita, talisman_tipo: correspondencia.talismanTipo, created_at: new Date().toISOString() };
+  const llego = await mandar('/api/carta', {
+    carta_completa: SIN_CARTA,
+    frase_destacada: escrita,
+    email_futuro: null,
+    quiere_email: 0,
+    equipaje: '[]',
+    talisman_tipo: nueva.talisman_tipo,
+    talisman_texto: null,
+    fecha_devolucion: loDeLaHoja().fecha.toISOString()
+  });
+  boton.disabled = false;
+  poner(avisoFrase, llego ? 'corr-frase-llego' : 'corr-frase-no-llego');
+  if (!llego) return;
+  mia = nueva;
+  pieza('frase-campos').hidden = true;
+  avisoFrase.focus({ preventScroll: true }); // el botón ya no está: el foco espera en el aviso
+  pintarMuro();
+});
 function pintarMuro() {
-  if (!frases) return;
-  pieza('muro').replaceChildren(...frases.map(f => {
+  const todas = [...(frases || [])];
+  if (mia && !todas.some(f => f.frase_destacada === mia.frase_destacada)) todas.unshift(mia); // la propia se ve siempre
+  if (!frases && !mia) return;
+  pieza('muro').replaceChildren(...todas.map(f => {
     const e = document.createElement('li'), cita = document.createElement('q'), de = document.createElement('span');
     cita.textContent = f.frase_destacada;
     de.textContent = (texto('corr-tal-' + f.talisman_tipo + '-nombre') || f.talisman_tipo || '') + ' · ' + new Date(f.created_at).getFullYear();
     e.append(cita, de);
     return e;
   }));
-  pieza('muro-vacio').hidden = frases.length > 0;
+  pieza('muro-vacio').hidden = todas.length > 0;
 }
 async function cargarMuro() {
   try { frases = await leerBase('SELECT frase_destacada, talisman_tipo, created_at FROM muro_correspondencia ORDER BY created_at DESC LIMIT 12'); }
   catch (e) { return; }
   pintarMuro();
 }
+
 pieza('otra-carta').addEventListener('click', () => {
   if (!preguntar(texto('corr-confirmar'))) return;
-  correspondencia = {}; // la anterior sigue en el dispositivo hasta que se escriba otra
-  cartaLlego = null;
+  correspondencia = {}; // la carta se borra también de este aparato
+  guardarCarta();
+  viaje++;
+  encargo++;
+  archivo = llegada = mia = null;
   [1, 2, 3].forEach(i => { pieza('acto-' + i).reset(); avisar(i); });
-  pedirEmail();
+  pieza('dejar-frase').reset();
+  pieza('frase-campos').hidden = false;
+  pieza('frase-cuenta').textContent = 0;
+  [avisoFrase, pieza('archivo-aviso')].forEach(e => { delete e.dataset.i18n; e.textContent = ''; });
   contarLetras();
   soltarPiedras();
   acto(0);
 });
 marcarSellos(correspondencia.carta ? 1 : 0);
 
+// ===== La hoja de la carta =====
+// Se dibuja aquí, en el navegador de quien escribe, y se guarda como PDF. No sale del aparato.
+// Las medidas van en puntos: 420 x 595 es una cuartilla (A5).
+const HOJA = { ancho: 420, alto: 595, margen: 42, nitidez: 4 };
+const TINTA = '#2A1B45', MORADO = '#4B2F87', PAPEL = '#FCF5E7';
+const LETRA = '"EB Garamond", Georgia, serif', TITULO = 'Belleza, Optima, sans-serif';
+
+// La luna de una fecha. giro: 0, nueva; un cuarto, creciente; medio, llena; tres cuartos, menguante.
+// Es la fórmula corta de Jean Meeus (Astronomical Algorithms, capítulo 48).
+function giroDeLaLuna(fecha) {
+  const d = (fecha - Date.UTC(2000, 0, 1, 12)) / 86400000, sen = g => Math.sin(g * Math.PI / 180);
+  const D = 297.8502 + 12.19074912 * d, M = 357.5291 + 0.98560028 * d, N = 134.9634 + 13.06499295 * d;
+  const g = D + 6.289 * sen(N) - 2.1 * sen(M) + 1.274 * sen(2 * D - N) + 0.658 * sen(2 * D) + 0.214 * sen(2 * N) + 0.11 * sen(D);
+  return ((g / 360) % 1 + 1) % 1;
+}
+// En el sur la luna se ve al revés. Se sabe por la zona horaria del aparato
+const enElSur = () => { try { return /^(Australia|Antarctica)\/|\/(Argentina\/.+|Buenos_Aires|Cordoba|Mendoza|Asuncion|Montevideo|Santiago|Punta_Arenas|Coyhaique|Easter|La_Paz|Lima|Guayaquil|Araguaina|Bahia|Belem|Campo_Grande|Cuiaba|Eirunepe|Fortaleza|Maceio|Manaus|Noronha|Porto_Velho|Recife|Rio_Branco|Santarem|Sao_Paulo|Luanda|Maputo|Johannesburg|Auckland)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) { return false; } };
+function dibujoDeLaLuna(fecha) { // en una caja de 100 x 100
+  const giro = giroDeLaLuna(fecha), c = Math.cos(2 * Math.PI * giro), r = 30;
+  const luz = `M50 ${50 - r}A${r} ${r} 0 0 1 50 ${50 + r}A${(Math.abs(c) * r).toFixed(2)} ${r} 0 0 ${c > 0 ? 0 : 1} 50 ${50 - r}Z`;
+  const vuelta = (giro > 0.5) !== enElSur() ? 'transform="matrix(-1 0 0 1 100 0)"' : '';
+  const brillo = (0.25 + 0.75 * (1 - c) / 2).toFixed(2);
+  return `<defs><radialGradient id="hoja-halo"><stop offset=".45" stop-color="#FFE9BE" stop-opacity=".5"></stop><stop offset="1" stop-color="#FFE9BE" stop-opacity="0"></stop></radialGradient><clipPath id="hoja-luz"><path d="${luz}" ${vuelta}></path></clipPath></defs>`
+    + `<circle cx="50" cy="50" r="50" fill="url(#hoja-halo)" opacity="${brillo}"></circle><circle cx="50" cy="50" r="${r}" fill="#574489"></circle>`
+    + `<g clip-path="url(#hoja-luz)"><circle cx="50" cy="50" r="${r}" fill="#FDF2D8"></circle><circle cx="41" cy="41" r="6.5" fill="#EBDAB4"></circle><circle cx="58" cy="57" r="4.6" fill="#EBDAB4"></circle><circle cx="55" cy="36" r="3" fill="#EBDAB4"></circle><circle cx="40" cy="62" r="3.4" fill="#EBDAB4"></circle></g>`;
+}
+// Un dibujo hecho con trazos, convertido en imagen para poder pintarlo en la hoja
+function comoImagen(dibujo, caja, ancho, alto) {
+  return new Promise((listo, falla) => {
+    const i = new Image(), k = HOJA.nitidez;
+    i.onload = () => listo(i);
+    i.onerror = falla;
+    i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${caja}" width="${ancho * k}" height="${alto * k}">${dibujo}</svg>`);
+  });
+}
+const trazosDe = nombre => pieza('dib-' + nombre).innerHTML;
+
+// Parte un texto en renglones que caben en un ancho
+function renglones(c, texto, ancho) {
+  const salida = [];
+  texto.split(/\r?\n/).forEach(parrafo => {
+    let renglon = '';
+    parrafo.trim().split(/\s+/).forEach(palabra => {
+      while (c.measureText(palabra).width > ancho) { // una palabra más larga que la hoja
+        let n = palabra.length;
+        while (n > 1 && c.measureText(palabra.slice(0, n)).width > ancho) n--;
+        if (renglon) { salida.push(renglon); renglon = ''; }
+        salida.push(palabra.slice(0, n));
+        palabra = palabra.slice(n);
+      }
+      const junto = renglon ? renglon + ' ' + palabra : palabra;
+      if (c.measureText(junto).width > ancho) { salida.push(renglon); renglon = palabra; } else renglon = junto;
+    });
+    salida.push(renglon);
+  });
+  return salida;
+}
+
+// Dibuja la carta y su reverso. Devuelve, de cada hoja, el lienzo y lo que lleva escrito.
+async function dibujarHojas({ fecha, dia, carta, atras, talisman, rotulos }) {
+  const { ancho, alto, margen: m, nitidez: k } = HOJA, cabe = ancho - 2 * m, centro = ancho / 2, hojas = [];
+  await Promise.all([`13px ${LETRA}`, `15px ${TITULO}`].map(l => document.fonts.load(l).catch(() => {})));
+  const [cielo, franja, luna, orbita, objeto, lacre, ...piedras] = await Promise.all([
+    comoImagen(trazosDe('hoja'), '0 0 420 230', 420, 230), comoImagen(trazosDe('franja'), '0 0 420 60', 420, 60), comoImagen(dibujoDeLaLuna(fecha), '0 0 100 100', 50, 50),
+    comoImagen(trazosDe('orbita'), '0 0 200 200', 176, 176), comoImagen(trazosDe('t-' + talisman.tipo), '0 0 100 100', 86, 86), comoImagen(trazosDe('lacre'), '0 0 100 100', 66, 66),
+    ...[1, 2, 3].map(i => comoImagen(trazosDe('roca-' + i), '0 0 52 46', 18, 16))
+  ]);
+  let c, y, escrito;
+  const hojaNueva = seguida => {
+    const lienzo = document.createElement('canvas');
+    lienzo.width = ancho * k;
+    lienzo.height = alto * k;
+    c = lienzo.getContext('2d');
+    c.scale(k, k);
+    c.fillStyle = PAPEL;
+    c.fillRect(0, 0, ancho, alto);
+    escrito = [];
+    hojas.push({ lienzo, escrito });
+    if (seguida) { c.drawImage(franja, 0, 0, 420, 60); y = 92; }
+  };
+  const escribir = (texto, x, base, cuerpo, letra, color, lado) => {
+    c.font = `${cuerpo}px ${letra}`;
+    c.fillStyle = color;
+    const largo = c.measureText(texto).width, desde = lado === 'derecha' ? x - largo : lado === 'centro' ? x - largo / 2 : x;
+    c.fillText(texto, desde, base);
+    escrito.push({ texto, x: desde, y: base, cuerpo, largo });
+  };
+  const partir = (texto, cuerpo, letra, sitio) => { c.font = `${cuerpo}px ${letra}`; return renglones(c, texto, sitio); };
+
+  // La carta: el cielo, la luna de esa noche, la fecha y el texto
+  hojaNueva();
+  const sube = 46; // lo que se recorta del cielo por arriba
+  c.drawImage(cielo, 0, -sube, 420, 230);
+  c.drawImage(luna, 286, 61 - sube, 50, 50);
+  escribir(rotulos.luna, 311, 119 - sube, 9.5, LETRA, '#FFF1D2', 'centro');
+  escribir(dia, ancho - m, 218, 16, TITULO, MORADO, 'derecha');
+  y = 254;
+  partir(carta, 13.5, LETRA, cabe).forEach((r, i, todos) => {
+    const ultimo = y + 19.5 > alto - 44, sigue = todos[i + 1]; // el último renglón de la hoja no deja solo ni al primero ni al último de un párrafo
+    if (y > alto - 44 || ultimo && r && sigue && (!todos[i - 1] || !todos[i + 2])) {
+      hojaNueva(true);
+      escribir(String(hojas.length), ancho - m, 24, 13, TITULO, '#FFF3D6', 'derecha');
+      if (!r) return;
+    }
+    if (r) escribir(r, m, y, 13.5, LETRA, TINTA);
+    y += r ? 19.5 : 11;
+  });
+
+  // El reverso: el talismán, en su círculo de noche, y lo que dejó atrás
+  hojaNueva(true);
+  c.drawImage(orbita, centro - 88, 78, 176, 176);
+  const noche = c.createRadialGradient(centro, 152, 6, centro, 166, 60);
+  noche.addColorStop(0, '#5F43A6');
+  noche.addColorStop(1, '#291B5C');
+  c.fillStyle = noche;
+  c.beginPath();
+  c.arc(centro, 166, 60, 0, 7);
+  c.fill();
+  c.drawImage(objeto, centro - 43, 123, 86, 86);
+  const fin = () => { if (y > alto - 118) hojaNueva(true); };
+  y = 288;
+  escribir(rotulos.talisman, centro, y, 16, TITULO, MORADO, 'centro');
+  y += 21;
+  [talisman.nombre, talisman.texto].filter(Boolean).forEach(t => partir(t, 13.5, LETRA, 270).forEach(r => { fin(); escribir(r, centro, y, 13.5, LETRA, TINTA, 'centro'); y += 18; }));
+  y += 20;
+  fin();
+  escribir(rotulos.atras, centro, y, 16, TITULO, MORADO, 'centro');
+  y += 23;
+  const cosas = atras.map(t => partir(t, 13.5, LETRA, 250)); // las piedras van en columna, y la lista entera, centrada
+  const lado = centro - (28 + Math.max(0, ...cosas.flat().map(r => c.measureText(r).width))) / 2;
+  cosas.forEach((filas, i) => {
+    filas.forEach((r, j) => {
+      fin();
+      if (!j) c.drawImage(piedras[i], lado, y - 13, 18, 16);
+      escribir(r, lado + 28, y, 13.5, LETRA, TINTA);
+      y += 18;
+    });
+    y += 4;
+  });
+
+  // El pie: la despedida de la gruta, el día en que llegó y el lacre
+  const adios = partir(rotulos.cierre, 13, TITULO, cabe - 88);
+  adios.forEach((r, i) => escribir(r, m, alto - 67 + 17 * (i - adios.length + 1), 13, TITULO, MORADO));
+  escribir(rotulos.llego, m, alto - 47, 10, LETRA, '#5E4C80');
+  escribir('arrudavanderley.com', m, alto - 34, 10, LETRA, '#5E4C80');
+  c.drawImage(lacre, ancho - m - 63, alto - 100, 66, 66);
+  return hojas;
+}
+
+// Mete las hojas en un PDF. Cada una es una imagen, con su texto invisible encima para poder buscarlo, copiarlo o escucharlo.
+const RAROS = '€ ‚ƒ„…†‡ˆ‰Š‹Œ Ž  ‘’“”•–—˜™š›œ žŸ'; // los signos que van del 128 al 159 en la tabla de los PDF
+async function hacerPdf(hojas, titulo, lengua) {
+  const trozos = [], sitios = [], binario = new TextEncoder();
+  let largo = 0;
+  const poner = t => { const b = typeof t === 'string' ? binario.encode(t) : t; trozos.push(b); largo += b.length; };
+  const objeto = (n, t, datos) => {
+    sitios[n] = largo;
+    poner(`${n} 0 obj\n${t}\n`);
+    if (datos) { poner('stream\n'); poner(datos); poner('\nendstream\n'); }
+    poner('endobj\n');
+  };
+  const hex = t => [...t].map(l => {
+    const n = l.codePointAt(0), i = RAROS.indexOf(l);
+    return (n > 31 && n < 127 || n > 159 && n < 256 ? n : i >= 0 && l !== ' ' ? 128 + i : 32).toString(16).padStart(2, '0');
+  }).join('');
+  const regla = document.createElement('canvas').getContext('2d');
+  regla.font = '100px Helvetica, Arial, sans-serif';
+  poner('%PDF-1.4\n');
+  poner(new Uint8Array([37, 226, 227, 207, 211, 10]));
+  const paginas = hojas.map((_, i) => 5 + 3 * i);
+  objeto(1, `<</Type/Catalog/Pages 2 0 R/Lang(${lengua})/ViewerPreferences<</DisplayDocTitle true>>>>`);
+  objeto(2, `<</Type/Pages/Count ${hojas.length}/Kids[${paginas.map(p => p + ' 0 R').join(' ')}]>>`);
+  objeto(3, '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>');
+  objeto(4, `<</Title<FEFF${[...titulo].map(l => l.charCodeAt(0).toString(16).padStart(4, '0')).join('')}>/Creator(arrudavanderley.com)>>`);
+  for (let i = 0; i < hojas.length; i++) {
+    const { lienzo, escrito } = hojas[i], p = paginas[i];
+    const foto = new Uint8Array(await (await new Promise(listo => lienzo.toBlob(listo, 'image/jpeg', 0.9))).arrayBuffer());
+    const texto = escrito.map(r => {
+      const estira = regla.measureText(r.texto).width * r.cuerpo / 100;
+      return `BT 3 Tr /F ${r.cuerpo} Tf ${(estira ? 100 * r.largo / estira : 100).toFixed(1)} Tz ${r.x.toFixed(1)} ${(HOJA.alto - r.y).toFixed(1)} Td <${hex(r.texto)}> Tj ET\n`;
+    }).join('');
+    const dentro = binario.encode(`q ${HOJA.ancho} 0 0 ${HOJA.alto} 0 0 cm /I Do Q\n${texto}`);
+    objeto(p, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${HOJA.ancho} ${HOJA.alto}]/Resources<</XObject<</I ${p + 2} 0 R>>/Font<</F 3 0 R>>>>/Contents ${p + 1} 0 R>>`);
+    objeto(p + 1, `<</Length ${dentro.length}>>`, dentro);
+    objeto(p + 2, `<</Type/XObject/Subtype/Image/Width ${lienzo.width}/Height ${lienzo.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${foto.length}>>`, foto);
+  }
+  const indice = largo;
+  poner(`xref\n0 ${sitios.length}\n0000000000 65535 f \n${sitios.slice(1).map(s => String(s).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<</Size ${sitios.length}/Root 1 0 R/Info 4 0 R>>\nstartxref\n${indice}\n%%EOF\n`);
+  return new Blob(trozos, { type: 'application/pdf' });
+}
+
 // ===== Al cambiar de idioma =====
 function traducirAventuras() {
+  pieza('ayuda-numero').href = 'tel:' + texto('ayuda-numero'); // cada idioma lleva el teléfono de un país
   contarFigura();
   nombrarCosa();
   contarReflexion();
   decirEstado();
-  contarCorrespondencia();
+  contarHoja();
+  if (final.dataset.paso === 'abierta') prepararArchivo();
   pintarMuro();
   if (pintadas) pintarOfrendas();
   carta.placeholder = texto('corr-carta-pista').replace('[AÑO_FUTURO]', dentroDeTres());

@@ -485,6 +485,8 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   outline-offset: 2px;
   box-shadow: inset 0 0 0 2px #27377D, 0 0 0 9px rgba(255, 214, 142, .75);
 }
+.privacidad { margin: -2px 0 18px; font-size: 18px; line-height: 1.44; color: #33406F; }
+.privacidad a { display: inline-block; margin: -11px 0; padding: 11px 0; color: #27377D; white-space: nowrap; }
 
 /* ----- El botón y el aviso ----- */
 .envio { position: relative; min-height: 142px; }
@@ -803,6 +805,10 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
             <label for="cf-message" data-i18n="contact-label-message">Mensaje</label>
             <textarea id="cf-message" name="message" required></textarea>
           </div>
+          <p class="privacidad">
+            <span data-i18n="aviso-contacto">Soy Arruda Van der Ley y uso estos datos solo para contestarte. Puedes pedirme verlos, corregirlos o borrarlos.</span>
+            <a href="privacidad.html" data-i18n="mas-privacidad">Más en Privacidad</a>
+          </p>
           <div class="envio">
             <button class="boton" id="enviar" type="submit" data-i18n="contact-submit">Enviar mensaje</button>
             <p class="estado" id="estado" role="status"></p>
@@ -949,6 +955,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
           <li><a href="robot-literario.html" data-i18n="robot">Robot Literario</a></li>
           <li><a href="contacto.html" aria-current="page" data-i18n="contacto">Contacto</a></li>
           <li><a href="accesibilidad.html" data-i18n="accesibilidad">Accesibilidad</a></li>
+          <li><a href="privacidad.html" data-i18n="privacidad">Privacidad</a></li>
         </ul>
         <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
           <button type="button" data-idioma="es" aria-pressed="true" aria-label="Español">ES</button>
@@ -989,6 +996,7 @@ const traducciones = {
     "robot": "Literary Robot",
     "contacto": "Contact",
     "accesibilidad": "Accessibility",
+    "privacidad": "Privacy",
     "compartir": "Share this page",
     "derechos": "All rights reserved.",
     "contact-intro": "If Gael left something with you\u00a0— a question, a review, a thought you'd like to share\u00a0— this space is for you.",
@@ -1001,6 +1009,8 @@ const traducciones = {
     "contact-opt-other": "Other",
     "contact-label-message": "Message",
     "contact-submit": "Send message",
+    "aviso-contacto": "I am Arruda Van der Ley, and I use this data only to reply to you. You can ask me to see it, correct it, or delete it.",
+    "mas-privacidad": "More in Privacy",
     "a-principal": "Main",
     "a-menu": "Menu",
     "a-idioma": "Language",
@@ -1023,6 +1033,7 @@ const traducciones = {
     "robot": "Robot Literario",
     "contacto": "Contato",
     "accesibilidad": "Acessibilidade",
+    "privacidad": "Privacidade",
     "compartir": "Compartilhar esta página",
     "derechos": "Todos os direitos reservados.",
     "contact-intro": "Se Gael deixou algo em você —⁠uma pergunta, uma resenha, um pensamento que queira compartilhar⁠— este espaço é para você.",
@@ -1035,6 +1046,8 @@ const traducciones = {
     "contact-opt-other": "Outro",
     "contact-label-message": "Mensagem",
     "contact-submit": "Enviar mensagem",
+    "aviso-contacto": "Sou Arruda Van der Ley e uso estes dados só para responder a você. Você pode me pedir para vê-los, corrigi-los ou apagá-los.",
+    "mas-privacidad": "Mais em Privacidade",
     "a-principal": "Principal",
     "a-menu": "Menu",
     "a-idioma": "Idioma",

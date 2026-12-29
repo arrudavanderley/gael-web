@@ -24,10 +24,11 @@ Este repo contiene el código fuente de la web oficial. Es una web editorial, cl
 - **`gael.html`** — «Gael», en [/gael](https://arrudavanderley.com/gael). Sinopsis, primeras páginas, reseñas, compra y edición impresa.
 - **`gaelylosquesequedan.html`** — «Gael y los que se quedan», en [/gaelylosquesequedan](https://arrudavanderley.com/gaelylosquesequedan). Sinopsis, fragmento, compra y autor. Solo en español, como el libro.
 - **`universogael.html`** — Universo Gael. El viaje, los nueve temas de la obra con su mapa de estrellas, la mirada del autor, cuatro tarjetas que se amontonan y llevan a los dos libros, a Aventuras Introspectivas y a Robot Literario, y las tarjetas de compra.
-- **`aventurasintrospectivas.html`** — Aventuras Introspectivas. Una noche que baja y entra, con tres experiencias. En El Cielo Nocturno, la luna se llena y las estrellas dibujan una de 31 figuras, cada una con un fragmento de «Gael». En El Pozo de los Tocafondos se deja un objeto en un pozo que comparten todas las visitas. En La Correspondencia se escribe una carta desde dentro de tres años.
+- **`aventurasintrospectivas.html`** — Aventuras Introspectivas. Una noche que baja y entra, con tres experiencias. En El Cielo Nocturno, la luna se llena y las estrellas dibujan una de 31 figuras, cada una con un fragmento de «Gael». En El Pozo de los Tocafondos se deja un objeto en un pozo que comparten todas las visitas. En La Correspondencia se escribe una carta desde dentro de tres años, y vuelve en el momento en una hoja que se puede guardar.
 - **`accesibilidad.html`** — Declaración de accesibilidad. La luz de un faro se abre y se convierte en la página, y cada dibujo enseña lo que dice su apartado.
 - **`contacto.html`** — Formulario de contacto directo con el autor. Es una carta apoyada en la rama de un roble, a la hora en que se encienden las ventanas. Cuando el mensaje llega, un pájaro lo lleva al otro lado del mar y se enciende la ventana de la casa de la orilla.
 - **`robot-literario.html`** — Robot Literario. Herramienta en el navegador para revisar un texto. Es un taller, de noche: el texto es una tela que cuelga de un telar y lo que encuentra sale en hilos de seis colores. Señala palabras repetidas, frases largas, muletillas, frases que empiezan igual, ritmo y puntuación. Sin servidor y sin cookies. Solo en español.
+- **`privacidad.html`** — Privacidad. Qué guarda cada página, para qué y cómo pedir que se borre. Es una carta: se abre en el hueco de un roble y al final entra en su sobre.
 - **`404.html`** — Lo que sale cuando una dirección no existe. Un cruce de caminos con niebla, y un poste con los enlaces.
 
 Todas estas páginas, menos `404.html`, están incluidas en el `sitemap.xml`. Todas comparten el diseño de diciembre de 2026.
@@ -36,7 +37,7 @@ Todas estas páginas, menos `404.html`, están incluidas en el `sitemap.xml`. To
 
 - Contenido editorial completo y organizado por secciones
 - Soporte trilingüe ES / EN / PT con selector persistente, excepto `gaelylosquesequedan.html` y `robot-literario.html`, que son solo en español
-- En `index.html`, `gael.html`, `universogael.html`, `accesibilidad.html`, `contacto.html`, `aventurasintrospectivas.html` y `404.html` el español está escrito en la propia página, y el inglés y el portugués, en la lista `traducciones` del final. Cada texto se une con los suyos por su clave `data-i18n`
+- En `index.html`, `gael.html`, `universogael.html`, `accesibilidad.html`, `contacto.html`, `aventurasintrospectivas.html`, `privacidad.html` y `404.html` el español está escrito en la propia página, y el inglés y el portugués, en la lista `traducciones` del final. Cada texto se une con los suyos por su clave `data-i18n`
 - Accesibilidad cuidada. Navegación por teclado, enlace de salto al contenido, textos alternativos, contraste, respeto a `prefers-reduced-motion`, zoom del navegador y selector de idioma con `aria-pressed`
 - Pie de página con la marca de autor, año automático desde 2026 y línea de derechos reservados
 - Optimizada para SEO y para compartir. Meta tags, Open Graph, `sitemap.xml`, `robots.txt` y URL canónica
@@ -66,7 +67,10 @@ Los mensajes llegan por [Formspree](https://formspree.io), a la dirección que e
 - Las figuras del cielo están en la lista `figuras` del script. En cada una, `estrellas` dice dónde está cada estrella, en una caja de 100 x 100, y `trazos`, qué estrellas se unen. Debajo están el nombre, el fragmento y la reflexión en los tres idiomas.
 - Las cincuenta reflexiones del pozo están en `reflexiones`: diez cosas que se dejan por cinco formas.
 - Los objetos, las formas y los talismanes son dibujos SVG que están al principio del HTML, cada uno con su `id` (`dib-...`).
-- Lo que se deja en el pozo y las cartas se guardan fuera del repositorio. Si el servicio no responde, la página lo dice y sigue funcionando con lo que haya en el dispositivo.
+- Lo que se deja en el pozo y las frases de la gruta se guardan fuera del repositorio. Si el servicio no responde, la página lo dice y sigue funcionando con lo que haya en el dispositivo.
+- **Las cartas no se envían ni se guardan.** Se quedan en el navegador de quien las escribe. La hoja se dibuja en `dibujarHojas`, y `hacerPdf` la convierte en un archivo. Sus dibujos son `dib-hoja`, `dib-franja`, `dib-orbita`, `dib-lacre` y las tres `dib-roca-...`.
+- La luna de la hoja es la que habrá esa noche. La calcula `giroDeLaLuna` a partir de la fecha.
+- Al dejar una frase, el servicio recibe los mismos campos que cuando se guardaba la carta entera. Los de la carta van vacíos o con un texto fijo, `SIN_CARTA`.
 
 ### Robot Literario
 
@@ -78,7 +82,12 @@ Todo ocurre en el navegador: el texto no se envía ni se guarda.
 - Los signos pegados a una palabra no cuentan: «—dijo», «dijo» y «dijo—» son la misma.
 - En los flecos de la tela, cada frase es un hilo, y su largo es el número de palabras.
 
-### Las letras
+### Privacidad
+
+`privacidad.html` cuenta qué guarda cada página, para qué y cómo pedir que se borre. **Si un formulario cambia lo que pide o a quién se lo manda, hay que cambiar también esa página**, y el aviso corto que va junto al formulario:
+
+- En `contacto.html`, la clave `aviso-contacto`.
+- En `aventurasintrospectivas.html`, `aviso-pozo` y `aviso-frase`.
 
 Las letras (Belleza, EB Garamond y Cinzel) están en `assets/letras`. Así ninguna visita se las pide a otra empresa.
 
@@ -106,6 +115,7 @@ GitHub Pages enseña `404.html` cuando alguien abre una dirección que no existe
 ├── accesibilidad.html              # Accesibilidad
 ├── contacto.html                   # Contacto
 ├── robot-literario.html            # Herramienta literaria
+├── privacidad.html                 # Privacidad
 ├── 404.html                        # Lo que sale cuando una dirección no existe
 ├── assets/                         # Imágenes del sitio
 │   ├── portada-*.webp              # Portadas de los dos libros
@@ -133,6 +143,7 @@ GitHub Pages enseña `404.html` cuando alguien abre una dirección que no existe
 │   ├── taller*.webp               # El taller de Robot Literario, con el libro abierto
 │   ├── nudo.webp, cordon.webp, lazada.webp, varilla.webp, lino.webp # La tela y de dónde cuelga
 │   ├── carretes.webp               # Los seis carretes, con cuatro cantidades de hilo cada uno
+│   ├── hueco*.webp                 # El hueco del roble, en Privacidad
 │   ├── cruce*.webp                 # El cruce de caminos de 404.html
 │   ├── letras/                     # Las letras de la web, con su licencia
 │   ├── compartir-*.jpg             # Imágenes que salen al compartir cada libro, Universo Gael, Aventuras y Robot Literario

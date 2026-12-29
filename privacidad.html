@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B2627">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>Privacidad — Arruda Van der Ley</title>
+<link rel="canonical" href="https://arrudavanderley.com/privacidad.html">
+<meta name="description" content="Qué guarda la web de Arruda Van der Ley, para qué, y cómo pedir que se borre. Sin cookies y sin contadores.">
+<meta property="og:title" content="Privacidad — Arruda Van der Ley">
+<meta property="og:description" content="Qué guarda la web de Arruda Van der Ley, para qué, y cómo pedir que se borre. Sin cookies y sin contadores.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arrudavanderley.com/privacidad.html">
+<meta property="og:image" content="https://arrudavanderley.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El nombre Arruda Van der Ley, las portadas de sus dos novelas y un roble con la copa de día y las raíces en la noche">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arrudavanderley.com/og-image.jpg">
+<link rel="preload" href="assets/letras/belleza.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/letras/garamond.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ----- Letras ----- */
+@font-face { font-family: Belleza; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/letras/belleza.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(assets/letras/garamond.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-weight: 400 800; font-display: swap; src: url(assets/letras/garamond-cursiva.woff2) format('woff2'); }
+
+/* ----- Base ----- */
+html { background: #143F3B; scroll-behavior: smooth; }
+body { margin: 0; }
+a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
+[hidden] { display: none !important; }
+.pagina {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+.web * { box-sizing: border-box; min-width: 0; }
+:where(.web) :where(h1,h2,h3,p,ul,figure,blockquote,figcaption) { margin: 0; padding: 0; }
+:where(.web) :where(ul) { list-style: none; }
+:where(.web) :where(img) { display: block; }
+:where(.web) :where(a) { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:where(.web) :where(button) { font-family: inherit; color: inherit; }
+.web a:focus-visible, .web button:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.web .letra-titulo {
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.ancho { width: min(1200px, 100% - 48px); margin-inline: auto; position: relative; }
+
+/* ----- Cabecera, menú e idiomas ----- */
+.saltar {
+  position: absolute;
+  left: 24px;
+  top: -60px;
+  z-index: 20;
+  padding: 10px 16px;
+  background: #2D5124;
+  color: #F3F1F0;
+}
+.saltar:focus { top: 10px; }
+.cabecera { position: absolute; left: 0; right: 0; top: 0; z-index: 9; }
+.cabecera[data-abierto=si] { background: var(--menu); box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .5); }
+.web .cabecera-barra { position: relative; display: flex; align-items: center; gap: 26px; min-height: 68px; }
+.marca { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-right: auto; text-decoration: none; }
+.marca img { width: 66px; height: auto; }
+.web .navegacion { display: none; gap: 28px; font-size: 19px; }
+.navegacion a { text-decoration: none; padding: 10px 0; white-space: nowrap; }
+.navegacion a:hover, .menu a:hover { text-decoration: underline; }
+.navegacion a[aria-current], .menu a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
+}
+.idiomas { display: none; gap: 2px; }
+.web .idiomas button {
+  border: 0;
+  background: none;
+  padding: 10px 7px;
+  min-height: 44px;
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-size: 17px;
+  cursor: pointer;
+  opacity: .86;
+}
+.web .idiomas button[aria-pressed=true] {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
+}
+.lenguas { display: flex; justify-content: flex-end; gap: 2px; margin: 0 auto -8px; padding-top: 2px; }
+.web .lenguas button {
+  border: 0;
+  background: none;
+  padding: 8px 8px 9px;
+  min-height: 44px;
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.15;
+  cursor: pointer;
+  opacity: .86;
+}
+.web .lenguas button:last-child { margin-right: -8px; }
+.web .lenguas button[aria-pressed=true] {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
+}
+.web .boton-menu {
+  border: 1.5px solid currentColor;
+  background: none;
+  border-radius: 4px;
+  min-height: 44px;
+  padding: 4px 16px 7px;
+  font-size: 19px;
+  cursor: pointer;
+}
+.menu { padding: 6px 0 18px; }
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  font-size: 23px;
+  text-decoration: none;
+  border-top: 1px solid var(--raya);
+}
+
+/* ----- Botones, títulos y portadas ----- */
+.aviso {
+  font-size: 17px;
+  line-height: 1.4;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: var(--aviso);
+  color: var(--aviso-t);
+  max-width: 420px;
+}
+.web .boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 8px 26px 11px;
+  border-radius: 4px;
+  border: 1.5px solid var(--boton);
+  background: var(--boton);
+  color: var(--boton-t);
+  font-family: Belleza, Optima, Candara, 'Gill Sans', sans-serif;
+  font-size: 20px;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.web .boton:hover { filter: brightness(1.12); }
+.web .boton-claro { background: transparent; color: inherit; border-color: currentColor; }
+.web .boton-claro:hover { filter: none; text-decoration: underline; }
+.botones { display: flex; flex-wrap: wrap; gap: 12px; }
+.web .titulo-seccion { font-size: 34px; }
+.portada {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 22px 44px -16px rgba(3, 8, 20, .7), 0 2px 7px rgba(3, 8, 20, .4);
+}
+.portada-blanca {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #d6d2cc, 0 22px 44px -16px rgba(46, 34, 20, .6), 0 2px 7px rgba(46, 34, 20, .28);
+}
+
+/* ----- Tarjetas que pasan de lado ----- */
+.pases {
+  --an: min(80vw, 400px);
+  display: flex;
+  gap: 14px;
+  position: relative;
+  z-index: 3;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 8px calc((100% - var(--an))/2) 16px;
+}
+.pases::-webkit-scrollbar { display: none; }
+.web .pases:focus-visible { outline: 3px solid var(--foco); outline-offset: -4px; border-radius: 12px; }
+.pases>li {
+  flex: none;
+  width: var(--an);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 28px;
+  border: 1.5px solid var(--canto);
+}
+.controles { display: flex; align-items: center; justify-content: center; position: relative; z-index: 3; }
+.web .punto {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.punto+.punto::before {
+  content: "";
+  position: absolute;
+  left: -50%;
+  right: 50%;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -.75px;
+  background: var(--pto);
+  opacity: .5;
+  pointer-events: none;
+}
+.punto::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--pto);
+  transform: scale(.7);
+  transition: transform .25s;
+}
+.punto[aria-current=true]::after { transform: scale(1.5); }
+.web .flecha {
+  display: none;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.flecha svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.foto-redonda {
+  border-radius: 50%;
+  box-shadow: 0 0 0 7px #F3F1F0, 0 0 0 8.5px #2D5124, 0 0 0 15px #F3F1F0, 0 0 0 16px rgba(45, 81, 36, .45);
+}
+.web .capitulo { font-size: 22px; line-height: 1.2; color: var(--num); }
+.web .parte { font-size: 29px; line-height: 1.12; margin: 4px 0 20px; }
+
+/* ----- Pie de página ----- */
+.pie { position: relative; z-index: 3; padding: 52px 0 44px; font-size: 18px; }
+.pie-columnas { display: grid; gap: 30px; }
+.pie ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 20px; }
+.pie li a { display: inline-flex; align-items: center; min-height: 44px; font-size: 19px; text-decoration: none; }
+.pie li a:hover { text-decoration: underline; }
+.pie .idiomas { display: flex; margin-left: -7px; }
+.web .compartir {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  background: none;
+  padding: 7px 20px 9px 16px;
+  min-height: 48px;
+  font-size: 19px;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.web .compartir:hover span {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+.compartir svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.compartir circle { fill: currentColor; stroke: none; }
+.compartir+.aviso { margin-top: 12px; }
+.pie-inicio { display: block; width: 120px; margin-bottom: 22px; }
+.pie-marca { width: 100%; height: auto; }
+@media (min-width: 900px) {
+  .pagina { font-size: 20px; }
+  .ancho { width: min(1200px, 100% - 96px); }
+  .web .cabecera-barra { min-height: 84px; }
+  .web .marca img { width: 84px; }
+  .web .navegacion { display: flex; }
+  .cabecera-barra .idiomas { display: flex; }
+  .lenguas { display: none; }
+  .web .boton-menu { display: none; }
+  .menu { display: none; }
+  .web .titulo-seccion { font-size: 48px; }
+  .web .capitulo { font-size: 25px; }
+  .web .parte { font-size: 38px; margin: 4px 0 26px; }
+  .pie-columnas { grid-template-columns: 1.1fr 1.4fr; gap: 60px; }
+  .pie { padding: 72px 0 60px; }
+  .pases { gap: 22px; }
+  .web .flecha { display: inline-flex; margin: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .punto::after { transition: none; }
+}
+
+/* ----- Colores de Privacidad ----- */
+.web {
+  --menu: #0B2627;
+  --foco: #FFD98A;
+  --raya: rgba(214, 235, 226, .22);
+  --boton: #1D4F49;
+  --boton-t: #FFFFFF;
+  --aviso: #F3DCB0;
+  --aviso-t: #12312F;
+}
+.pagina { background: #081D1E; color: #EDF3EC; }
+.cabecera { color: #FBF6E8; }
+.web .saltar { background: #FFF6E2; color: #12312F; }
+
+/* ----- El hueco del roble ----- */
+.inicio { position: relative; }
+.bosque { position: absolute; left: 0; right: 0; top: 0; height: 600px; }
+.bosque img { width: 100%; height: 100%; object-fit: cover; object-position: 36% 0; }
+.presentacion { padding-top: 592px; }
+.web .titulo-pagina { font-size: 56px; line-height: 1; color: #FFF6E2; }
+.entrada { margin-top: 18px; font-size: 22px; line-height: 1.5; text-wrap: pretty; }
+
+/* ----- La carta: todo el texto va en ella ----- */
+.carta {
+  --foco: #A93A30;
+  position: relative;
+  margin: 46px 8px 0;
+  padding: 50px 18px 190px;
+  border-radius: 3px;
+  background: #FBFAF2;
+  color: #1C3330;
+  box-shadow: 0 0 0 1px rgba(255, 246, 226, .25), 0 34px 70px -22px rgba(0, 0, 0, .8);
+}
+.carta .ancho { width: auto; }
+.carta .titulo-seccion { color: #17453F; }
+.carta .titulo-menor { font-size: 26px; line-height: 1.14; color: #17453F; overflow-wrap: anywhere; }
+.carta .texto { font-size: 20px; line-height: 1.58; }
+.texto p+p, .texto p+ul, .texto ul+p { margin-top: .95em; }
+
+/* ----- En pocas palabras ----- */
+.pocas-palabras { margin-top: 20px; }
+.pocas-palabras li {
+  padding: 17px 0 19px;
+  border-bottom: 1px solid #C4D0C0;
+  font-size: 25px;
+  line-height: 1.24;
+  color: #1C3330;
+}
+.firma { margin-top: 30px; }
+.firma .boton { margin-top: 20px; }
+
+/* ----- Qué se guarda, con un sello por cada página ----- */
+.por-paginas { padding-top: 78px; }
+.sitio {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 16px 18px;
+  align-items: center;
+  margin-top: 44px;
+}
+.sello svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 1px 1px rgba(18, 49, 47, .35)) drop-shadow(0 5px 9px rgba(18, 49, 47, .22));
+}
+.sitio .texto { grid-column: 1/-1; }
+
+/* ----- La ley, quién interviene y los derechos ----- */
+.derechos-y-ley { padding-top: 78px; }
+.parte-ley+.parte-ley { margin-top: 62px; }
+.parte-ley .titulo-seccion { margin-bottom: 16px; }
+.empresas li { padding: 13px 0 14px; border-bottom: 1px solid #C4D0C0; }
+.empresas li:first-child { border-top: 1px solid #C4D0C0; }
+.empresas a { display: inline-block; margin: -10px 0; padding: 10px 0; font-size: 23px; }
+.empresas span { display: block; line-height: 1.42; }
+.llaves li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 7px 0 8px;
+  font-size: 23px;
+  line-height: 1.24;
+  color: #17453F;
+}
+.llaves svg { flex: none; width: 42px; height: 42px; }
+.web .nota {
+  margin-top: 62px;
+  padding: 15px 0 17px;
+  border-top: 1px solid #C4D0C0;
+  border-bottom: 1px solid #C4D0C0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* ----- El sobre donde entra la carta, con su lacre ----- */
+.sobre { position: relative; z-index: 4; pointer-events: none; height: 120px; margin-top: -120px; }
+.solapa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 -3px 7px rgba(5, 26, 26, .45));
+}
+.lacre { position: absolute; left: 50%; bottom: -46px; width: 92px; margin-left: -46px; }
+.lacre svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 7px rgba(3, 18, 18, .55)); }
+.pie { margin-top: -1px; padding-top: 84px; background: #143F3B; color: #EDF3EC; }
+
+/* ----- Teléfonos muy estrechos ----- */
+@media (max-width: 349px) {
+  .web .titulo-pagina { font-size: 48px; }
+  .pocas-palabras li { font-size: 23px; }
+}
+
+/* ----- Pantallas medianas ----- */
+@media (min-width: 600px) {
+  .bosque { height: 680px; }
+  .bosque img { object-position: 78% 60%; }
+  .presentacion { padding-top: 690px; }
+  .web .titulo-pagina { font-size: 72px; }
+  .carta { width: min(1080px, 100% - 64px); margin: 60px auto 0; padding: 72px 56px 250px; }
+  .carta .texto { max-width: 35em; }
+  .pocas-palabras li { font-size: 28px; }
+  .sitio { grid-template-columns: 112px minmax(0, 1fr); gap: 8px 32px; }
+  .sello { grid-row: 1/span 2; align-self: start; }
+  .sitio .titulo-menor { align-self: end; }
+  .sitio .texto { grid-column: 2; align-self: start; }
+  .sobre { height: 170px; margin-top: -170px; }
+}
+
+/* ----- Ordenador ----- */
+@media (min-width: 900px) {
+  .inicio { min-height: 900px; }
+  .bosque { height: max(900px, 62.5vw); }
+  .bosque::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(7, 28, 30, .76), rgba(7, 28, 30, .6) 34%, rgba(7, 28, 30, 0) 60%);
+  }
+  .bosque img { object-position: 78% 100%; }
+  .presentacion { padding-top: 284px; }
+  .web .titulo-pagina { font-size: min(96px, 8.6vw); }
+  .entrada { width: min(480px, 40vw); margin-top: 26px; font-size: 24px; }
+  .carta { margin-top: -58px; padding: 104px 90px 330px; }
+  .carta .texto { font-size: 21px; }
+  .pocas-palabras { margin-top: 30px; }
+  .pocas-palabras li { padding: 21px 0 25px; font-size: 33px; }
+  .firma { display: flex; gap: 44px; align-items: center; justify-content: space-between; margin-top: 40px; }
+  .firma p { max-width: 29em; }
+  .firma .boton { flex: none; margin: 0; }
+  .por-paginas, .derechos-y-ley { padding-top: 124px; }
+  .sitio { grid-template-columns: 172px minmax(0, 1fr); gap: 10px 56px; margin-top: 64px; }
+  .carta .titulo-menor { font-size: 33px; }
+  .parte-ley { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 0 56px; }
+  .parte-ley+.parte-ley { margin-top: 92px; }
+  .parte-ley .titulo-seccion { margin: 0; font-size: 41px; }
+  .empresas li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 24px; align-items: baseline; }
+  .llaves li { font-size: 26px; }
+  .web .nota { margin-top: 92px; font-size: 19px; }
+  .sobre { height: min(250px, 17vw); margin-top: max(-250px, -17vw); }
+  .lacre { width: 128px; bottom: -62px; margin-left: -64px; }
+  .pie { padding-top: 120px; }
+}
+
+/* ----- Detalles ----- */
+.derechos { margin-top: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+<noscript><style>#menu[hidden], #resto[hidden] { display: block !important } #boton-menu, #seguir, #velar, #compartir, .idiomas, .lenguas, .controles, .guia, .elegir-libro { display: none !important } .cabecera { background: var(--menu) } .cabecera { position: relative } @media (min-width: 900px) { #menu[hidden] { display: none !important } }</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://arrudavanderley.com/privacidad.html#pagina",
+  "url": "https://arrudavanderley.com/privacidad.html",
+  "name": "Privacidad",
+  "inLanguage": [
+    "es",
+    "en",
+    "pt"
+  ],
+  "isPartOf": {
+    "@id": "https://arrudavanderley.com/#web"
+  },
+  "author": {
+    "@id": "https://arrudavanderley.com/#autor"
+  }
+}
+</script>
+</head>
+<body class="web">
+<div class="pagina">
+  <a class="saltar" href="#contenido" data-i18n="saltar">Saltar al contenido</a>
+  <div class="cabecera" id="cabecera" data-abierto="no">
+    <div class="lenguas ancho" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
+      <button type="button" lang="es" data-idioma="es" aria-pressed="true">Español</button>
+      <button type="button" lang="en" data-idioma="en" aria-pressed="false">English</button>
+      <button type="button" lang="pt" data-idioma="pt" aria-pressed="false">Português</button>
+    </div>
+    <header class="cabecera-barra ancho">
+      <a class="marca" href="index.html" aria-label="Arruda Van der Ley, inicio" data-i18n-aria="a-inicio">
+        <img src="assets/marca-autor.webp" alt="" width="300" height="110">
+      </a>
+      <nav class="navegacion letra-titulo" aria-label="Principal" data-i18n-aria="a-principal">
+        <a href="gael.html">Gael</a>
+        <a href="gaelylosquesequedan.html" lang="es">Los que se quedan</a>
+        <a href="universogael.html" data-i18n="nav-universo">Universo Gael</a>
+        <a href="index.html#autor" data-i18n="nav-autor">El autor</a>
+      </nav>
+      <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
+        <button type="button" data-idioma="es" aria-pressed="true" aria-label="Español">ES</button>
+        <button type="button" data-idioma="en" aria-pressed="false" aria-label="English">EN</button>
+        <button type="button" data-idioma="pt" aria-pressed="false" aria-label="Português">PT</button>
+      </div>
+      <button class="boton-menu letra-titulo" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu" data-i18n="menu-abrir">Menú</button>
+    </header>
+    <div class="menu ancho" id="menu" hidden>
+      <nav class="letra-titulo" aria-label="Menú" data-i18n-aria="a-menu">
+        <a href="gael.html">Gael</a>
+        <a href="gaelylosquesequedan.html" lang="es">Los que se quedan</a>
+        <a href="universogael.html" data-i18n="nav-universo">Universo Gael</a>
+        <a href="index.html#autor" data-i18n="nav-autor">El autor</a>
+        <a href="contacto.html" data-i18n="contacto">Contacto</a>
+      </nav>
+    </div>
+  </div>
+  <main id="contenido" tabindex="-1">
+
+    <!-- El hueco del roble, donde se guardan las cartas -->
+    <section class="inicio">
+      <div class="bosque">
+        <picture>
+          <source media="(min-width: 600px)" srcset="assets/hueco.webp" width="2000" height="1250">
+          <img src="assets/hueco-telefono.webp" alt="El hueco de un roble, de noche. Dentro hay cartas atadas con un cordón y un candil encendido. Al lado, un pájaro espera en una rama." width="975" height="1500" fetchpriority="high" data-i18n-alt="a-hueco">
+        </picture>
+      </div>
+      <div class="ancho presentacion">
+        <h1 class="titulo-pagina letra-titulo" data-i18n="privacidad">Privacidad</h1>
+        <p class="entrada" data-i18n="pv-intro">Lo que me confías es tuyo. Aquí te cuento qué guarda esta web, para qué, y cómo pedirme que lo borre.</p>
+      </div>
+    </section>
+
+    <!-- La carta -->
+    <div class="carta">
+      <section class="resumen">
+        <h2 class="titulo-seccion letra-titulo" data-i18n="pv-pocas">En pocas palabras</h2>
+        <ul class="pocas-palabras letra-titulo">
+          <li data-i18n="pv-b1">Esta web no usa cookies ni cuenta tus visitas.</li>
+          <li data-i18n="pv-b2">Si me escribes, uso tu correo solo para contestarte.</li>
+          <li data-i18n="pv-b3">Lo que dejas en el Pozo, o la frase que compartes de tu carta, lo puede leer cualquiera, sin tu nombre.</li>
+          <li data-i18n="pv-b4">Tu carta no se guarda aquí. La escribes en tu aparato y te la llevas tú.</li>
+          <li data-i18n="pv-b5">Puedes pedirme que borre lo tuyo cuando quieras.</li>
+        </ul>
+        <div class="firma texto">
+          <p data-i18n="pv-firma">Quien responde de todo esto soy yo, Arruda Van der Ley.</p>
+          <a class="boton" href="contacto.html" data-i18n="pv-escribe">Escríbeme</a>
+        </div>
+      </section>
+
+      <!-- Qué se guarda en cada página -->
+      <section class="por-paginas">
+        <h2 class="titulo-seccion letra-titulo" data-i18n="pv-que">Qué se guarda, página por página</h2>
+        <div class="sitio">
+          <div class="sello">
+            <svg viewBox="0 0 56 68" aria-hidden="true">
+              <defs><clipPath id="sp-visita"><rect x="5" y="5" width="46" height="58"></rect></clipPath></defs>
+              <path d="M0 0H0.95A1.85 1.85 0 0 0 4.65 0H6.55A1.85 1.85 0 0 0 10.25 0H12.15A1.85 1.85 0 0 0 15.85 0H17.75A1.85 1.85 0 0 0 21.45 0H23.35A1.85 1.85 0 0 0 27.05 0H28.95A1.85 1.85 0 0 0 32.65 0H34.55A1.85 1.85 0 0 0 38.25 0H40.15A1.85 1.85 0 0 0 43.85 0H45.75A1.85 1.85 0 0 0 49.45 0H51.35A1.85 1.85 0 0 0 55.05 0H56V0.98A1.85 1.85 0 0 0 56 4.68V6.65A1.85 1.85 0 0 0 56 10.35V12.32A1.85 1.85 0 0 0 56 16.02V17.98A1.85 1.85 0 0 0 56 21.68V23.65A1.85 1.85 0 0 0 56 27.35V29.32A1.85 1.85 0 0 0 56 33.02V34.98A1.85 1.85 0 0 0 56 38.68V40.65A1.85 1.85 0 0 0 56 44.35V46.32A1.85 1.85 0 0 0 56 50.02V51.98A1.85 1.85 0 0 0 56 55.68V57.65A1.85 1.85 0 0 0 56 61.35V63.32A1.85 1.85 0 0 0 56 67.02V68H55.05A1.85 1.85 0 0 0 51.35 68H49.45A1.85 1.85 0 0 0 45.75 68H43.85A1.85 1.85 0 0 0 40.15 68H38.25A1.85 1.85 0 0 0 34.55 68H32.65A1.85 1.85 0 0 0 28.95 68H27.05A1.85 1.85 0 0 0 23.35 68H21.45A1.85 1.85 0 0 0 17.75 68H15.85A1.85 1.85 0 0 0 12.15 68H10.25A1.85 1.85 0 0 0 6.55 68H4.65A1.85 1.85 0 0 0 0.95 68H0V67.02A1.85 1.85 0 0 0 0 63.32V61.35A1.85 1.85 0 0 0 0 57.65V55.68A1.85 1.85 0 0 0 0 51.98V50.02A1.85 1.85 0 0 0 0 46.32V44.35A1.85 1.85 0 0 0 0 40.65V38.68A1.85 1.85 0 0 0 0 34.98V33.02A1.85 1.85 0 0 0 0 29.32V27.35A1.85 1.85 0 0 0 0 23.65V21.68A1.85 1.85 0 0 0 0 17.98V16.02A1.85 1.85 0 0 0 0 12.32V10.35A1.85 1.85 0 0 0 0 6.65V4.68A1.85 1.85 0 0 0 0 0.98Z" fill="#FFFDF7"></path>
+              <g clip-path="url(#sp-visita)">
+                <rect x="5" y="5" width="46" height="58" fill="#EBCB94"></rect>
+                <path d="M5 5H51V22C44 29 36 21 28 25C20 29 13 23 5 28Z" fill="#3C8790"></path>
+                <path d="M5 5H51V13C42 18 34 12 26 15C18 18 12 14 5 18Z" fill="#2C6E7C"></path>
+                <path d="M5 31.500C13 26.500 20 32.500 28 28.500C36 24.500 44 32.500 51 25.500V22C44 29 36 21 28 25C20 29 13 23 5 28Z" fill="#FFFDF4"></path>
+                <path d="M5 34C13 29 20 35 28 31C36 27 44 35 51 28" fill="none" stroke="#D9B277" stroke-width="1.300"></path>
+                <path d="M10 11q4 -2 8 0M34 9q5 -2 9 0M21 19q4 -2 7 -.500" fill="none" stroke="#A9D3D3" stroke-width="1.100" stroke-linecap="round"></path>
+                <g transform="translate(20.5 57) rotate(12) scale(0.9 0.9)" fill="#9A6A38" opacity="1">
+                  <path d="M0 6.200C-1.900 6.200 -2.700 4.700 -2.300 3C-2 1.500 -2.900 .200 -3 -1.600C-3.100 -4 -1.700 -5.400 .1 -5.400C2.200 -5.400 3.200 -3.800 3 -1.800C2.800 .100 1.900 1.400 2.100 3C2.300 4.800 1.700 6.200 0 6.200Z"></path>
+                  <circle cx="-2.9" cy="-6.3" r="0.95"></circle>
+                  <circle cx="-1.3" cy="-7.3" r="0.95"></circle>
+                  <circle cx="0.5" cy="-7.5" r="1"></circle>
+                  <circle cx="2.3" cy="-7" r="1.1"></circle>
+                  <ellipse cx="4.100" cy="-5.400" rx="1.300" ry="1.600"></ellipse>
+                </g>
+                <g transform="translate(29 48.5) rotate(14) scale(-0.9 0.9)" fill="#9A6A38" opacity="1">
+                  <path d="M0 6.200C-1.900 6.200 -2.700 4.700 -2.300 3C-2 1.500 -2.900 .200 -3 -1.600C-3.100 -4 -1.700 -5.400 .1 -5.400C2.200 -5.400 3.200 -3.800 3 -1.800C2.800 .100 1.900 1.400 2.100 3C2.300 4.800 1.700 6.200 0 6.200Z"></path>
+                  <circle cx="-2.9" cy="-6.3" r="0.95"></circle>
+                  <circle cx="-1.3" cy="-7.3" r="0.95"></circle>
+                  <circle cx="0.5" cy="-7.5" r="1"></circle>
+                  <circle cx="2.3" cy="-7" r="1.1"></circle>
+                  <ellipse cx="4.100" cy="-5.400" rx="1.300" ry="1.600"></ellipse>
+                </g>
+                <g transform="translate(27 39.5) rotate(16) scale(0.9 0.9)" fill="#9A6A38" opacity="0.55">
+                  <path d="M0 6.200C-1.900 6.200 -2.700 4.700 -2.300 3C-2 1.500 -2.900 .200 -3 -1.600C-3.100 -4 -1.700 -5.400 .1 -5.400C2.200 -5.400 3.200 -3.800 3 -1.800C2.800 .100 1.900 1.400 2.100 3C2.300 4.800 1.700 6.200 0 6.200Z"></path>
+                  <circle cx="-2.9" cy="-6.3" r="0.95"></circle>
+                  <circle cx="-1.3" cy="-7.3" r="0.95"></circle>
+                  <circle cx="0.5" cy="-7.5" r="1"></circle>
+                  <circle cx="2.3" cy="-7" r="1.1"></circle>
+                  <ellipse cx="4.100" cy="-5.400" rx="1.300" ry="1.600"></ellipse>
+                </g>
+                <g transform="translate(35.5 34) rotate(16) scale(-0.8 0.8)" fill="#9A6A38" opacity="0.25">
+                  <path d="M0 6.200C-1.900 6.200 -2.700 4.700 -2.300 3C-2 1.500 -2.900 .200 -3 -1.600C-3.100 -4 -1.700 -5.400 .1 -5.400C2.200 -5.400 3.200 -3.800 3 -1.800C2.800 .100 1.900 1.400 2.100 3C2.300 4.800 1.700 6.200 0 6.200Z"></path>
+                  <circle cx="-2.9" cy="-6.3" r="0.95"></circle>
+                  <circle cx="-1.3" cy="-7.3" r="0.95"></circle>
+                  <circle cx="0.5" cy="-7.5" r="1"></circle>
+                  <circle cx="2.3" cy="-7" r="1.1"></circle>
+                  <ellipse cx="4.100" cy="-5.400" rx="1.300" ry="1.600"></ellipse>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <h3 class="titulo-menor letra-titulo" data-i18n="pv-t1">Cuando visitas la web</h3>
+          <div class="texto">
+            <p data-i18n="pv-p1">Yo no guardo nada de tu visita. Aquí no hay cookies, anuncios ni contadores. Tu navegador recuerda el idioma que eliges y lo que escribes en Aventuras Introspectivas, y esa copia no sale de tu aparato.</p>
+            <p data-i18n="pv-p1b">La web vive en GitHub. Por seguridad, GitHub anota la dirección IP de quien entra, que es el número con el que tu aparato se conecta a internet. También pueden verla las otras empresas que me ayudan, cuando usas su parte. Más abajo te cuento qué hace cada una.</p>
+          </div>
+        </div>
+        <div class="sitio">
+          <div class="sello">
+            <svg viewBox="0 0 56 68" aria-hidden="true">
+              <defs><clipPath id="sp-contacto"><rect x="5" y="5" width="46" height="58"></rect></clipPath></defs>
+              <path d="M0 0H0.95A1.85 1.85 0 0 0 4.65 0H6.55A1.85 1.85 0 0 0 10.25 0H12.15A1.85 1.85 0 0 0 15.85 0H17.75A1.85 1.85 0 0 0 21.45 0H23.35A1.85 1.85 0 0 0 27.05 0H28.95A1.85 1.85 0 0 0 32.65 0H34.55A1.85 1.85 0 0 0 38.25 0H40.15A1.85 1.85 0 0 0 43.85 0H45.75A1.85 1.85 0 0 0 49.45 0H51.35A1.85 1.85 0 0 0 55.05 0H56V0.98A1.85 1.85 0 0 0 56 4.68V6.65A1.85 1.85 0 0 0 56 10.35V12.32A1.85 1.85 0 0 0 56 16.02V17.98A1.85 1.85 0 0 0 56 21.68V23.65A1.85 1.85 0 0 0 56 27.35V29.32A1.85 1.85 0 0 0 56 33.02V34.98A1.85 1.85 0 0 0 56 38.68V40.65A1.85 1.85 0 0 0 56 44.35V46.32A1.85 1.85 0 0 0 56 50.02V51.98A1.85 1.85 0 0 0 56 55.68V57.65A1.85 1.85 0 0 0 56 61.35V63.32A1.85 1.85 0 0 0 56 67.02V68H55.05A1.85 1.85 0 0 0 51.35 68H49.45A1.85 1.85 0 0 0 45.75 68H43.85A1.85 1.85 0 0 0 40.15 68H38.25A1.85 1.85 0 0 0 34.55 68H32.65A1.85 1.85 0 0 0 28.95 68H27.05A1.85 1.85 0 0 0 23.35 68H21.45A1.85 1.85 0 0 0 17.75 68H15.85A1.85 1.85 0 0 0 12.15 68H10.25A1.85 1.85 0 0 0 6.55 68H4.65A1.85 1.85 0 0 0 0.95 68H0V67.02A1.85 1.85 0 0 0 0 63.32V61.35A1.85 1.85 0 0 0 0 57.65V55.68A1.85 1.85 0 0 0 0 51.98V50.02A1.85 1.85 0 0 0 0 46.32V44.35A1.85 1.85 0 0 0 0 40.65V38.68A1.85 1.85 0 0 0 0 34.98V33.02A1.85 1.85 0 0 0 0 29.32V27.35A1.85 1.85 0 0 0 0 23.65V21.68A1.85 1.85 0 0 0 0 17.98V16.02A1.85 1.85 0 0 0 0 12.32V10.35A1.85 1.85 0 0 0 0 6.65V4.68A1.85 1.85 0 0 0 0 0.98Z" fill="#FFFDF7"></path>
+              <g clip-path="url(#sp-contacto)">
+                <rect x="5" y="5" width="46" height="58" fill="#33468F"></rect>
+                <circle cx="37" cy="21" r="8" fill="#FFE3A8"></circle>
+                <path d="M5 50C14 46 22 51 31 48C39 45.500 45 49 51 46.500V63H5Z" fill="#223069"></path>
+                <path d="M12 55h9M27 53.500h12M17 59h15M38 58.500h8" stroke="#8FA0DA" stroke-width="1.200" stroke-linecap="round"></path>
+                <g transform="translate(10.800 23.500) scale(.232)">
+                  <g>
+                    <g transform="translate(-13 5) rotate(-13 80 66)">
+                      <path d="M76 68C73 44 88 18 121 1C124.500 -.500 127 1.500 125.500 5L119 21C122.500 20 124 22.500 122.500 25.500L112 40C115.500 39.500 116.500 42 114.500 45C109 55 104 63 97 71Z" fill="#8C413B"></path>
+                      <path d="M77.500 54C80 36 94 18 121 1" fill="none" stroke="#CF7B57" stroke-width="1.800" stroke-linecap="round" opacity=".7"></path>
+                      <path d="M87 62C89 46 99 30 116 15M95 65C99 54 105 44 113 35" fill="none" stroke="#EDC59E" stroke-width="1.800" stroke-linecap="round" opacity=".7"></path>
+                    </g>
+                  </g>
+                  <path d="M40 64C52 50 84 46 110 58C128 66 146 68 161 64C164.500 63.500 165 67 162 69C150 78 134 84 118 84C100 94 72 95 54 86C44 80 38 72 40 64Z" fill="#B75B3F"></path>
+                  <path d="M38 68C42 80 54 88 70 91C87 93.500 104 90 117 84C96 84 74 78 60 64Z" fill="#EDC59E"></path>
+                  <path d="M104 56C126 66 146 68 160 64.500" fill="none" stroke="#FAD7B0" stroke-width="2" stroke-linecap="round" opacity=".9"></path>
+                  <path d="M128 74C138 74 148 71.500 157 67.500" fill="none" stroke="#8C413B" stroke-width="1.600" stroke-linecap="round" opacity=".8"></path>
+                  <g transform="translate(-4 9)">
+                    <path d="M30 46C28 29 41 18 58 18.500C75 19.500 86 32 85 49C84 65 72 75 57 74.500C42 74 31.500 63 30 46Z" fill="#B75B3F"></path>
+                    <path d="M58 18.500C75 19.500 86 32 85 49C84.300 57 81 64 76 68.500C81 51 75 29 58 18.500Z" fill="#CF7B57" opacity=".75"></path>
+                    <path d="M30.300 50C38 42 50 45 56 53C61 60 62 68 60 74.400C44 75 32 65 30.300 50Z" fill="#EDC59E"></path>
+                    <path d="M31.500 41.500L11.500 50Q10 51 11.800 51.700L32 55.500Q36.500 48.500 31.500 41.500Z" fill="#33263F"></path>
+                    <path d="M12 50.900L33.700 48.900" stroke="#907E96" stroke-width="1.200" fill="none"></path>
+                    <circle cx="48.500" cy="38.500" r="4.600" fill="#231A35"></circle>
+                    <circle cx="46.900" cy="36.700" r="1.500" fill="#FFF6E4"></circle>
+                    <g>
+                      <path d="M-14 47L19 43L22.500 68L-10.500 72.500Z" fill="#FFFDF6" stroke="#6E77B4" stroke-width="1.600" stroke-linejoin="round"></path>
+                      <path d="M-14 47L6.500 60.500L19 43" fill="none" stroke="#6E77B4" stroke-width="1.400" stroke-linejoin="round"></path>
+                      <path d="M13 61l6 -.800l.800 5.600l-6 .800z" fill="#B8463A"></path>
+                    </g>
+                  </g>
+                  <g>
+                    <path d="M76 68C73 44 88 18 121 1C124.500 -.500 127 1.500 125.500 5L119 21C122.500 20 124 22.500 122.500 25.500L112 40C115.500 39.500 116.500 42 114.500 45C109 55 104 63 97 71Z" fill="#B75B3F"></path>
+                    <path d="M77.500 54C80 36 94 18 121 1" fill="none" stroke="#FAD7B0" stroke-width="1.800" stroke-linecap="round" opacity=".7"></path>
+                    <path d="M87 62C89 46 99 30 116 15M95 65C99 54 105 44 113 35" fill="none" stroke="#EDC59E" stroke-width="1.800" stroke-linecap="round" opacity=".7"></path>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <h3 class="titulo-menor letra-titulo" data-i18n="pv-t2">Cuando me escribes desde Contacto</h3>
+          <div class="texto">
+            <p data-i18n="pv-p2">Guardo tu nombre, tu correo, el motivo y el mensaje. Me llegan por Formspree y los uso solo para contestarte. Los borro cuando ya no hacen falta, como mucho al cabo de un año. Si me mandas una reseña, no la publico sin preguntarte antes.</p>
+          </div>
+        </div>
+        <div class="sitio">
+          <div class="sello">
+            <svg viewBox="0 0 56 68" aria-hidden="true">
+              <defs><clipPath id="sp-pozo"><rect x="5" y="5" width="46" height="58"></rect></clipPath></defs>
+              <path d="M0 0H0.95A1.85 1.85 0 0 0 4.65 0H6.55A1.85 1.85 0 0 0 10.25 0H12.15A1.85 1.85 0 0 0 15.85 0H17.75A1.85 1.85 0 0 0 21.45 0H23.35A1.85 1.85 0 0 0 27.05 0H28.95A1.85 1.85 0 0 0 32.65 0H34.55A1.85 1.85 0 0 0 38.25 0H40.15A1.85 1.85 0 0 0 43.85 0H45.75A1.85 1.85 0 0 0 49.45 0H51.35A1.85 1.85 0 0 0 55.05 0H56V0.98A1.85 1.85 0 0 0 56 4.68V6.65A1.85 1.85 0 0 0 56 10.35V12.32A1.85 1.85 0 0 0 56 16.02V17.98A1.85 1.85 0 0 0 56 21.68V23.65A1.85 1.85 0 0 0 56 27.35V29.32A1.85 1.85 0 0 0 56 33.02V34.98A1.85 1.85 0 0 0 56 38.68V40.65A1.85 1.85 0 0 0 56 44.35V46.32A1.85 1.85 0 0 0 56 50.02V51.98A1.85 1.85 0 0 0 56 55.68V57.65A1.85 1.85 0 0 0 56 61.35V63.32A1.85 1.85 0 0 0 56 67.02V68H55.05A1.85 1.85 0 0 0 51.35 68H49.45A1.85 1.85 0 0 0 45.75 68H43.85A1.85 1.85 0 0 0 40.15 68H38.25A1.85 1.85 0 0 0 34.55 68H32.65A1.85 1.85 0 0 0 28.95 68H27.05A1.85 1.85 0 0 0 23.35 68H21.45A1.85 1.85 0 0 0 17.75 68H15.85A1.85 1.85 0 0 0 12.15 68H10.25A1.85 1.85 0 0 0 6.55 68H4.65A1.85 1.85 0 0 0 0.95 68H0V67.02A1.85 1.85 0 0 0 0 63.32V61.35A1.85 1.85 0 0 0 0 57.65V55.68A1.85 1.85 0 0 0 0 51.98V50.02A1.85 1.85 0 0 0 0 46.32V44.35A1.85 1.85 0 0 0 0 40.65V38.68A1.85 1.85 0 0 0 0 34.98V33.02A1.85 1.85 0 0 0 0 29.32V27.35A1.85 1.85 0 0 0 0 23.65V21.68A1.85 1.85 0 0 0 0 17.98V16.02A1.85 1.85 0 0 0 0 12.32V10.35A1.85 1.85 0 0 0 0 6.65V4.68A1.85 1.85 0 0 0 0 0.98Z" fill="#FFFDF7"></path>
+              <g clip-path="url(#sp-pozo)">
+                <rect x="5" y="5" width="46" height="58" fill="#4B3A8C"></rect>
+                <circle cx="28" cy="34" r="21.500" fill="#2A1D55"></circle>
+                <path d="M40.59 34.36A12.6 12.6 0 0 1 38.79 40.51L45.47 44.53A20.4 20.4 0 0 0 48.39 34.58Z" fill="#A79CD6" stroke="#2A1D55" stroke-width=".5" stroke-linejoin="round"></path>
+                <path d="M38.40 41.11A12.6 12.6 0 0 1 33.56 45.31L37.00 52.31A20.4 20.4 0 0 0 44.84 45.51Z" fill="#8F83C2" stroke="#2A1D55" stroke-width=".5" stroke-linejoin="round"></path>
+                <circle cx="39.9" cy="47.8" r="1.9" fill="#6E9C63"></circle>
+                <circle cx="37.0" cy="47.7" r="1.1" fill="#6E9C63"></circle>
+                <path d="M32.90 45.61A12.6 12.6 0 0 1 26.56 46.52L25.67 54.27A20.4 20.4 0 0 0 35.94 52.79Z" fill="#9A8FCC" stroke="#2A1D55" stroke-width=".5" stroke-linejoin="round"></path>
+                <path d="M25.85 46.42A12.6 12.6 0 0 1 20.02 43.75L15.09 49.79A20.4 20.4 0 0 0 24.52 54.10Z" fill="#7F73B2" stroke="#2A1D55" stroke-width=".5" stroke-linejoin="round"></path>
+                <path d="M19.48 43.28A12.6 12.6 0 0 1 16.02 37.89L8.60 40.30A20.4 20.4 0 0 0 14.21 49.03Z" fill="#A79CD6" stroke="#2A1D55" stroke-width=".5" stroke-linejoin="round"></path>
+                <path d="M15.81 37.20A12.6 12.6 0 0 1 15.81 30.80L8.27 28.81A20.4 20.4 0 0 0 8.27 39.19Z" fill="#8F83C2" stroke="#2A1D55" stroke-width=".5" stroke-linejoin="round"></path>
+                <path d="M16.02 30.11A12.6 12.6 0 0 1 19.48 24.72L14.21 18.97A20.4 20.4 0 0 0 8.60 27.70Z" fill="#9A8FCC" stroke="#2A1D55" stroke-width=".5" stroke-linejoin="round"></path>
+                <circle cx="12.7" cy="24.2" r="1.9" fill="#6E9C63"></circle>
+                <circle cx="15.5" cy="23.4" r="1.1" fill="#6E9C63"></circle>
+                <path d="M20.02 24.25A12.6 12.6 0 0 1 25.85 21.58L24.52 13.90A20.4 20.4 0 0 0 15.09 18.21Z" fill="#7F73B2" stroke="#2A1D55" stroke-width=".5" stroke-linejoin="round"></path>
+                <circle cx="20.4" cy="17.4" r="1.9" fill="#6E9C63"></circle>
+                <circle cx="23.2" cy="18.3" r="1.1" fill="#6E9C63"></circle>
+                <path d="M26.56 21.48A12.6 12.6 0 0 1 32.90 22.39L35.94 15.21A20.4 20.4 0 0 0 25.67 13.73Z" fill="#A79CD6" stroke="#2A1D55" stroke-width=".5" stroke-linejoin="round"></path>
+                <path d="M33.56 22.69A12.6 12.6 0 0 1 38.40 26.89L44.84 22.49A20.4 20.4 0 0 0 37.00 15.69Z" fill="#8F83C2" stroke="#2A1D55" stroke-width=".5" stroke-linejoin="round"></path>
+                <path d="M38.79 27.49A12.6 12.6 0 0 1 40.59 33.64L48.39 33.42A20.4 20.4 0 0 0 45.47 23.47Z" fill="#9A8FCC" stroke="#2A1D55" stroke-width=".5" stroke-linejoin="round"></path>
+                <circle cx="28" cy="34" r="11.900" fill="#120B2B"></circle>
+                <circle cx="28" cy="34" r="8.200" fill="#3C2F86"></circle>
+                <circle cx="28" cy="34" r="8.200" fill="none" stroke="#7C70C4" stroke-width=".7"></circle>
+                <circle cx="30" cy="32.500" r="3" fill="#FFF1C9"></circle>
+                <circle cx="23.5" cy="31" r=".6" fill="#fff"></circle>
+                <circle cx="25" cy="37.5" r=".6" fill="#fff"></circle>
+                <circle cx="32" cy="38.5" r=".6" fill="#fff"></circle>
+                <circle cx="27" cy="29" r=".6" fill="#fff"></circle>
+                <path transform="translate(12.5 12)" d="M0 -3.6L0.86 -0.86L3.6 0L0.86 0.86L0 3.6L-0.86 0.86L-3.6 0L-0.86 -0.86Z" fill="#FFE3A3"></path>
+                <path transform="translate(44.5 56)" d="M0 -2.8L0.67 -0.67L2.8 0L0.67 0.67L0 2.8L-0.67 0.67L-2.8 0L-0.67 -0.67Z" fill="#FFE3A3"></path>
+              </g>
+            </svg>
+          </div>
+          <h3 class="titulo-menor letra-titulo" data-i18n="pv-t3">Cuando dejas algo en el Pozo</h3>
+          <div class="texto">
+            <p data-i18n="pv-p3">Se guarda lo que eliges, lo que escribes y el día en que lo dejas. No te pido nombre ni correo. Queda a la vista de todo el mundo, sin fecha de fin. Si un día quieres quitarlo, dime qué dejaste y lo saco del Pozo.</p>
+          </div>
+        </div>
+        <div class="sitio">
+          <div class="sello">
+            <svg viewBox="0 0 56 68" aria-hidden="true">
+              <defs><clipPath id="sp-carta"><rect x="5" y="5" width="46" height="58"></rect></clipPath></defs>
+              <path d="M0 0H0.95A1.85 1.85 0 0 0 4.65 0H6.55A1.85 1.85 0 0 0 10.25 0H12.15A1.85 1.85 0 0 0 15.85 0H17.75A1.85 1.85 0 0 0 21.45 0H23.35A1.85 1.85 0 0 0 27.05 0H28.95A1.85 1.85 0 0 0 32.65 0H34.55A1.85 1.85 0 0 0 38.25 0H40.15A1.85 1.85 0 0 0 43.85 0H45.75A1.85 1.85 0 0 0 49.45 0H51.35A1.85 1.85 0 0 0 55.05 0H56V0.98A1.85 1.85 0 0 0 56 4.68V6.65A1.85 1.85 0 0 0 56 10.35V12.32A1.85 1.85 0 0 0 56 16.02V17.98A1.85 1.85 0 0 0 56 21.68V23.65A1.85 1.85 0 0 0 56 27.35V29.32A1.85 1.85 0 0 0 56 33.02V34.98A1.85 1.85 0 0 0 56 38.68V40.65A1.85 1.85 0 0 0 56 44.35V46.32A1.85 1.85 0 0 0 56 50.02V51.98A1.85 1.85 0 0 0 56 55.68V57.65A1.85 1.85 0 0 0 56 61.35V63.32A1.85 1.85 0 0 0 56 67.02V68H55.05A1.85 1.85 0 0 0 51.35 68H49.45A1.85 1.85 0 0 0 45.75 68H43.85A1.85 1.85 0 0 0 40.15 68H38.25A1.85 1.85 0 0 0 34.55 68H32.65A1.85 1.85 0 0 0 28.95 68H27.05A1.85 1.85 0 0 0 23.35 68H21.45A1.85 1.85 0 0 0 17.75 68H15.85A1.85 1.85 0 0 0 12.15 68H10.25A1.85 1.85 0 0 0 6.55 68H4.65A1.85 1.85 0 0 0 0.95 68H0V67.02A1.85 1.85 0 0 0 0 63.32V61.35A1.85 1.85 0 0 0 0 57.65V55.68A1.85 1.85 0 0 0 0 51.98V50.02A1.85 1.85 0 0 0 0 46.32V44.35A1.85 1.85 0 0 0 0 40.65V38.68A1.85 1.85 0 0 0 0 34.98V33.02A1.85 1.85 0 0 0 0 29.32V27.35A1.85 1.85 0 0 0 0 23.65V21.68A1.85 1.85 0 0 0 0 17.98V16.02A1.85 1.85 0 0 0 0 12.32V10.35A1.85 1.85 0 0 0 0 6.65V4.68A1.85 1.85 0 0 0 0 0.98Z" fill="#FFFDF7"></path>
+              <g clip-path="url(#sp-carta)">
+                <rect x="5" y="5" width="46" height="58" fill="#8A4763"></rect>
+                <path d="M5 63V38C7 22 16 12 28 12C40 12 49 22 51 38V63Z" fill="#3B1D3C"></path>
+                <path d="M12 63V41C13 28 19 19.500 28 19.500C37 19.500 43 28 44 41V63Z" fill="#5E4AA6"></path>
+                <path d="M12 63V52C20 47 24 51 29 48.500C35 46 39 49 44 47.500V63Z" fill="#7B4A3A"></path>
+                <circle cx="34" cy="28" r="3.400" fill="#FFF1C9"></circle>
+                <circle cx="21" cy="30" r=".7" fill="#fff"></circle>
+                <circle cx="26" cy="25" r=".7" fill="#fff"></circle>
+                <circle cx="19" cy="37" r=".7" fill="#fff"></circle>
+                <circle cx="38" cy="36" r=".7" fill="#fff"></circle>
+                <circle cx="30" cy="36" r=".7" fill="#fff"></circle>
+                <g transform="rotate(-6 27 50)">
+                  <path d="M14 41H40V58.500H14Z" fill="#FFF6E2"></path>
+                  <path d="M14 41L27 51.500L40 41" fill="#F0DDB4"></path>
+                  <path d="M14.600 41.300L27 51.500L39.400 41.300M14.500 58L23.500 49M39.500 58L30.500 49" fill="none" stroke="#B99462" stroke-width=".9" stroke-linejoin="round"></path>
+                  <circle cx="27" cy="50.500" r="3.500" fill="#B8463A"></circle>
+                  <circle cx="27" cy="50.500" r="2" fill="none" stroke="#7C2620" stroke-width=".7"></circle>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <h3 class="titulo-menor letra-titulo" data-i18n="pv-t4">Cuando escribes una carta en La Correspondencia</h3>
+          <div class="texto">
+            <p data-i18n="pv-p4">La carta, lo que dejas atrás y lo que escribes de tu talismán se quedan en tu aparato. A mí no me llegan. Se borran cuando empiezas otra correspondencia. Si el aparato no es solo tuyo, hazlo antes de irte.</p>
+            <p data-i18n="pv-p4b">Solo se guarda la frase que decides compartir, con tu talismán y el día en que la dejas, sin tu nombre. Queda a la vista de todo el mundo, sin fecha de fin. Si un día quieres quitarla, dime cuál es y la saco de la gruta.</p>
+            <p data-i18n="pv-p4c">Hasta el 29 de diciembre de 2026, las cartas sí se guardaban. Si enviaste una, escríbeme y te la devuelvo o la borro.</p>
+          </div>
+        </div>
+        <div class="sitio">
+          <div class="sello">
+            <svg viewBox="0 0 56 68" aria-hidden="true">
+              <defs><clipPath id="sp-cielo"><rect x="5" y="5" width="46" height="58"></rect></clipPath></defs>
+              <path d="M0 0H0.95A1.85 1.85 0 0 0 4.65 0H6.55A1.85 1.85 0 0 0 10.25 0H12.15A1.85 1.85 0 0 0 15.85 0H17.75A1.85 1.85 0 0 0 21.45 0H23.35A1.85 1.85 0 0 0 27.05 0H28.95A1.85 1.85 0 0 0 32.65 0H34.55A1.85 1.85 0 0 0 38.25 0H40.15A1.85 1.85 0 0 0 43.85 0H45.75A1.85 1.85 0 0 0 49.45 0H51.35A1.85 1.85 0 0 0 55.05 0H56V0.98A1.85 1.85 0 0 0 56 4.68V6.65A1.85 1.85 0 0 0 56 10.35V12.32A1.85 1.85 0 0 0 56 16.02V17.98A1.85 1.85 0 0 0 56 21.68V23.65A1.85 1.85 0 0 0 56 27.35V29.32A1.85 1.85 0 0 0 56 33.02V34.98A1.85 1.85 0 0 0 56 38.68V40.65A1.85 1.85 0 0 0 56 44.35V46.32A1.85 1.85 0 0 0 56 50.02V51.98A1.85 1.85 0 0 0 56 55.68V57.65A1.85 1.85 0 0 0 56 61.35V63.32A1.85 1.85 0 0 0 56 67.02V68H55.05A1.85 1.85 0 0 0 51.35 68H49.45A1.85 1.85 0 0 0 45.75 68H43.85A1.85 1.85 0 0 0 40.15 68H38.25A1.85 1.85 0 0 0 34.55 68H32.65A1.85 1.85 0 0 0 28.95 68H27.05A1.85 1.85 0 0 0 23.35 68H21.45A1.85 1.85 0 0 0 17.75 68H15.85A1.85 1.85 0 0 0 12.15 68H10.25A1.85 1.85 0 0 0 6.55 68H4.65A1.85 1.85 0 0 0 0.95 68H0V67.02A1.85 1.85 0 0 0 0 63.32V61.35A1.85 1.85 0 0 0 0 57.65V55.68A1.85 1.85 0 0 0 0 51.98V50.02A1.85 1.85 0 0 0 0 46.32V44.35A1.85 1.85 0 0 0 0 40.65V38.68A1.85 1.85 0 0 0 0 34.98V33.02A1.85 1.85 0 0 0 0 29.32V27.35A1.85 1.85 0 0 0 0 23.65V21.68A1.85 1.85 0 0 0 0 17.98V16.02A1.85 1.85 0 0 0 0 12.32V10.35A1.85 1.85 0 0 0 0 6.65V4.68A1.85 1.85 0 0 0 0 0.98Z" fill="#FFFDF7"></path>
+              <g clip-path="url(#sp-cielo)">
+                <rect x="5" y="5" width="46" height="58" fill="#1D3F63"></rect>
+                <path d="M12 26L19 19L28 17.5L36 13L44 19.5L38 26L28 28Z" fill="none" stroke="#8FB4D6" stroke-width="1"></path>
+                <circle cx="12" cy="26" r="1.5" fill="#fff"></circle>
+                <circle cx="19" cy="19" r="1.3" fill="#fff"></circle>
+                <circle cx="28" cy="17.5" r="1.7" fill="#fff"></circle>
+                <circle cx="36" cy="13" r="1.9" fill="#fff"></circle>
+                <circle cx="44" cy="19.5" r="1.5" fill="#fff"></circle>
+                <circle cx="38" cy="26" r="1.3" fill="#fff"></circle>
+                <circle cx="28" cy="28" r="1.7" fill="#fff"></circle>
+                <path d="M12 26C12 35 22.4 34 24.5 43" fill="none" stroke="#F0B53F" stroke-width=".9" opacity=".85"></path>
+                <path d="M28 17.5C28 26.5 28.0 34 28.0 43" fill="none" stroke="#E8745A" stroke-width=".9" opacity=".85"></path>
+                <path d="M44 19.5C44 28.5 33.6 34 31.5 43" fill="none" stroke="#7CC7B8" stroke-width=".9" opacity=".85"></path>
+                <path d="M28 57C23 52.500 16 51.500 8.500 53V40C16 38.500 23 39.500 28 43.500C33 39.500 40 38.500 47.500 40V53C40 51.500 33 52.500 28 57Z" fill="#FFF4DE"></path>
+                <path d="M28 44V56.500" stroke="#C9A27E" stroke-width="1.300"></path>
+                <path d="M12.500 43.500q6 -1 11 1.500M12.500 47.500q6 -1 11 1.500M43.500 43.500q-6 -1-11 1.500M43.500 47.500q-6 -1-11 1.500" stroke="#C9A27E" stroke-width="1.200" fill="none" stroke-linecap="round"></path>
+                <path d="M8.500 54.500V57C16 55.500 23 56.500 28 60.500C33 56.500 40 55.500 47.500 57V54.500C40 53 33 54 28 58C23 54 16 53 8.500 54.500Z" fill="#C9793F"></path>
+              </g>
+            </svg>
+          </div>
+          <h3 class="titulo-menor letra-titulo" data-i18n="pv-t5">Cuando miras El Cielo Nocturno o usas Robot Literario</h3>
+          <div class="texto">
+            <p data-i18n="pv-p5">No se guarda nada. Robot Literario lee tu texto dentro de tu propio navegador, y el texto no sale de ahí.</p>
+          </div>
+        </div>
+        <div class="sitio">
+          <div class="sello">
+            <svg viewBox="0 0 56 68" aria-hidden="true">
+              <defs><clipPath id="sp-compra"><rect x="5" y="5" width="46" height="58"></rect></clipPath></defs>
+              <path d="M0 0H0.95A1.85 1.85 0 0 0 4.65 0H6.55A1.85 1.85 0 0 0 10.25 0H12.15A1.85 1.85 0 0 0 15.85 0H17.75A1.85 1.85 0 0 0 21.45 0H23.35A1.85 1.85 0 0 0 27.05 0H28.95A1.85 1.85 0 0 0 32.65 0H34.55A1.85 1.85 0 0 0 38.25 0H40.15A1.85 1.85 0 0 0 43.85 0H45.75A1.85 1.85 0 0 0 49.45 0H51.35A1.85 1.85 0 0 0 55.05 0H56V0.98A1.85 1.85 0 0 0 56 4.68V6.65A1.85 1.85 0 0 0 56 10.35V12.32A1.85 1.85 0 0 0 56 16.02V17.98A1.85 1.85 0 0 0 56 21.68V23.65A1.85 1.85 0 0 0 56 27.35V29.32A1.85 1.85 0 0 0 56 33.02V34.98A1.85 1.85 0 0 0 56 38.68V40.65A1.85 1.85 0 0 0 56 44.35V46.32A1.85 1.85 0 0 0 56 50.02V51.98A1.85 1.85 0 0 0 56 55.68V57.65A1.85 1.85 0 0 0 56 61.35V63.32A1.85 1.85 0 0 0 56 67.02V68H55.05A1.85 1.85 0 0 0 51.35 68H49.45A1.85 1.85 0 0 0 45.75 68H43.85A1.85 1.85 0 0 0 40.15 68H38.25A1.85 1.85 0 0 0 34.55 68H32.65A1.85 1.85 0 0 0 28.95 68H27.05A1.85 1.85 0 0 0 23.35 68H21.45A1.85 1.85 0 0 0 17.75 68H15.85A1.85 1.85 0 0 0 12.15 68H10.25A1.85 1.85 0 0 0 6.55 68H4.65A1.85 1.85 0 0 0 0.95 68H0V67.02A1.85 1.85 0 0 0 0 63.32V61.35A1.85 1.85 0 0 0 0 57.65V55.68A1.85 1.85 0 0 0 0 51.98V50.02A1.85 1.85 0 0 0 0 46.32V44.35A1.85 1.85 0 0 0 0 40.65V38.68A1.85 1.85 0 0 0 0 34.98V33.02A1.85 1.85 0 0 0 0 29.32V27.35A1.85 1.85 0 0 0 0 23.65V21.68A1.85 1.85 0 0 0 0 17.98V16.02A1.85 1.85 0 0 0 0 12.32V10.35A1.85 1.85 0 0 0 0 6.65V4.68A1.85 1.85 0 0 0 0 0.98Z" fill="#FFFDF7"></path>
+              <g clip-path="url(#sp-compra)">
+                <rect x="5" y="5" width="46" height="58" fill="#3B6B4F"></rect>
+                <ellipse cx="28" cy="55" rx="20" ry="3" fill="#24493A"></ellipse>
+                <path d="M9.500 31L28 37V56L9.500 49.500Z" fill="#D9A766"></path>
+                <path d="M46.500 31L28 37V56L46.500 49.500Z" fill="#BD8748"></path>
+                <path d="M9.500 31L28 25L46.500 31L28 37Z" fill="#F0CB8E"></path>
+                <path d="M18.500 28L37.500 34V52.800L34.500 53.800V35L15.500 29Z" fill="#FBEBC9" opacity=".95"></path>
+                <path d="M37.500 28L18.500 34V52.800L21.500 53.800V35L40.500 29Z" fill="#F4DDB0" opacity=".95"></path>
+                <path d="M28 31C22 22 14 22 15 27C16 31 23 31 28 31C34 31 41 31 41.500 27C42 22 34 22 28 31Z" fill="none" stroke="#B8463A" stroke-width="2" stroke-linejoin="round"></path>
+                <path d="M28 31L23 37M28 31L34 36.500" stroke="#B8463A" stroke-width="1.900" stroke-linecap="round"></path>
+                <g transform="translate(28.500 26) rotate(16) scale(1.02)">
+                  <path d="M0 0C.6-1.6 1.2-2.2.9-3.4C2.2-3.2 3.3-4 3.2-5.3C2.8-6 2-6.2 1.9-6.9C3.2-6.9 4.3-7.9 4-9.4C3.5-10.2 2.5-10.3 2.3-11C3.2-11.3 3.8-12.4 3.3-13.6C2.5-15.2 1.2-15.6 0-16.6C-1.2-15.6-2.5-15.2-3.3-13.6C-3.8-12.4-3.2-11.3-2.3-11C-2.5-10.3-3.5-10.2-4-9.4C-4.3-7.9-3.2-6.9-1.9-6.9C-2-6.2-2.8-6-3.2-5.3C-3.3-4-2.2-3.2-.9-3.4C-1.2-2.2-.6-1.6 0 0Z" fill="#F6D28E"></path>
+                  <path d="M0 2V-14M0 -4l2 -1.300M0 -4l-2 -1.300M0 -8l2.500 -1.500M0 -8l-2.500 -1.500" stroke="#8A5A2A" stroke-width=".7" fill="none" stroke-linecap="round"></path>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <h3 class="titulo-menor letra-titulo" data-i18n="pv-t6">Cuando compras un libro</h3>
+          <div class="texto">
+            <p data-i18n="pv-p6">La compra la haces en Amazon o en otra librería, con sus propias normas de privacidad. A mí no me llega ningún dato tuyo. Algunos enlaces pasan antes por mybook.to, que busca la tienda de tu país y también tiene sus normas.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- La ley, quién interviene y los derechos -->
+      <section class="derechos-y-ley">
+        <div class="parte-ley">
+          <h2 class="titulo-seccion letra-titulo" data-i18n="pv-porque">Por qué puedo guardarlo</h2>
+          <div class="texto">
+            <p data-i18n="pv-porque-1">Porque tú me lo confías. Al enviar un mensaje, dejar algo en el Pozo o compartir una frase, me das tu permiso para usarlo como cuento aquí. La ley lo llama consentimiento (artículo 6.1.a del Reglamento General de Protección de Datos). Puedes retirarlo cuando quieras, y entonces borro lo que dejaste.</p>
+            <p data-i18n="pv-porque-2">Puedes recorrer toda la web sin dejar nada. Si dejas algo, no hace falta que hables de tu salud, de tus creencias ni de la vida de otras personas.</p>
+          </div>
+        </div>
+        <div class="parte-ley">
+          <h2 class="titulo-seccion letra-titulo" data-i18n="pv-quien">Quién más interviene</h2>
+          <div class="texto">
+            <p data-i18n="pv-quien-1">No vendo ni regalo tus datos. Para que la web funcione me ayudan cuatro empresas de Estados Unidos, y cada una explica en su página cómo cuida los datos.</p>
+            <ul class="empresas">
+              <li>
+                <a class="letra-titulo" href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <span data-i18n="pv-e1">Donde vive la web.</span>
+              </li>
+              <li>
+                <a class="letra-titulo" href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspree</a>
+                <span data-i18n="pv-e2">Me trae los mensajes de Contacto.</span>
+              </li>
+              <li>
+                <a class="letra-titulo" href="https://www.cloudflare.com/es-es/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a>
+                <span data-i18n="pv-e3">Recibe lo que dejas en el Pozo y las frases que compartes, y se lo pasa a Turso.</span>
+              </li>
+              <li>
+                <a class="letra-titulo" href="https://turso.tech/privacy-policy" target="_blank" rel="noopener noreferrer">Turso</a>
+                <span data-i18n="pv-e4">Lo guarda en un servidor de São Paulo, en Brasil, y se lo enseña a quien abre Aventuras Introspectivas. Es de la empresa Supabase.</span>
+              </li>
+            </ul>
+            <p data-i18n="pv-quien-2">Por eso algunos datos salen de la Unión Europea. Desde enero de 2026, la Comisión Europea reconoce que Brasil los protege de una forma parecida. GitHub y Cloudflare participan en el acuerdo de privacidad entre la Unión Europea y Estados Unidos, y Formspree usa las cláusulas que la propia Comisión aprobó para estos casos.</p>
+          </div>
+        </div>
+        <div class="parte-ley">
+          <h2 class="titulo-seccion letra-titulo" data-i18n="pv-derechos">Tus derechos</h2>
+          <div class="texto">
+            <p data-i18n="pv-derechos-1">Las llaves son tuyas. Puedes pedirme cuando quieras:</p>
+            <ul class="llaves letra-titulo">
+              <li>
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <g transform="rotate(-42 50 50)">
+                    <path d="M45 46.500H93V54.500H45Z" fill="#A97636"></path>
+                    <path d="M45 45.500H93V52H45Z" fill="#DDAF60"></path>
+                    <path d="M46 46.800H92" fill="none" stroke="#F6DC9E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M76 52H81V64H76ZM85 52H92V68H85Z" fill="#A97636"></path>
+                    <path d="M76 52H79.500V62.500H76ZM85 52H90V66.500H85Z" fill="#DDAF60"></path>
+                    <path d="M41 42.500h5v15h-5zM50 43.500h3.500v13h-3.500z" fill="#F6DC9E"></path>
+                    <path d="M22 28C33 28 42 38 42 50C42 62 33 72 22 72C11 72 3 62 3 50C3 38 11 28 22 28ZM22 36C15.500 36 11 42 11 50C11 58 15.500 64 22 64C28.500 64 34 58 34 50C34 42 28.500 36 22 36Z" fill="#DDAF60" fill-rule="evenodd"></path>
+                    <path d="M6 45C8 37 14 31 22 30.500" fill="none" stroke="#F6DC9E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M16 61V47A6.500 6.500 0 0 1 29 47V61Z" fill="#3A2A7E"></path>
+                    <path d="M16 61V47A6.500 6.500 0 0 1 29 47V61Z" fill="none" stroke="#F6DC9E" stroke-width="1.8"></path>
+                    <circle cx="26" cy="53" r="1.2" fill="#F6DC9E"></circle>
+                    <circle cx="22" cy="47" r="1.8" fill="#FFF1CB"></circle>
+                    <circle cx="22" cy="25.5" r="3" fill="#F6DC9E"></circle>
+                    <circle cx="22" cy="74.5" r="3" fill="#F6DC9E"></circle>
+                  </g>
+                </svg>
+                <span data-i18n="pv-d1">ver lo que tengo tuyo</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <g transform="rotate(-42 50 50)">
+                    <path d="M45 46.500H93V54.500H45Z" fill="#A97636"></path>
+                    <path d="M45 45.500H93V52H45Z" fill="#DDAF60"></path>
+                    <path d="M46 46.800H92" fill="none" stroke="#F6DC9E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M76 52H81V64H76ZM85 52H92V68H85Z" fill="#A97636"></path>
+                    <path d="M76 52H79.500V62.500H76ZM85 52H90V66.500H85Z" fill="#DDAF60"></path>
+                    <path d="M41 42.500h5v15h-5zM50 43.500h3.500v13h-3.500z" fill="#F6DC9E"></path>
+                    <path d="M22 28C33 28 42 38 42 50C42 62 33 72 22 72C11 72 3 62 3 50C3 38 11 28 22 28ZM22 36C15.500 36 11 42 11 50C11 58 15.500 64 22 64C28.500 64 34 58 34 50C34 42 28.500 36 22 36Z" fill="#DDAF60" fill-rule="evenodd"></path>
+                    <path d="M6 45C8 37 14 31 22 30.500" fill="none" stroke="#F6DC9E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M16 61V47A6.500 6.500 0 0 1 29 47V61Z" fill="#3A2A7E"></path>
+                    <path d="M16 61V47A6.500 6.500 0 0 1 29 47V61Z" fill="none" stroke="#F6DC9E" stroke-width="1.8"></path>
+                    <circle cx="26" cy="53" r="1.2" fill="#F6DC9E"></circle>
+                    <circle cx="22" cy="47" r="1.8" fill="#FFF1CB"></circle>
+                    <circle cx="22" cy="25.5" r="3" fill="#F6DC9E"></circle>
+                    <circle cx="22" cy="74.5" r="3" fill="#F6DC9E"></circle>
+                  </g>
+                </svg>
+                <span data-i18n="pv-d2">corregirlo</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <g transform="rotate(-42 50 50)">
+                    <path d="M45 46.500H93V54.500H45Z" fill="#A97636"></path>
+                    <path d="M45 45.500H93V52H45Z" fill="#DDAF60"></path>
+                    <path d="M46 46.800H92" fill="none" stroke="#F6DC9E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M76 52H81V64H76ZM85 52H92V68H85Z" fill="#A97636"></path>
+                    <path d="M76 52H79.500V62.500H76ZM85 52H90V66.500H85Z" fill="#DDAF60"></path>
+                    <path d="M41 42.500h5v15h-5zM50 43.500h3.500v13h-3.500z" fill="#F6DC9E"></path>
+                    <path d="M22 28C33 28 42 38 42 50C42 62 33 72 22 72C11 72 3 62 3 50C3 38 11 28 22 28ZM22 36C15.500 36 11 42 11 50C11 58 15.500 64 22 64C28.500 64 34 58 34 50C34 42 28.500 36 22 36Z" fill="#DDAF60" fill-rule="evenodd"></path>
+                    <path d="M6 45C8 37 14 31 22 30.500" fill="none" stroke="#F6DC9E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M16 61V47A6.500 6.500 0 0 1 29 47V61Z" fill="#3A2A7E"></path>
+                    <path d="M16 61V47A6.500 6.500 0 0 1 29 47V61Z" fill="none" stroke="#F6DC9E" stroke-width="1.8"></path>
+                    <circle cx="26" cy="53" r="1.2" fill="#F6DC9E"></circle>
+                    <circle cx="22" cy="47" r="1.8" fill="#FFF1CB"></circle>
+                    <circle cx="22" cy="25.5" r="3" fill="#F6DC9E"></circle>
+                    <circle cx="22" cy="74.5" r="3" fill="#F6DC9E"></circle>
+                  </g>
+                </svg>
+                <span data-i18n="pv-d3">borrarlo</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <g transform="rotate(-42 50 50)">
+                    <path d="M45 46.500H93V54.500H45Z" fill="#A97636"></path>
+                    <path d="M45 45.500H93V52H45Z" fill="#DDAF60"></path>
+                    <path d="M46 46.800H92" fill="none" stroke="#F6DC9E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M76 52H81V64H76ZM85 52H92V68H85Z" fill="#A97636"></path>
+                    <path d="M76 52H79.500V62.500H76ZM85 52H90V66.500H85Z" fill="#DDAF60"></path>
+                    <path d="M41 42.500h5v15h-5zM50 43.500h3.500v13h-3.500z" fill="#F6DC9E"></path>
+                    <path d="M22 28C33 28 42 38 42 50C42 62 33 72 22 72C11 72 3 62 3 50C3 38 11 28 22 28ZM22 36C15.500 36 11 42 11 50C11 58 15.500 64 22 64C28.500 64 34 58 34 50C34 42 28.500 36 22 36Z" fill="#DDAF60" fill-rule="evenodd"></path>
+                    <path d="M6 45C8 37 14 31 22 30.500" fill="none" stroke="#F6DC9E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M16 61V47A6.500 6.500 0 0 1 29 47V61Z" fill="#3A2A7E"></path>
+                    <path d="M16 61V47A6.500 6.500 0 0 1 29 47V61Z" fill="none" stroke="#F6DC9E" stroke-width="1.8"></path>
+                    <circle cx="26" cy="53" r="1.2" fill="#F6DC9E"></circle>
+                    <circle cx="22" cy="47" r="1.8" fill="#FFF1CB"></circle>
+                    <circle cx="22" cy="25.5" r="3" fill="#F6DC9E"></circle>
+                    <circle cx="22" cy="74.5" r="3" fill="#F6DC9E"></circle>
+                  </g>
+                </svg>
+                <span data-i18n="pv-d4">llevártelo contigo</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <g transform="rotate(-42 50 50)">
+                    <path d="M45 46.500H93V54.500H45Z" fill="#A97636"></path>
+                    <path d="M45 45.500H93V52H45Z" fill="#DDAF60"></path>
+                    <path d="M46 46.800H92" fill="none" stroke="#F6DC9E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M76 52H81V64H76ZM85 52H92V68H85Z" fill="#A97636"></path>
+                    <path d="M76 52H79.500V62.500H76ZM85 52H90V66.500H85Z" fill="#DDAF60"></path>
+                    <path d="M41 42.500h5v15h-5zM50 43.500h3.500v13h-3.500z" fill="#F6DC9E"></path>
+                    <path d="M22 28C33 28 42 38 42 50C42 62 33 72 22 72C11 72 3 62 3 50C3 38 11 28 22 28ZM22 36C15.500 36 11 42 11 50C11 58 15.500 64 22 64C28.500 64 34 58 34 50C34 42 28.500 36 22 36Z" fill="#DDAF60" fill-rule="evenodd"></path>
+                    <path d="M6 45C8 37 14 31 22 30.500" fill="none" stroke="#F6DC9E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M16 61V47A6.500 6.500 0 0 1 29 47V61Z" fill="#3A2A7E"></path>
+                    <path d="M16 61V47A6.500 6.500 0 0 1 29 47V61Z" fill="none" stroke="#F6DC9E" stroke-width="1.8"></path>
+                    <circle cx="26" cy="53" r="1.2" fill="#F6DC9E"></circle>
+                    <circle cx="22" cy="47" r="1.8" fill="#FFF1CB"></circle>
+                    <circle cx="22" cy="25.5" r="3" fill="#F6DC9E"></circle>
+                    <circle cx="22" cy="74.5" r="3" fill="#F6DC9E"></circle>
+                  </g>
+                </svg>
+                <span data-i18n="pv-d5">que deje de usarlo</span>
+              </li>
+            </ul>
+            <p data-i18n="pv-derechos-2">Escríbeme desde Contacto y te respondo antes de un mes, sin coste. Si dejaste algo en el Pozo o una frase en la gruta, cuéntame qué escribiste y qué día fue, más o menos, para que pueda encontrarlo.</p>
+            <p><span data-i18n="pv-derechos-3">Si crees que no he cuidado bien lo tuyo, puedes reclamar ante la autoridad de protección de datos de tu país. En España es la</span> <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer" lang="es">Agencia Española de Protección de Datos</a>.</p>
+          </div>
+        </div>
+        <div class="parte-ley">
+          <h2 class="titulo-seccion letra-titulo" data-i18n="pv-menores">Si tienes menos de 16 años</h2>
+          <div class="texto">
+            <p data-i18n="pv-menores-1">Antes de dejar algo aquí, habla con tu madre, tu padre o la persona que te cuida.</p>
+          </div>
+        </div>
+        <p class="nota" data-i18n="pv-nota">Última revisión: 29 de diciembre de 2026. Si algo cambia, lo contaré en esta página.</p>
+      </section>
+    </div>
+
+    <!-- El sobre -->
+    <div class="sobre" aria-hidden="true">
+      <svg class="solapa" viewBox="0 0 1440 200" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="pv-so1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#236159"></stop>
+            <stop offset="1" stop-color="#143F3B"></stop>
+          </linearGradient>
+          <linearGradient id="pv-so2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1D554E"></stop>
+            <stop offset="1" stop-color="#143F3B"></stop>
+          </linearGradient>
+        </defs>
+        <path d="M0 0L726 201H0Z" fill="url(#pv-so1)"></path>
+        <path d="M1440 0L714 201H1440Z" fill="url(#pv-so2)"></path>
+        <path d="M0 0L720 198L1440 0" fill="none" stroke="#3F7C71" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+      </svg>
+      <div class="lacre">
+        <svg viewBox="0 0 100 100">
+          <path d="M98.8 53.9Q98.8 57.7 97.2 61.3Q95.5 64.8 93.2 67.8Q90.8 70.8 88.9 73.8Q86.9 76.8 85.1 80.0Q83.2 83.2 80.5 85.8Q77.8 88.3 74.4 89.8Q71.0 91.3 67.5 92.2Q64.0 93.2 60.6 94.1Q57.1 94.9 53.6 95.1Q50.0 95.4 46.5 94.6Q43.1 93.9 39.7 93.0Q36.3 92.1 32.7 91.7Q29.0 91.3 25.0 90.5Q21.1 89.8 17.8 87.7Q14.5 85.5 12.4 82.1Q10.4 78.8 9.1 75.2Q7.7 71.5 6.6 68.0Q5.6 64.4 5.2 60.8Q4.8 57.2 5.3 53.6Q5.8 50.0 6.4 46.6Q6.9 43.2 7.0 39.6Q7.1 36.0 7.5 32.3Q8.0 28.6 9.8 25.4Q11.7 22.2 14.6 19.8Q17.4 17.4 20.3 15.3Q23.2 13.1 26.0 10.8Q28.8 8.4 32.1 6.6Q35.3 4.7 38.9 3.9Q42.6 3.1 46.3 2.7Q50.0 2.4 53.8 2.2Q57.6 2.0 61.3 2.8Q65.1 3.6 68.1 6.0Q71.2 8.4 73.5 11.5Q75.7 14.6 78.0 17.2Q80.3 19.7 82.9 21.9Q85.6 24.1 88.1 26.7Q90.6 29.3 92.3 32.5Q94.0 35.7 95.3 39.2Q96.7 42.6 97.7 46.3Z" fill="#A93A30"></path>
+          <path d="M12 36C20 14 46 4 68 11" fill="none" stroke="#DB7A66" stroke-width="3.400" stroke-linecap="round" opacity=".8"></path>
+          <path d="M89 62C82 84 58 95 36 90" fill="none" stroke="#73221C" stroke-width="4" stroke-linecap="round" opacity=".7"></path>
+          <circle cx="50" cy="50" r="33" fill="#962F27"></circle>
+          <path d="M50 17A33 33 0 0 0 17 50" fill="none" stroke="#6D1F19" stroke-width="2.400" stroke-linecap="round"></path>
+          <path d="M50 83A33 33 0 0 0 83 50" fill="none" stroke="#D06C5A" stroke-width="2.400" stroke-linecap="round"></path>
+          <g transform="translate(43 74) rotate(16) scale(3.100)">
+            <path d="M0 0C.6-1.6 1.2-2.2.9-3.4C2.2-3.2 3.3-4 3.2-5.3C2.8-6 2-6.2 1.9-6.9C3.2-6.9 4.3-7.9 4-9.4C3.5-10.2 2.5-10.3 2.3-11C3.2-11.3 3.8-12.4 3.3-13.6C2.5-15.2 1.2-15.6 0-16.6C-1.2-15.6-2.5-15.2-3.3-13.6C-3.8-12.4-3.2-11.3-2.3-11C-2.5-10.3-3.5-10.2-4-9.4C-4.3-7.9-3.2-6.9-1.9-6.9C-2-6.2-2.8-6-3.2-5.3C-3.3-4-2.2-3.2-.9-3.4C-1.2-2.2-.6-1.6 0 0Z" fill="#6D1F19" transform="translate(.45 .45)"></path>
+            <path d="M0 0C.6-1.6 1.2-2.2.9-3.4C2.2-3.2 3.3-4 3.2-5.3C2.8-6 2-6.2 1.9-6.9C3.2-6.9 4.3-7.9 4-9.4C3.5-10.2 2.5-10.3 2.3-11C3.2-11.3 3.8-12.4 3.3-13.6C2.5-15.2 1.2-15.6 0-16.6C-1.2-15.6-2.5-15.2-3.3-13.6C-3.8-12.4-3.2-11.3-2.3-11C-2.5-10.3-3.5-10.2-4-9.4C-4.3-7.9-3.2-6.9-1.9-6.9C-2-6.2-2.8-6-3.2-5.3C-3.3-4-2.2-3.2-.9-3.4C-1.2-2.2-.6-1.6 0 0Z" fill="#C4503F"></path>
+            <path d="M0 2.500V-14M0 -4l2 -1.300M0 -4l-2 -1.300M0 -8l2.500 -1.500M0 -8l-2.500 -1.500M0 -11.500l1.600 -1.100M0 -11.500l-1.600 -1.100" stroke="#7E261F" stroke-width=".55" fill="none" stroke-linecap="round"></path>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </main>
+  <footer class="pie">
+    <div class="ancho pie-columnas">
+      <div>
+        <a class="pie-inicio" href="index.html" aria-label="Arruda Van der Ley, inicio" data-i18n-aria="a-inicio">
+          <img class="pie-marca" src="assets/marca-autor.webp" alt="" width="300" height="110">
+        </a>
+        <button class="compartir letra-titulo" id="compartir" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 10.7L15.7 6.5M8.3 13.3L15.7 17.5"></path><circle cx="6" cy="12" r="2.8"></circle><circle cx="18" cy="5.2" r="2.8"></circle><circle cx="18" cy="18.8" r="2.8"></circle></svg>
+          <span data-i18n="compartir">Compartir esta página</span>
+        </button>
+        <p class="aviso" id="compartir-aviso" role="status" hidden></p>
+      </div>
+      <div>
+        <ul class="letra-titulo">
+          <li><a href="gael.html">Gael</a></li>
+          <li><a href="gaelylosquesequedan.html" lang="es">Los que se quedan</a></li>
+          <li><a href="universogael.html" data-i18n="nav-universo">Universo Gael</a></li>
+          <li><a href="aventurasintrospectivas.html" data-i18n="aventuras">Aventuras Introspectivas</a></li>
+          <li><a href="robot-literario.html" data-i18n="robot">Robot Literario</a></li>
+          <li><a href="contacto.html" data-i18n="contacto">Contacto</a></li>
+          <li><a href="accesibilidad.html" data-i18n="accesibilidad">Accesibilidad</a></li>
+          <li><a href="privacidad.html" aria-current="page" data-i18n="privacidad">Privacidad</a></li>
+        </ul>
+        <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
+          <button type="button" data-idioma="es" aria-pressed="true" aria-label="Español">ES</button>
+          <button type="button" data-idioma="en" aria-pressed="false" aria-label="English">EN</button>
+          <button type="button" data-idioma="pt" aria-pressed="false" aria-label="Português">PT</button>
+        </div>
+        <p class="derechos">© 2026<span id="anio"></span> Arruda Van der Ley. <span data-i18n="derechos">Todos los derechos reservados.</span></p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+// ===== Idiomas =====
+// El español está escrito en la propia página. Aquí van el inglés y el portugués.
+// Cada texto se une con su traducción por la clave que lleva en data-i18n.
+const traducciones = {
+  es: {
+    "titulo": "Privacidad — Arruda Van der Ley",
+    "menu-cerrar": "Cerrar",
+    "copiado": "Enlace copiado",
+  },
+  en: {
+    "titulo": "Privacy — Arruda Van der Ley",
+    "menu-cerrar": "Close",
+    "copiado": "Link copied",
+    "saltar": "Skip to content",
+    "menu-abrir": "Menu",
+    "nav-universo": "Gael Universe",
+    "nav-autor": "The author",
+    "aventuras": "Introspective Adventures",
+    "robot": "Literary Robot",
+    "contacto": "Contact",
+    "accesibilidad": "Accessibility",
+    "privacidad": "Privacy",
+    "compartir": "Share this page",
+    "derechos": "All rights reserved.",
+    "pv-intro": "What you entrust to me is yours. Here is what this site keeps, what for, and how to ask me to delete it.",
+    "pv-pocas": "In a few words",
+    "pv-b1": "This site uses no cookies and does not count your visits.",
+    "pv-b2": "If you write to me, I use your email only to reply.",
+    "pv-b3": "Anyone can read what you leave in the Well, or the line you share from your letter, without your name.",
+    "pv-b4": "Your letter is not kept here. You write it on your own device and take it with you.",
+    "pv-b5": "You can ask me to delete what is yours whenever you want.",
+    "pv-firma": "The person responsible for all this is me, Arruda Van der Ley.",
+    "pv-escribe": "Write to me",
+    "pv-que": "What is kept, page by page",
+    "pv-t1": "When you visit the site",
+    "pv-p1": "I keep nothing about your visit. There are no cookies, ads, or counters here. Your browser remembers the language you choose and what you write in Introspective Adventures, and that copy never leaves your device.",
+    "pv-p1b": "The site lives on GitHub. For security, GitHub records the IP address of whoever visits, which is the number your device uses to connect to the internet. The other companies that help me can also see it, when you use their part. Further down I tell you what each one does.",
+    "pv-t2": "When you write to me from Contact",
+    "pv-p2": "I keep your name, your email, the subject, and the message. They reach me through Formspree, and I use them only to reply. I delete them when they are no longer needed, within a year at most. If you send me a review, I won’t publish it without asking you first.",
+    "pv-t3": "When you leave something in the Well",
+    "pv-p3": "What you choose, what you write, and the day you leave it are kept. I don’t ask for your name or your email. It stays in everyone’s view, with no end date. If one day you want it gone, tell me what you left and I will take it out of the Well.",
+    "pv-t4": "When you write a letter in The Correspondence",
+    "pv-p4": "The letter, what you leave behind, and what you write about your talisman stay on your device. They never reach me. They are deleted when you start another correspondence. If the device isn’t yours alone, do that before you go.",
+    "pv-p4b": "Only the line you choose to share is kept, with your talisman and the day you leave it, without your name. It stays in everyone’s view, with no end date. If one day you want it gone, tell me which one it is and I will take it out of the cave.",
+    "pv-p4c": "Until December 29, 2026, letters were kept. If you sent one, write to me and I will return it to you or delete it.",
+    "pv-t5": "When you look at The Night Sky or use Literary Robot",
+    "pv-p5": "Nothing is kept. Literary Robot reads your text inside your own browser, and the text never leaves it.",
+    "pv-t6": "When you buy a book",
+    "pv-p6": "You buy it from Amazon or another bookstore, under its own privacy rules. No data about you reaches me. Some links first go through mybook.to, which finds the store in your country and has its own rules too.",
+    "pv-porque": "Why I can keep it",
+    "pv-porque-1": "Because you entrust it to me. When you send a message, leave something in the Well, or share a line, you give me your permission to use it as I describe here. The law calls it consent (Article 6(1)(a) of the General Data Protection Regulation). You can withdraw it whenever you want, and then I delete what you left.",
+    "pv-porque-2": "You can explore the whole site without leaving anything. If you do leave something, you don’t need to talk about your health, your beliefs, or other people’s lives.",
+    "pv-quien": "Who else is involved",
+    "pv-quien-1": "I don’t sell or give away your data. Four companies from the United States help me keep the site running, and each one explains on its own page how it takes care of data.",
+    "pv-e1": "Where the site lives.",
+    "pv-e2": "It brings me the messages from Contact.",
+    "pv-e3": "It receives what you leave in the Well and the lines you share, and passes them on to Turso.",
+    "pv-e4": "It keeps them on a server in São Paulo, Brazil, and shows them to anyone who opens Introspective Adventures. It belongs to the company Supabase.",
+    "pv-quien-2": "This means some data leaves the European Union. Since January 2026, the European Commission has recognized that Brazil protects it in a similar way. GitHub and Cloudflare take part in the privacy framework between the European Union and the United States, and Formspree uses the clauses that the Commission itself approved for these cases.",
+    "pv-derechos": "Your rights",
+    "pv-derechos-1": "The keys are yours. You can ask me at any time to:",
+    "pv-d1": "see what I have of yours",
+    "pv-d2": "correct it",
+    "pv-d3": "delete it",
+    "pv-d4": "let you take it with you",
+    "pv-d5": "stop using it",
+    "pv-derechos-2": "Write to me from Contact and I will reply within a month, at no cost. If you left something in the Well or a line in the cave, tell me what you wrote and roughly what day it was, so I can find it.",
+    "pv-derechos-3": "If you think I haven’t taken good care of what is yours, you can complain to the data protection authority in your country. In Spain it is the",
+    "pv-menores": "If you are under 16",
+    "pv-menores-1": "Before you leave anything here, talk to your mother, your father, or the person who takes care of you.",
+    "pv-nota": "Last reviewed: December 29, 2026. If anything changes, I will say so on this page.",
+    "a-principal": "Main",
+    "a-menu": "Menu",
+    "a-idioma": "Language",
+    "a-inicio": "Arruda Van der Ley, home",
+    "a-hueco": "The hollow of an oak, at night. Inside are letters tied with cord and a lit lantern. Beside it, a bird waits on a branch.",
+  },
+  pt: {
+    "titulo": "Privacidade — Arruda Van der Ley",
+    "menu-cerrar": "Fechar",
+    "copiado": "Link copiado",
+    "saltar": "Pular para o conteúdo",
+    "menu-abrir": "Menu",
+    "nav-universo": "Universo Gael",
+    "nav-autor": "O autor",
+    "aventuras": "Aventuras Introspectivas",
+    "robot": "Robot Literario",
+    "contacto": "Contato",
+    "accesibilidad": "Acessibilidade",
+    "privacidad": "Privacidade",
+    "compartir": "Compartilhar esta página",
+    "derechos": "Todos os direitos reservados.",
+    "pv-intro": "O que você me confia é seu. Aqui eu conto o que este site guarda, para quê, e como me pedir que apague.",
+    "pv-pocas": "Em poucas palavras",
+    "pv-b1": "Este site não usa cookies nem conta suas visitas.",
+    "pv-b2": "Se você me escreve, uso seu e-mail só para responder.",
+    "pv-b3": "O que você deixa no Poço, ou a frase que compartilha da sua carta, pode ser lido por qualquer pessoa, sem o seu nome.",
+    "pv-b4": "Sua carta não fica guardada aqui. Você a escreve no seu aparelho e a leva com você.",
+    "pv-b5": "Você pode me pedir que apague o que é seu quando quiser.",
+    "pv-firma": "Quem responde por tudo isto sou eu, Arruda Van der Ley.",
+    "pv-escribe": "Escreva para mim",
+    "pv-que": "O que se guarda, página por página",
+    "pv-t1": "Quando você visita o site",
+    "pv-p1": "Eu não guardo nada da sua visita. Aqui não há cookies, anúncios nem contadores. Seu navegador lembra o idioma que você escolhe e o que você escreve em Aventuras Introspectivas, e essa cópia não sai do seu aparelho.",
+    "pv-p1b": "O site vive no GitHub. Por segurança, o GitHub registra o endereço IP de quem entra, que é o número com que o seu aparelho se conecta à internet. As outras empresas que me ajudam também podem vê-lo, quando você usa a parte delas. Mais abaixo eu conto o que cada uma faz.",
+    "pv-t2": "Quando você me escreve pelo Contato",
+    "pv-p2": "Guardo seu nome, seu e-mail, o motivo e a mensagem. Eles chegam a mim pelo Formspree, e uso só para responder. Apago quando já não fazem falta, no máximo depois de um ano. Se você me mandar uma resenha, não a publico sem perguntar antes.",
+    "pv-t3": "Quando você deixa algo no Poço",
+    "pv-p3": "Fica guardado o que você escolhe, o que escreve e o dia em que deixa. Não peço nome nem e-mail. Fica à vista de todo mundo, sem data para acabar. Se um dia quiser tirar, me diga o que deixou e eu tiro do Poço.",
+    "pv-t4": "Quando você escreve uma carta em A Correspondência",
+    "pv-p4": "A carta, o que você deixa para trás e o que escreve sobre o seu talismã ficam no seu aparelho. A mim não chegam. São apagados quando você começa outra correspondência. Se o aparelho não é só seu, faça isso antes de ir embora.",
+    "pv-p4b": "Só fica guardada a frase que você decide compartilhar, com o seu talismã e o dia em que a deixa, sem o seu nome. Fica à vista de todo mundo, sem data para acabar. Se um dia quiser tirá-la, me diga qual é e eu a tiro da gruta.",
+    "pv-p4c": "Até 29 de dezembro de 2026, as cartas ficavam guardadas. Se você enviou uma, me escreva e eu a devolvo ou apago.",
+    "pv-t5": "Quando você olha O Céu Noturno ou usa o Robot Literario",
+    "pv-p5": "Não se guarda nada. O Robot Literario lê seu texto dentro do seu próprio navegador, e o texto não sai de lá.",
+    "pv-t6": "Quando você compra um livro",
+    "pv-p6": "A compra é feita na Amazon ou em outra livraria, com as normas de privacidade dela. Nenhum dado seu chega a mim. Alguns links passam antes por mybook.to, que procura a loja do seu país e também tem suas normas.",
+    "pv-porque": "Por que posso guardar",
+    "pv-porque-1": "Porque você me confia. Ao enviar uma mensagem, deixar algo no Poço ou compartilhar uma frase, você me dá sua permissão para usar isso como conto aqui. A lei chama isso de consentimento (artigo 6.1.a do Regulamento Geral sobre a Proteção de Dados). Você pode retirá-la quando quiser, e então eu apago o que deixou.",
+    "pv-porque-2": "Você pode percorrer o site inteiro sem deixar nada. Se deixar algo, não é preciso falar da sua saúde, das suas crenças nem da vida de outras pessoas.",
+    "pv-quien": "Quem mais participa",
+    "pv-quien-1": "Não vendo nem dou seus dados. Para que o site funcione, quatro empresas dos Estados Unidos me ajudam, e cada uma explica na sua página como cuida dos dados.",
+    "pv-e1": "Onde o site vive.",
+    "pv-e2": "Traz para mim as mensagens do Contato.",
+    "pv-e3": "Recebe o que você deixa no Poço e as frases que compartilha, e passa tudo para a Turso.",
+    "pv-e4": "Guarda tudo em um servidor em São Paulo, no Brasil, e mostra a quem abre Aventuras Introspectivas. É da empresa Supabase.",
+    "pv-quien-2": "Por isso alguns dados saem da União Europeia. Desde janeiro de 2026, a Comissão Europeia reconhece que o Brasil os protege de forma parecida. O GitHub e a Cloudflare participam do acordo de privacidade entre a União Europeia e os Estados Unidos, e o Formspree usa as cláusulas que a própria Comissão aprovou para esses casos.",
+    "pv-derechos": "Seus direitos",
+    "pv-derechos-1": "As chaves são suas. Você pode me pedir quando quiser:",
+    "pv-d1": "ver o que tenho seu",
+    "pv-d2": "corrigir",
+    "pv-d3": "apagar",
+    "pv-d4": "levar com você",
+    "pv-d5": "que eu deixe de usar",
+    "pv-derechos-2": "Escreva para mim pelo Contato e respondo em menos de um mês, sem custo. Se deixou algo no Poço ou uma frase na gruta, me conte o que escreveu e mais ou menos que dia foi, para que eu possa encontrar.",
+    "pv-derechos-3": "Se você acha que não cuidei bem do que é seu, pode reclamar à autoridade de proteção de dados do seu país. No Brasil é a ANPD, e na Espanha, a",
+    "pv-menores": "Se você tem menos de 16 anos",
+    "pv-menores-1": "Antes de deixar algo aqui, fale com sua mãe, seu pai ou a pessoa que cuida de você.",
+    "pv-nota": "Última revisão: 29 de dezembro de 2026. Se algo mudar, contarei nesta página.",
+    "a-principal": "Principal",
+    "a-menu": "Menu",
+    "a-idioma": "Idioma",
+    "a-inicio": "Arruda Van der Ley, início",
+    "a-hueco": "O oco de um carvalho, à noite. Dentro há cartas atadas com um cordão e uma lamparina acesa. Ao lado, um pássaro espera num galho.",
+  },
+};
+
+const guardar = (clave, valor) => { try { localStorage.setItem(clave, valor); } catch (e) {} };
+const guardado = clave => { try { return localStorage.getItem(clave); } catch (e) { return null; } };
+document.querySelectorAll('[data-i18n]').forEach(e => { traducciones.es[e.dataset.i18n] = e.textContent; });
+document.querySelectorAll('[data-i18n-alt]').forEach(e => { traducciones.es[e.dataset.i18nAlt] = e.alt; });
+document.querySelectorAll('[data-i18n-aria]').forEach(e => { traducciones.es[e.dataset.i18nAria] = e.getAttribute('aria-label'); });
+
+let idioma = 'es';
+const texto = clave => traducciones[idioma][clave] || traducciones.es[clave] || '';
+const poner = (elemento, clave) => { elemento.dataset.i18n = clave; elemento.textContent = texto(clave); };
+
+function aplicarIdioma(nuevo) {
+  idioma = traducciones[nuevo] ? nuevo : 'es';
+  document.documentElement.lang = idioma;
+  document.title = texto('titulo');
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = texto(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(e => { e.alt = texto(e.dataset.i18nAlt); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', texto(e.dataset.i18nAria)); });
+  document.querySelectorAll('[data-idioma]').forEach(b => b.setAttribute('aria-pressed', b.dataset.idioma === idioma));
+  guardar('gael-lang', idioma);
+}
+document.querySelectorAll('[data-idioma]').forEach(b => b.addEventListener('click', () => aplicarIdioma(b.dataset.idioma)));
+
+// ===== Menú del teléfono =====
+const cabecera = document.getElementById('cabecera');
+const botonMenu = document.getElementById('boton-menu');
+const menu = document.getElementById('menu');
+
+function ponerMenu(abierto) {
+  menu.hidden = !abierto;
+  cabecera.dataset.abierto = abierto ? 'si' : 'no';
+  botonMenu.setAttribute('aria-expanded', abierto);
+  if (abierto) poner(botonMenu, 'menu-cerrar'); else poner(botonMenu, 'menu-abrir');
+}
+botonMenu.addEventListener('click', () => ponerMenu(menu.hidden));
+menu.addEventListener('click', e => { if (e.target.closest('a')) ponerMenu(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !menu.hidden) { ponerMenu(false); botonMenu.focus(); }
+});
+window.addEventListener('resize', () => { if (window.innerWidth >= 900 && !menu.hidden) ponerMenu(false); });
+
+
+// ===== Compartir =====
+const avisoCompartir = document.getElementById('compartir-aviso');
+document.getElementById('compartir').addEventListener('click', async () => {
+  const direccion = document.querySelector('link[rel="canonical"]').href;
+  if (navigator.share) {
+    try { await navigator.share({ title: document.title, url: direccion }); } catch (e) {}
+    return;
+  }
+  avisoCompartir.hidden = false;
+  try {
+    await navigator.clipboard.writeText(direccion);
+    poner(avisoCompartir, 'copiado');
+  } catch (e) {
+    avisoCompartir.textContent = direccion;
+  }
+  setTimeout(() => { avisoCompartir.hidden = true; }, 4000);
+});
+
+
+// ===== Año del pie =====
+const anio = new Date().getFullYear();
+if (anio > 2026) document.getElementById('anio').textContent = ' - ' + anio;
+
+aplicarIdioma(guardado('gael-lang') || 'es');
+</script>
+</body>
+</html>
