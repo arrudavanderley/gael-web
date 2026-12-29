@@ -358,7 +358,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
 /* ----- El día: el libro nuevo ----- */
 .dia {
   position: relative;
-  padding: 106px 0 372px;
+  padding: 106px 0 390px;
   background: linear-gradient(#F3F1F0 0, #F3F1F0 36%, #F5E8DE 55%, #F3D8C4 74%, #EDC4AF 90%, #E2B3AB 100%);
 }
 .sol {
@@ -383,6 +383,13 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
 .libro-gancho { font-size: 20px; line-height: 1.34; margin-bottom: 16px; text-wrap: balance; }
 .libro-cuando { font-size: 17px; line-height: 1.35; margin-top: 10px; text-wrap: balance; }
 .web .libro .boton { min-height: 48px; padding: 6px 20px 9px; font-size: 19px; }
+.libro-genero { font-size: 20px; line-height: 1.42; text-wrap: pretty; }
+.libro-nuevo .libro-genero { grid-column: 1/-1; }
+.libro-gael .libro-genero { margin-bottom: 16px; font-size: 18px; line-height: 1.36; text-wrap: balance; }
+.voz { position: relative; z-index: 5; margin-top: 58px; }
+.voz-frase { font-size: 27px; line-height: 1.24; color: #F6F1E6; text-wrap: pretty; }
+.voz-quien { margin-top: 14px; }
+.enlace { display: inline-flex; align-items: center; min-height: 48px; margin-top: 2px; color: #F3DCB0; }
 
 /* ----- La noche: «Gael» y el universo ----- */
 .noche {
@@ -704,7 +711,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   .marca { gap: 14px; }
   .web .nombre { font-size: 30px; }
   .dia {
-    height: 590px;
+    height: 622px;
     padding: 0;
     background: linear-gradient(#F3F1F0 0, #F3F1F0 40%, #F5E8DE 60%, #F3D8C4 78%, #EDC4AF 92%, #E2B3AB 100%);
   }
@@ -713,14 +720,29 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   .libro-nuevo {
     position: absolute;
     left: max(48px, calc(50% - 600px));
-    top: 132px;
+    top: 122px;
     width: 500px;
     margin: 0;
     padding: 0;
     grid-template-columns: minmax(0, 1fr) 204px;
-    gap: 30px;
+    gap: 22px 30px;
   }
+  .libro-nuevo .libro-genero { order: 3; font-size: 21px; }
   .libro-nuevo .libro-portada { order: 2; }
+  .voz {
+    position: absolute;
+    left: calc(50% + min(54px, 4vw));
+    right: max(48px, calc(50% - 600px));
+    width: auto;
+    top: min(296px, calc(19vw + 22px));
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 28px;
+  }
+  .voz-frase { flex: 0 0 100%; margin-bottom: 8px; font-size: 33px; line-height: 1.2; }
+  .voz-quien, .enlace { margin-top: 0; }
   .libro-gael {
     position: absolute;
     left: max(48px, calc(50% - 600px));
@@ -741,7 +763,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
     margin-left: calc(var(--a) * -.5);
     top: calc(var(--a) * -.77);
   }
-  .noche { padding-top: 450px; }
+  .noche { padding-top: 496px; }
   .estrellas {
     background-size: 1600px auto;
     -webkit-mask-image: linear-gradient(transparent 0, #000 210px);
@@ -774,6 +796,11 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   }
   .autor-foto { width: 300px; margin: 16px 0 16px 16px; }
   .autor p { max-width: 33em; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .libro-nuevo .libro-genero { max-width: calc(47.5vw - 58px); font-size: 20px; line-height: 1.38; }
+  .noche { padding-top: 610px; }
+  .voz { left: 48px; right: auto; width: min(740px, calc(100% - 96px)); top: 426px; }
 }
 @media (min-width: 900px) and (max-width: 1099px) {
   .web .cabecera-barra { gap: 16px; }
@@ -886,6 +913,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
           <a class="boton" href="gaelylosquesequedan.html" data-i18n="ver-libro">Ver el libro</a>
           <p class="libro-cuando" data-i18n="cuando">Publicado en enero de&nbsp;2027.</p>
         </div>
+        <p class="libro-genero" data-i18n="para-quien">Realismo mágico y fantasía para quienes tuvieron que irse, siguen esperando o deciden quedarse.</p>
       </section>
     </div>
 
@@ -906,9 +934,15 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
           <p class="libro-etiqueta letra-titulo" data-i18n="primera-novela">Primera novela</p>
           <h2 class="libro-titulo letra-titulo">Gael</h2>
           <p class="libro-gancho" data-i18n="lema">Atrévete a escuchar tus propios silencios.</p>
+          <p class="libro-genero" data-i18n="generos">Aventura introspectiva, realismo mágico y fantasía.</p>
           <a class="boton" href="gael.html" data-i18n="ver-libro">Ver el libro</a>
         </div>
       </section>
+      <figure class="voz ancho">
+        <blockquote class="voz-frase letra-titulo" data-i18n="voz">“GAEL tiene una prosa poética, una atmósfera que te atrapa y un protagonista que te rompe el corazón.”</blockquote>
+        <figcaption class="voz-quien" data-i18n="voz-quien">Alex, desde Alemania</figcaption>
+        <a class="enlace" href="gael.html#resenas" data-i18n="voces">Lo que dicen los lectores</a>
+      </figure>
 
       <!-- Universo Gael -->
       <section class="universo ancho" id="universo">
@@ -1264,7 +1298,12 @@ const traducciones = {
     "novela-nueva": "New novel",
     "gancho": "Every sunset, the world calls the roll.",
     "cuando": "Published January 2027, in Spanish.",
+    "para-quien": "Magical realism and fantasy for those who had to leave, are still waiting, or decide to stay.",
     "primera-novela": "First novel",
+    "generos": "Introspective adventure, magical realism, and fantasy.",
+    "voz": "“GAEL has poetic prose, an atmosphere that pulls you in, and a protagonist who breaks your heart.”",
+    "voz-quien": "Alex, from Germany",
+    "voces": "What readers say",
     "universo-intro": "The two novels share one world. These pages are for staying in it a little longer.",
     "temas": "The themes of the story",
     "temas-texto": "Memory, learning, compassion, nature, and other paths that run through the story.",
@@ -1348,7 +1387,12 @@ const traducciones = {
     "novela-nueva": "Novo romance",
     "gancho": "A cada entardecer, o mundo faz a chamada.",
     "cuando": "Publicado em janeiro de\u00a02027, em espanhol.",
+    "para-quien": "Realismo mágico e fantasia para quem teve que partir, continua esperando ou decide ficar.",
     "primera-novela": "Primeiro romance",
+    "generos": "Aventura introspectiva, realismo mágico e fantasia.",
+    "voz": "“GAEL tem uma prosa poética, uma atmosfera que te envolve e um protagonista que te parte o coração.”",
+    "voz-quien": "Alex, da Alemanha",
+    "voces": "O que dizem os leitores",
     "universo-intro": "Os dois romances compartilham um mesmo mundo. Estas páginas são para ficar nele mais um pouco.",
     "temas": "Os temas da obra",
     "temas-texto": "A memória, a aprendizagem, a compaixão, a natureza e outros caminhos que atravessam a história.",
