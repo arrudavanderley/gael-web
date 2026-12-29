@@ -378,7 +378,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   display: grid;
   grid-template-columns: 130px minmax(0, 1fr);
   gap: 20px;
-  align-items: start;
+  align-items: center;
 }
 .libro-segundo { padding-top: 14px; }
 .libro-gael { padding-top: 196px; }
@@ -520,7 +520,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
 .tarjeta:nth-child(5) { background: linear-gradient(#1D3263, #3B4A82 58%, #5C4679); }
 .tarjeta:nth-child(7) { background: linear-gradient(#F5DCCB, #FAE6CD 52%, #FEF2DE); }
 .tarjeta:nth-child(8) { background: linear-gradient(#FBEBD6, #FAF4E9 60%, #F8F7F4); }
-.tarjeta-libro { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 15px; align-items: end; }
+.tarjeta-libro { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 15px; align-items: center; }
 .tarjeta-libro img { border-radius: 2px; box-shadow: 0 10px 20px -8px rgba(3, 8, 20, .6); }
 .tarjeta-libro b { display: block; font-size: 20px; line-height: 1.12; text-wrap: balance; }
 .tarjeta-libro a {
@@ -528,6 +528,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   align-items: center;
   min-height: 44px;
   margin-bottom: -10px;
+  padding: 10px 0;
   line-height: 1.2;
 }
 
@@ -704,9 +705,10 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   .web .nombre { font-size: 15px; }
 }
 @media (min-width: 600px) {
-  .libro { grid-template-rows: auto 1fr; row-gap: 12px; }
-  .libro-portada { grid-row: 1/3; }
-  .libro-genero { grid-column: 2; grid-row: 2; }
+  .libro { grid-template-rows: 1fr auto auto 1fr; row-gap: 0; }
+  .libro-portada { grid-row: 1/5; }
+  .libro>div { grid-row: 2; }
+  .libro-genero { grid-column: 2; grid-row: 3; margin-top: 12px; }
 }
 
 /* ----- Ordenador ----- */
@@ -750,13 +752,13 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
     margin: 0;
     padding: 0;
     grid-template-columns: minmax(0, 1fr) 204px;
-    gap: 14px 30px;
+    gap: 0 30px;
   }
   .libro-segundo { top: 122px; }
   .libro-gael { top: 64px; }
   .libro-portada { grid-column: 2; }
-  .libro>div { grid-column: 1; grid-row: 1; }
-  .libro-genero { grid-column: 1; font-size: 21px; line-height: 1.36; }
+  .libro>div { grid-column: 1; }
+  .libro-genero { grid-column: 1; margin-top: 14px; font-size: 21px; line-height: 1.36; }
   .web .libro-titulo { font-size: 43px; }
   .libro-gancho { font-size: 22px; }
   .roble {

@@ -974,7 +974,15 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   .mirada { padding: 20px 0 150px; }
   .loma { top: -78px; height: 80px; }
   .invitacion { padding: 40px 0 80px; }
-  .invitacion .dos-columnas>div { position: sticky; top: 110px; align-self: start; }
+  .invitacion-texto {
+    position: sticky;
+    top: 63px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc((100% - 108px)/4);
+    margin-top: 6px;
+  }
   .pila { gap: 34px; margin-top: 6px; }
   .puerta { top: 36px; }
   .puerta:nth-child(2) { top: 54px; }
@@ -1288,11 +1296,13 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
       <section class="invitacion">
         <div class="ancho dos-columnas">
           <div>
-            <h2 class="titulo-seccion letra-titulo" data-i18n="universo-s6-h2">Una invitación</h2>
-            <div class="texto">
-              <p data-i18n="universo-s6-p1">Cada persona encuentra su propio camino dentro de una historia.</p>
-              <p data-i18n="universo-s6-p2">Las dos novelas se pueden leer por separado. Si prefieres empezar por el principio, lee antes “Gael”.</p>
-              <p data-i18n="universo-s6-p3">Y si una de las nueve preguntas se queda contigo, llévatela de paseo. No corre prisa.</p>
+            <div class="invitacion-texto">
+              <h2 class="titulo-seccion letra-titulo" data-i18n="universo-s6-h2">Una invitación</h2>
+              <div class="texto">
+                <p data-i18n="universo-s6-p1">Cada persona encuentra su propio camino dentro de una historia.</p>
+                <p data-i18n="universo-s6-p2">Las dos novelas se pueden leer por separado. Si prefieres empezar por el principio, lee antes “Gael”.</p>
+                <p data-i18n="universo-s6-p3">Y si una de las nueve preguntas se queda contigo, llévatela de paseo. No corre prisa.</p>
+              </div>
             </div>
           </div>
           <ul class="pila">
