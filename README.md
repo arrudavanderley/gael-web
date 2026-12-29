@@ -12,7 +12,7 @@ Repositorio oficial de la web de **Arruda Van der Ley**, autor de **Gael** y **G
 
 **Gael** es una novela de aventura introspectiva, realismo mágico y fantasía. Un joven condenado al olvido inicia una búsqueda a través de reinos donde la mentira brilla y el silencio es una sinfonía, para redescubrir quién es.
 
-**Gael y los que se quedan** es una novela de realismo mágico y fantasía para quienes tuvieron que irse, siguen esperando o deciden quedarse. Una historia sobre el hogar, la memoria y los lazos que nos salvan.
+**Gael y los que se quedan** es una novela de realismo mágico y fantasía. Una historia sobre el hogar, la memoria y los lazos que nos salvan.
 
 ### Sobre este repositorio
 
@@ -23,7 +23,7 @@ Este repo contiene el código fuente de la web oficial. Es una web editorial, cl
 - **`index.html`** — Página principal. Los dos libros, Universo Gael, frases y el autor.
 - **`gael.html`** — «Gael», en [/gael](https://arrudavanderley.com/gael). Sinopsis, primeras páginas, reseñas, compra y edición impresa.
 - **`gaelylosquesequedan.html`** — «Gael y los que se quedan», en [/gaelylosquesequedan](https://arrudavanderley.com/gaelylosquesequedan). Sinopsis, fragmento, compra y autor. Solo en español, como el libro.
-- **`universogael.html`** — Universo Gael. El viaje, los nueve temas de la obra con su mapa de estrellas, la mirada del autor, cuatro tarjetas que se amontonan y llevan a los dos libros, a Aventuras Introspectivas y a Robot Literario, y las tarjetas de compra.
+- **`universogael.html`** — Universo Gael. El viaje, los nueve temas con su mapa de estrellas y una pregunta para el lector en cada uno, la mirada del autor, cuatro tarjetas que se amontonan y llevan a los dos libros, a Aventuras Introspectivas y a Robot Literario, y las tarjetas de compra.
 - **`aventurasintrospectivas.html`** — Aventuras Introspectivas. Una noche que baja y entra, con tres experiencias. En El Cielo Nocturno, la luna se llena y las estrellas dibujan una de 31 figuras, cada una con un fragmento de «Gael». En El Pozo de los Tocafondos se deja un objeto en un pozo que comparten todas las visitas. En La Correspondencia se escribe una carta desde dentro de tres años, y vuelve en el momento en una hoja que se puede guardar.
 - **`accesibilidad.html`** — Declaración de accesibilidad. La luz de un faro se abre y se convierte en la página, y cada dibujo enseña lo que dice su apartado.
 - **`contacto.html`** — Formulario de contacto directo con el autor. Es una carta apoyada en la rama de un roble, a la hora en que se encienden las ventanas. Cuando el mensaje llega, un pájaro lo lleva al otro lado del mar y se enciende la ventana de la casa de la orilla.
