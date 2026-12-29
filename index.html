@@ -372,20 +372,22 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   box-shadow: 0 0 60px 26px rgba(252, 226, 192, .7);
 }
 .lomas { position: absolute; left: 0; bottom: -2px; width: 100%; height: 112px; }
-.libro { position: relative; z-index: 5; display: grid; gap: 20px; align-items: start; }
-.libro-segundo { grid-template-columns: 130px minmax(0, 1fr); padding-top: 14px; }
-.libro-gael { grid-template-columns: minmax(0, 1fr) 130px; padding-top: 196px; }
-.libro-gael .libro-portada { order: 2; }
+.libro {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.libro-segundo { padding-top: 14px; }
+.libro-gael { padding-top: 196px; }
 .libro-portada { display: block; text-decoration: none; }
-.libro-etiqueta { font-size: 18px; line-height: 1.3; color: #2D5124; }
-.libro-gael .libro-etiqueta { color: #F3DCB0; }
-.web .libro-titulo { font-size: 31px; line-height: 1.02; margin: 5px 0 9px; }
+.web .libro-titulo { font-size: 31px; line-height: 1.02; margin: 0 0 9px; }
 .libro-gancho { font-size: 20px; line-height: 1.34; margin-bottom: 16px; text-wrap: balance; }
 .libro-cuando { font-size: 17px; line-height: 1.35; margin-top: 10px; text-wrap: balance; }
 .web .libro .boton { min-height: 48px; padding: 6px 20px 9px; font-size: 19px; }
-.libro-genero { font-size: 20px; line-height: 1.42; text-wrap: pretty; }
-.libro-segundo .libro-genero { grid-column: 1/-1; }
-.libro-gael .libro-genero { margin-bottom: 16px; font-size: 18px; line-height: 1.36; text-wrap: balance; }
+.libro-genero { grid-column: 1/-1; font-size: 20px; line-height: 1.42; text-wrap: balance; }
 
 /* ----- La noche: «Gael» y el universo ----- */
 .noche {
@@ -605,6 +607,23 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   width: 39%;
   box-shadow: 1px 1px 0 #EFE6D2, 2px 2px 0 #CDBF9F, 3px 3px 0 #EFE6D2, 4px 4px 0 #CDBF9F, 5px 5px 0 #EFE6D2, 6px 6px 0 #B4A47F, 14px 14px 22px rgba(2, 6, 16, .6);
 }
+.edicion[data-libro=quedan] .papel {
+  box-shadow: 0 0 0 1px rgba(120, 108, 80, .35), 2px 2px 0 #EFE6D2, 3px 3px 0 #CDBF9F, 4px 4px 0 #EFE6D2, 5px 5px 0 #CDBF9F, 6px 6px 0 #EFE6D2, 7px 7px 0 #B4A47F, 14px 15px 22px rgba(30, 48, 24, .45);
+}
+.tapa-dura { width: 41%; }
+.edicion[data-libro=quedan] .tapa-dura {
+  border-radius: 3px;
+  box-shadow: 0 0 0 1.5px #D9D3C4, 5px 3px 0 1px #F4EEDF, 7px 4px 0 1px #DCD2BA, 9px 6px 0 2px #C9C1AE, 17px 18px 24px rgba(30, 48, 24, .5);
+}
+.tapa-dura::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5.5%;
+  width: 3px;
+  background: linear-gradient(90deg, rgba(60, 52, 34, .26), rgba(255, 255, 255, .5));
+}
 .lector {
   padding: 6px 6px 16px;
   border-radius: 9px;
@@ -678,6 +697,16 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   .web .nombre { font-size: 17px; }
   .web .libro .boton { padding: 6px 14px 9px; white-space: nowrap; }
 }
+@media (max-width: 299px) {
+  .libro { grid-template-columns: 100px minmax(0, 1fr); gap: 16px 14px; }
+  .marca img { width: 36px; }
+  .web .nombre { font-size: 15px; }
+}
+@media (min-width: 600px) {
+  .libro { grid-template-rows: auto 1fr; row-gap: 12px; }
+  .libro-portada { grid-row: 1/3; }
+  .libro-genero { grid-column: 2; grid-row: 2; }
+}
 
 /* ----- Ordenador ----- */
 @media (min-width: 900px) {
@@ -713,30 +742,21 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   }
   .sol { right: max(4%, calc(50% - 610px)); bottom: 56px; width: 150px; height: 150px; }
   .lomas { height: 150px; }
-  .libro-segundo {
+  .libro {
     position: absolute;
     left: max(48px, calc(50% - 600px));
-    top: 122px;
     width: 500px;
     margin: 0;
     padding: 0;
     grid-template-columns: minmax(0, 1fr) 204px;
-    gap: 22px 30px;
+    gap: 14px 30px;
   }
-  .libro-segundo .libro-genero { order: 3; font-size: 21px; }
-  .libro-segundo .libro-portada { order: 2; }
-  .libro-gael {
-    position: absolute;
-    left: max(48px, calc(50% - 600px));
-    top: 64px;
-    width: 500px;
-    margin: 0;
-    padding: 0;
-    grid-template-columns: minmax(0, 1fr) 204px;
-    gap: 30px;
-  }
+  .libro-segundo { top: 122px; }
+  .libro-gael { top: 64px; }
+  .libro-portada { grid-column: 2; }
+  .libro>div { grid-column: 1; grid-row: 1; }
+  .libro-genero { grid-column: 1; font-size: 21px; line-height: 1.36; }
   .web .libro-titulo { font-size: 43px; }
-  .libro-etiqueta { font-size: 20px; }
   .libro-gancho { font-size: 22px; }
   .roble {
     --a: min(670px, 49vw);
@@ -778,9 +798,6 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   }
   .autor-foto { width: 300px; margin: 16px 0 16px 16px; }
   .autor p { max-width: 33em; }
-}
-@media (min-width: 900px) and (max-width: 1199px) {
-  .libro-segundo .libro-genero { max-width: calc(47.5vw - 58px); font-size: 20px; line-height: 1.38; }
 }
 @media (min-width: 900px) and (max-width: 1099px) {
   .web .cabecera-barra { gap: 16px; }
@@ -882,18 +899,17 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
       <svg class="lomas" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74C160 40 300 62 470 84C640 104 760 60 930 46C1110 32 1280 66 1440 40V150H0Z" fill="#C3A4B2"></path><path d="M0 112C190 72 330 96 520 112C720 128 900 92 1080 86C1230 82 1340 104 1440 90V150H0Z" fill="#7F86AC"></path></svg>
 
       <!-- El segundo libro -->
-      <section class="libro libro-segundo ancho" aria-label="Segunda novela" data-i18n-aria="a-nueva">
+      <section class="libro libro-segundo ancho" aria-labelledby="titulo-quedan">
         <a class="libro-portada" href="gaelylosquesequedan.html" aria-label="Ver Gael y los que se quedan" data-i18n-aria="a-ver-quedan">
           <img class="portada-blanca" src="assets/portada-gaelylosquesequedan.webp" alt="Portada de Gael y los que se quedan, con las raíces de un roble arriba y su copa abajo" width="720" height="1080" fetchpriority="high" data-i18n-alt="a-tapa">
         </a>
         <div>
-          <p class="libro-etiqueta letra-titulo" data-i18n="novela-nueva">Segunda novela</p>
-          <h2 class="libro-titulo letra-titulo" lang="es">Gael y los que se quedan</h2>
+          <h2 class="libro-titulo letra-titulo" id="titulo-quedan" lang="es">Gael y los que se quedan</h2>
           <p class="libro-gancho" data-i18n="gancho">Cada atardecer, el mundo pasa lista.</p>
           <a class="boton" href="gaelylosquesequedan.html" data-i18n="ver-libro">Ver el libro</a>
           <p class="libro-cuando" data-i18n="cuando">Publicado en enero de&nbsp;2027.</p>
         </div>
-        <p class="libro-genero" data-i18n="para-quien">Realismo mágico y fantasía. Una historia sobre el hogar, la memoria y los lazos que nos salvan.</p>
+        <p class="libro-genero" data-i18n="para-quien">Realismo mágico y fantasía.</p>
       </section>
     </div>
 
@@ -906,18 +922,17 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
         <source type="image/avif" srcset="assets/roble.avif">
         <img class="roble" src="assets/roble.webp" alt="Un roble con la copa a la luz del día y las raíces en la noche, acabadas en nueve estrellas" width="1300" height="1495" srcset="assets/roble-960.webp 960w, assets/roble.webp 1300w" sizes="(max-width: 899px) 380px, 670px" fetchpriority="high" data-i18n-alt="a-roble">
       </picture>
-      <section class="libro libro-gael ancho" aria-label="Primera novela" data-i18n-aria="a-primera">
+      <section class="libro libro-gael ancho" aria-labelledby="titulo-gael">
         <a class="libro-portada" href="gael.html" aria-label="Ver Gael" data-i18n-aria="a-ver-gael">
           <img class="portada" src="assets/portada-gael.webp" alt="Portada de Gael, de Arruda Van der Ley" width="700" height="1092" loading="lazy" decoding="async" data-i18n-alt="a-portada">
         </a>
         <div>
-          <p class="libro-etiqueta letra-titulo" data-i18n="primera-novela">Primera novela</p>
-          <h2 class="libro-titulo letra-titulo">Gael</h2>
+          <h2 class="libro-titulo letra-titulo" id="titulo-gael">Gael</h2>
           <p class="libro-gancho" data-i18n="lema">Atrévete a escuchar tus propios silencios.</p>
-          <p class="libro-genero" data-i18n="generos">Aventura introspectiva, realismo mágico y fantasía.</p>
           <a class="boton" href="gael.html" data-i18n="ver-libro">Ver el libro</a>
           <p class="libro-cuando" data-i18n="cuando-gael">Publicado en mayo de&nbsp;2026.</p>
         </div>
+        <p class="libro-genero" data-i18n="generos">Aventura introspectiva, realismo mágico y fantasía.</p>
       </section>
 
       <!-- Universo Gael -->
@@ -1105,6 +1120,28 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
               <a class="boton" href="https://amazon.com/author/arrudavanderley" aria-label="Comprar Gael y los que se quedan, ebook en español" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-quedan-ebook-es">Comprar</a>
             </div>
           </li>
+          <li class="edicion" data-libro="quedan" style="--n: 1">
+            <img class="paisaje" src="assets/paisaje-dia.webp" alt="" width="4932" height="660" loading="lazy" decoding="async">
+            <div class="ejemplar papel">
+              <img src="assets/portada-gaelylosquesequedan.webp" alt="" width="720" height="1080" loading="lazy" decoding="async">
+            </div>
+            <div class="ficha">
+              <p class="lengua letra-titulo" lang="es">Español</p>
+              <p data-i18n="tapa-blanda">Tapa blanda</p>
+              <a class="boton" href="https://amazon.com/author/arrudavanderley" aria-label="Comprar Gael y los que se quedan, tapa blanda en español" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-quedan-papel-es">Comprar</a>
+            </div>
+          </li>
+          <li class="edicion" data-libro="quedan" style="--n: 2">
+            <img class="paisaje" src="assets/paisaje-dia.webp" alt="" width="4932" height="660" loading="lazy" decoding="async">
+            <div class="ejemplar papel tapa-dura">
+              <img src="assets/portada-gaelylosquesequedan.webp" alt="" width="720" height="1080" loading="lazy" decoding="async">
+            </div>
+            <div class="ficha">
+              <p class="lengua letra-titulo" lang="es">Español</p>
+              <p data-i18n="tapa-dura">Tapa dura</p>
+              <a class="boton" href="https://amazon.com/author/arrudavanderley" aria-label="Comprar Gael y los que se quedan, tapa dura en español" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-quedan-dura-es">Comprar</a>
+            </div>
+          </li>
           <li class="edicion" data-libro="gael" style="--n: 0">
             <img class="paisaje" src="assets/paisaje-noche.webp" alt="" width="4312" height="660" loading="lazy" decoding="async">
             <div class="ejemplar papel">
@@ -1271,11 +1308,9 @@ const traducciones = {
     "ver-libro": "See the book",
     "leer-primeras": "Read the first pages",
     "lema": "Dare to listen to your own silences.",
-    "novela-nueva": "Second novel",
     "gancho": "Every sunset, the world calls the roll.",
     "cuando": "Published January 2027, in Spanish.",
-    "para-quien": "Magical realism and fantasy. A story about home, memory, and the bonds that save us.",
-    "primera-novela": "First novel",
+    "para-quien": "Magical realism and fantasy.",
     "cuando-gael": "Published May 2026.",
     "generos": "Introspective adventure, magical realism, and fantasy.",
     "universo-intro": "The two novels share one world. These pages are for staying in it a little longer.",
@@ -1297,6 +1332,7 @@ const traducciones = {
     "leer-fragmento": "Read an excerpt",
     "consigue": "Get your copy",
     "tapa-blanda": "Paperback",
+    "tapa-dura": "Hardcover",
     "formato-ebook": "Ebook",
     "comprar": "Buy",
     "autor-texto": "Arruda Van der Ley (Brazil, 1990) is a writer and social educator. His first novel, “Gael”, was published in 2026 and can be read in six languages. Now he returns to tell the story of those who stay. He finds his greatest inspiration in nature, human bonds, and Buddhist philosophy. In a world that pushes us to rush and to forget, his stories are humble invitations to pause, breathe, and listen to inner harmony.",
@@ -1304,8 +1340,6 @@ const traducciones = {
     "a-principal": "Main",
     "a-menu": "Menu",
     "a-idioma": "Language",
-    "a-nueva": "Second novel",
-    "a-primera": "First novel",
     "a-ver-quedan": "See Gael y los que se quedan",
     "a-ver-gael": "See Gael",
     "a-tapa": "Cover of Gael y los que se quedan, with the roots of an oak above and its crown below",
@@ -1339,6 +1373,8 @@ const traducciones = {
     "comprar-gael-ebook-de": "Buy Gael, ebook in German",
     "comprar-gael-ebook-it": "Buy Gael, ebook in Italian",
     "comprar-quedan-ebook-es": "Buy Gael y los que se quedan, ebook in Spanish",
+    "comprar-quedan-papel-es": "Buy Gael y los que se quedan, paperback in Spanish",
+    "comprar-quedan-dura-es": "Buy Gael y los que se quedan, hardcover in Spanish",
   },
   pt: {
     "titulo": "Arruda Van der Ley — Escritor e educador social",
@@ -1358,11 +1394,9 @@ const traducciones = {
     "ver-libro": "Ver o livro",
     "leer-primeras": "Ler as primeiras páginas",
     "lema": "Atreva-se a escutar os seus próprios silêncios.",
-    "novela-nueva": "Segundo romance",
     "gancho": "A cada entardecer, o mundo faz a chamada.",
     "cuando": "Publicado em janeiro de\u00a02027, em espanhol.",
-    "para-quien": "Realismo mágico e fantasia. Uma história sobre o lar, a memória e os laços que nos salvam.",
-    "primera-novela": "Primeiro romance",
+    "para-quien": "Realismo mágico e fantasia.",
     "cuando-gael": "Publicado em maio de\u00a02026.",
     "generos": "Aventura introspectiva, realismo mágico e fantasia.",
     "universo-intro": "Os dois romances compartilham um mesmo mundo. Estas páginas são para ficar nele mais um pouco.",
@@ -1384,6 +1418,7 @@ const traducciones = {
     "leer-fragmento": "Ler um trecho",
     "consigue": "Garanta seu exemplar",
     "tapa-blanda": "Capa comum",
+    "tapa-dura": "Capa dura",
     "formato-ebook": "Ebook",
     "comprar": "Comprar",
     "autor-texto": "Arruda Van der Ley (Brasil, 1990) é escritor e educador social. Seu primeiro romance, “Gael”, foi publicado em 2026 e pode ser lido em seis idiomas. Agora volta para contar a história dos que ficam. Encontra sua maior inspiração na natureza, nos vínculos humanos e na filosofia budista. Em um mundo que nos empurra a correr e a esquecer, suas histórias são humildes convites a parar, respirar e escutar a harmonia interior.",
@@ -1391,8 +1426,6 @@ const traducciones = {
     "a-principal": "Principal",
     "a-menu": "Menu",
     "a-idioma": "Idioma",
-    "a-nueva": "Segundo romance",
-    "a-primera": "Primeiro romance",
     "a-ver-quedan": "Ver Gael y los que se quedan",
     "a-ver-gael": "Ver Gael",
     "a-tapa": "Capa de Gael y los que se quedan, com as raízes de um carvalho em cima e sua copa embaixo",
@@ -1426,6 +1459,8 @@ const traducciones = {
     "comprar-gael-ebook-de": "Comprar Gael, ebook em alemão",
     "comprar-gael-ebook-it": "Comprar Gael, ebook em italiano",
     "comprar-quedan-ebook-es": "Comprar Gael y los que se quedan, ebook em espanhol",
+    "comprar-quedan-papel-es": "Comprar Gael y los que se quedan, capa comum em espanhol",
+    "comprar-quedan-dura-es": "Comprar Gael y los que se quedan, capa dura em espanhol",
   },
 };
 

@@ -594,6 +594,20 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   color: #F6F4F2;
 }
 .mirada .titulo-seccion { margin-bottom: 16px; color: #F6F4F2; }
+.camino { position: relative; margin: 26px 0 30px; padding-left: 58px; }
+.huellas {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  height: calc(100% - 14px);
+  opacity: .42;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+.oficios li { padding: 13px 0 15px; border-top: 1px solid rgba(246, 244, 242, .22); }
+.oficios h3 { font-size: 22px; line-height: 1.14; color: #F3DCB0; }
+.oficios li p { margin-top: 3px; line-height: 1.42; }
+.mirada .mientras-tanto { font-size: 29px; line-height: 1.2; text-wrap: pretty; }
 
 /* ----- La mañana: la invitación ----- */
 .manana {
@@ -771,6 +785,23 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
 .papel {
   width: 39%;
   box-shadow: 1px 1px 0 #EFE6D2, 2px 2px 0 #CDBF9F, 3px 3px 0 #EFE6D2, 4px 4px 0 #CDBF9F, 5px 5px 0 #EFE6D2, 6px 6px 0 #B4A47F, 14px 14px 22px rgba(2, 6, 16, .6);
+}
+.edicion[data-libro=quedan] .papel {
+  box-shadow: 0 0 0 1px rgba(120, 108, 80, .35), 2px 2px 0 #EFE6D2, 3px 3px 0 #CDBF9F, 4px 4px 0 #EFE6D2, 5px 5px 0 #CDBF9F, 6px 6px 0 #EFE6D2, 7px 7px 0 #B4A47F, 14px 15px 22px rgba(30, 48, 24, .45);
+}
+.tapa-dura { width: 41%; }
+.edicion[data-libro=quedan] .tapa-dura {
+  border-radius: 3px;
+  box-shadow: 0 0 0 1.5px #D9D3C4, 5px 3px 0 1px #F4EEDF, 7px 4px 0 1px #DCD2BA, 9px 6px 0 2px #C9C1AE, 17px 18px 24px rgba(30, 48, 24, .5);
+}
+.tapa-dura::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5.5%;
+  width: 3px;
+  background: linear-gradient(90deg, rgba(60, 52, 34, .26), rgba(255, 255, 255, .5));
 }
 .lector {
   padding: 6px 6px 16px;
@@ -954,6 +985,17 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
     transform: translateY(calc(108px - 78px*var(--k)));
   }
   .mirada { padding: 20px 0 150px; }
+  .camino { margin: 32px 0 38px; padding-left: 74px; }
+  .oficios li {
+    display: grid;
+    grid-template-columns: minmax(0, 15.5em) minmax(0, 1fr);
+    gap: 0 26px;
+    align-items: baseline;
+    padding: 15px 0 17px;
+  }
+  .oficios h3 { font-size: 24px; }
+  .oficios li p { margin: 0; }
+  .mirada .mientras-tanto { font-size: 37px; line-height: 1.18; }
   .loma { top: -78px; height: 80px; }
   .invitacion { padding: 40px 0 80px; }
   .invitacion .dos-columnas>div { position: sticky; top: 110px; align-self: start; }
@@ -1084,7 +1126,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
         <div class="texto">
           <p data-i18n="universo-s1-p1">Gael es de un pueblo pequeño, junto al mar. Hay un taller, una panadería y mercado los sábados. Por ese mar navega un barco hecho de raíces. Las ballenas cantan. En el bolsillo, Gael guarda un mapa que cambia cada noche.</p>
           <p data-i18n="universo-s1-p2">Su mundo se parece bastante al nuestro. En él vive gente que tuvo que huir, gente que espera a alguien y gente que se queda cuidando lo que otros dejaron.</p>
-          <p data-i18n="universo-s1-p3">En la primera novela, “Gael”, aprende a escuchar lo que lleva dentro. En la segunda, “Gael y los que se quedan”, descubre que escuchar es solo la mitad. La otra mitad es contestar.</p>
+          <p data-i18n="universo-s1-p3">En la novela que lleva su nombre, Gael aprende a escuchar lo que tiene dentro. En “Gael y los que se quedan” descubre que escuchar es solo la mitad. La otra mitad es contestar.</p>
         </div>
       </div>
     </section>
@@ -1272,7 +1314,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
             <h2 class="titulo-seccion letra-titulo" data-i18n="universo-s6-h2">Una invitación</h2>
             <div class="texto">
               <p data-i18n="universo-s6-p1">Cada persona encuentra su propio camino dentro de una historia.</p>
-              <p data-i18n="universo-s6-p2">Las dos novelas se pueden leer por separado. Si prefieres empezar por el principio, la primera es “Gael”.</p>
+              <p data-i18n="universo-s6-p2">Las dos novelas se pueden leer por separado. Si prefieres empezar por el principio, lee antes “Gael”.</p>
               <p data-i18n="universo-s6-p3">Y si una de las nueve preguntas se queda contigo, llévatela de paseo. No corre prisa.</p>
             </div>
           </div>
@@ -1280,7 +1322,6 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
             <li class="puerta puerta-gael">
               <a href="gael.html">
                 <img src="assets/puerta-gael.webp" alt="" width="1200" height="772" loading="lazy" decoding="async">
-                <p class="puerta-etiqueta letra-titulo" data-i18n="primera-novela">Primera novela</p>
                 <h3 class="letra-titulo">Gael</h3>
                 <p data-i18n="lema">Atrévete a escuchar tus propios silencios.</p>
                 <svg class="puerta-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
@@ -1289,7 +1330,6 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
             <li class="puerta puerta-quedan">
               <a href="gaelylosquesequedan.html">
                 <img src="assets/puerta-quedan.webp" alt="" width="1200" height="772" loading="lazy" decoding="async">
-                <p class="puerta-etiqueta letra-titulo" data-i18n="novela-nueva">Segunda novela</p>
                 <h3 class="letra-titulo" lang="es">Gael y los que se quedan</h3>
                 <p data-i18n="gancho">Cada atardecer, el mundo pasa lista.</p>
                 <svg class="puerta-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
@@ -1334,6 +1374,28 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
               <p class="lengua letra-titulo" lang="es">Español</p>
               <p data-i18n="formato-ebook">Ebook</p>
               <a class="boton" href="https://amazon.com/author/arrudavanderley" aria-label="Comprar Gael y los que se quedan, ebook en español" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-quedan-ebook-es">Comprar</a>
+            </div>
+          </li>
+          <li class="edicion" data-libro="quedan" style="--n: 1">
+            <img class="paisaje" src="assets/paisaje-dia.webp" alt="" width="4932" height="660" loading="lazy" decoding="async">
+            <div class="ejemplar papel">
+              <img src="assets/portada-gaelylosquesequedan.webp" alt="" width="720" height="1080" loading="lazy" decoding="async">
+            </div>
+            <div class="ficha">
+              <p class="lengua letra-titulo" lang="es">Español</p>
+              <p data-i18n="tapa-blanda">Tapa blanda</p>
+              <a class="boton" href="https://amazon.com/author/arrudavanderley" aria-label="Comprar Gael y los que se quedan, tapa blanda en español" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-quedan-papel-es">Comprar</a>
+            </div>
+          </li>
+          <li class="edicion" data-libro="quedan" style="--n: 2">
+            <img class="paisaje" src="assets/paisaje-dia.webp" alt="" width="4932" height="660" loading="lazy" decoding="async">
+            <div class="ejemplar papel tapa-dura">
+              <img src="assets/portada-gaelylosquesequedan.webp" alt="" width="720" height="1080" loading="lazy" decoding="async">
+            </div>
+            <div class="ficha">
+              <p class="lengua letra-titulo" lang="es">Español</p>
+              <p data-i18n="tapa-dura">Tapa dura</p>
+              <a class="boton" href="https://amazon.com/author/arrudavanderley" aria-label="Comprar Gael y los que se quedan, tapa dura en español" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-quedan-dura-es">Comprar</a>
             </div>
           </li>
           <li class="edicion" data-libro="gael" style="--n: 0">
@@ -1490,7 +1552,7 @@ const traducciones = {
     "universo-s1-h2": "A journey inward and toward others",
     "universo-s1-p1": "Gael comes from a small village by the sea. There is a workshop, a bakery, and a market on Saturdays. A ship made of roots sails that sea. The whales sing. In his pocket, Gael keeps a map that changes every night.",
     "universo-s1-p2": "His world looks a lot like ours. In it live people who had to flee, people who are waiting for someone, and people who stay and care for what others left behind.",
-    "universo-s1-p3": "In the first novel, “Gael”, he learns to listen to what he carries inside. In the second, “Gael y los que se quedan”, he finds out that listening is only half of it. The other half is answering.",
+    "universo-s1-p3": "In the novel that bears his name, Gael learns to listen to what he carries inside. In “Gael y los que se quedan”, he finds out that listening is only half of it. The other half is answering.",
     "universo-pullquote": "We are not so different from one another. We all walk with our own shadows, and each of us searches, in one way or another, to learn how to live with them.",
     "universo-s2-h2": "The shadow of ignorance",
     "universo-s2-p1": "What we don’t know frightens us. Fear builds walls. Behind a wall, anyone can look like an enemy.",
@@ -1531,15 +1593,14 @@ const traducciones = {
     "universo-s5-p2": "That is why his books listen even to those who did harm. They were almost always afraid, or in a great hurry.",
     "universo-s6-h2": "An invitation",
     "universo-s6-p1": "Every person finds their own path within a story.",
-    "universo-s6-p2": "The two novels can be read separately. If you would rather start at the beginning, the first one is “Gael”.",
+    "universo-s6-p2": "The two novels can be read separately. If you would rather start at the beginning, read “Gael” first.",
     "universo-s6-p3": "And if one of the nine questions stays with you, take it for a walk. There is no rush.",
-    "novela-nueva": "Second novel",
     "gancho": "Every sunset, the world calls the roll.",
-    "primera-novela": "First novel",
     "aventuras-texto": "A sky that changes every night, a well where you can leave what weighs on you, and a letter that travels for three years.",
     "robot-texto": "A free tool, in Spanish, that reviews your writing in your own browser, without sending it anywhere.",
     "consigue": "Get your copy",
     "tapa-blanda": "Paperback",
+    "tapa-dura": "Hardcover",
     "formato-ebook": "Ebook",
     "comprar": "Buy",
     "a-principal": "Main",
@@ -1564,6 +1625,8 @@ const traducciones = {
     "comprar-gael-ebook-de": "Buy Gael, ebook in German",
     "comprar-gael-ebook-it": "Buy Gael, ebook in Italian",
     "comprar-quedan-ebook-es": "Buy Gael y los que se quedan, ebook in Spanish",
+    "comprar-quedan-papel-es": "Buy Gael y los que se quedan, paperback in Spanish",
+    "comprar-quedan-dura-es": "Buy Gael y los que se quedan, hardcover in Spanish",
   },
   pt: {
     "titulo": "Universo Gael — Arruda Van der Ley",
@@ -1585,7 +1648,7 @@ const traducciones = {
     "universo-s1-h2": "Uma viagem para dentro e em direção aos outros",
     "universo-s1-p1": "Gael é de um povoado pequeno, junto ao mar. Há uma oficina, uma padaria e feira aos sábados. Por esse mar navega um barco feito de raízes. As baleias cantam. No bolso, Gael guarda um mapa que muda a cada noite.",
     "universo-s1-p2": "O mundo dele se parece bastante com o nosso. Nele vive gente que teve de fugir, gente que espera por alguém e gente que fica cuidando do que outros deixaram.",
-    "universo-s1-p3": "No primeiro romance, “Gael”, ele aprende a escutar o que leva dentro. No segundo, “Gael y los que se quedan”, descobre que escutar é só a metade. A outra metade é responder.",
+    "universo-s1-p3": "No romance que leva o seu nome, Gael aprende a escutar o que tem dentro de si. Em “Gael y los que se quedan”, descobre que escutar é só a metade. A outra metade é responder.",
     "universo-pullquote": "Não somos tão diferentes uns dos outros. Todos caminhamos com nossas próprias sombras e buscamos, de uma forma ou de outra, aprender a viver com elas.",
     "universo-s2-h2": "A sombra da ignorância",
     "universo-s2-p1": "O que não conhecemos nos assusta. O medo levanta muros. Atrás de um muro, qualquer pessoa parece inimiga.",
@@ -1626,15 +1689,14 @@ const traducciones = {
     "universo-s5-p2": "Por isso, em seus livros se escuta até quem fez mal. Quase sempre tinha medo, ou muita pressa.",
     "universo-s6-h2": "Um convite",
     "universo-s6-p1": "Cada pessoa encontra seu próprio caminho dentro de uma história.",
-    "universo-s6-p2": "Os dois romances podem ser lidos separadamente. Se você preferir começar pelo princípio, o primeiro é “Gael”.",
+    "universo-s6-p2": "Os dois romances podem ser lidos separadamente. Se você preferir começar pelo princípio, leia antes “Gael”.",
     "universo-s6-p3": "E se uma das nove perguntas ficar com você, leve-a para passear. Não há pressa.",
-    "novela-nueva": "Segundo romance",
     "gancho": "A cada entardecer, o mundo faz a chamada.",
-    "primera-novela": "Primeiro romance",
     "aventuras-texto": "Um céu que muda a cada noite, um poço onde deixar o que pesa e uma carta que viaja três anos.",
     "robot-texto": "Uma ferramenta gratuita, em espanhol, que revisa seus textos no seu próprio navegador, sem enviá-los a lugar nenhum.",
     "consigue": "Garanta seu exemplar",
     "tapa-blanda": "Capa comum",
+    "tapa-dura": "Capa dura",
     "formato-ebook": "Ebook",
     "comprar": "Comprar",
     "a-principal": "Principal",
@@ -1659,6 +1721,8 @@ const traducciones = {
     "comprar-gael-ebook-de": "Comprar Gael, ebook em alemão",
     "comprar-gael-ebook-it": "Comprar Gael, ebook em italiano",
     "comprar-quedan-ebook-es": "Comprar Gael y los que se quedan, ebook em espanhol",
+    "comprar-quedan-papel-es": "Comprar Gael y los que se quedan, capa comum em espanhol",
+    "comprar-quedan-dura-es": "Comprar Gael y los que se quedan, capa dura em espanhol",
   },
 };
 

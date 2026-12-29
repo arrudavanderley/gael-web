@@ -48,7 +48,7 @@ Todas estas páginas, menos `404.html`, están incluidas en el `sitemap.xml`. To
 Las tarjetas están en `index.html` y en `universogael.html`, dentro de `<ul class="estante">`. Son las mismas, así que cada cambio se hace en las dos páginas. Todas son ventanas de un mismo paisaje: de noche para «Gael» y de día para «Gael y los que se quedan».
 
 1. Copia el `<li class="edicion" ...>` de una edición del mismo libro y pégalo debajo.
-2. En `style="--n: 0"` pon el número de la ventana siguiente. El paisaje de día tiene ocho, de la 0 a la 7. La 0 ya está en uso.
+2. En `style="--n: 0"` pon el número de la ventana siguiente. El paisaje de día tiene ocho, de la 0 a la 7. La 0, la 1 y la 2 ya están en uso.
 3. Cambia el idioma, el formato y el enlace. Para un libro en papel usa `ejemplar papel`, y para un ebook, `ejemplar lector`.
 4. Cambia `aria-label` y la clave de `data-i18n-aria`, y añade esa clave en inglés y portugués a la lista `traducciones`.
 

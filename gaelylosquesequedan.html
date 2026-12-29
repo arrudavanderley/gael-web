@@ -480,6 +480,7 @@ html.velada { background: #071329; }
 .comprar { padding: 0 0 76px; }
 .comprar-columnas { display: grid; gap: 34px; }
 .comprar-portada { width: min(236px, 72%); margin: 0 auto; }
+.publicado { margin-bottom: 16px; }
 .formatos { border-top: 1px solid var(--raya); }
 .formatos li {
   display: flex;
@@ -714,6 +715,62 @@ html.velada { background: #071329; }
           "url": "https://amazon.com/author/arrudavanderley"
         }
       }
+    },
+    {
+      "@type": "Book",
+      "@id": "https://arrudavanderley.com/gaelylosquesequedan#tapa-blanda",
+      "name": "Gael y los que se quedan - Tapa blanda",
+      "bookFormat": "https://schema.org/Paperback",
+      "numberOfPages": 448,
+      "inLanguage": "es",
+      "isbn": "978-6502625361",
+      "datePublished": "2027-01",
+      "url": "https://arrudavanderley.com/gaelylosquesequedan",
+      "potentialAction": {
+        "@type": "ReadAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://amazon.com/author/arrudavanderley",
+          "actionPlatform": [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/AndroidPlatform",
+            "https://schema.org/IOSPlatform"
+          ]
+        },
+        "expectsAcceptanceOf": {
+          "@type": "Offer",
+          "category": "purchase",
+          "url": "https://amazon.com/author/arrudavanderley"
+        }
+      }
+    },
+    {
+      "@type": "Book",
+      "@id": "https://arrudavanderley.com/gaelylosquesequedan#tapa-dura",
+      "name": "Gael y los que se quedan - Tapa dura",
+      "bookFormat": "https://schema.org/Hardcover",
+      "numberOfPages": 542,
+      "inLanguage": "es",
+      "isbn": "978-6502627167",
+      "datePublished": "2027-01",
+      "url": "https://arrudavanderley.com/gaelylosquesequedan",
+      "potentialAction": {
+        "@type": "ReadAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://amazon.com/author/arrudavanderley",
+          "actionPlatform": [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/AndroidPlatform",
+            "https://schema.org/IOSPlatform"
+          ]
+        },
+        "expectsAcceptanceOf": {
+          "@type": "Offer",
+          "category": "purchase",
+          "url": "https://amazon.com/author/arrudavanderley"
+        }
+      }
     }
   ]
 }
@@ -766,7 +823,7 @@ html.velada { background: #071329; }
           <a class="boton" href="https://amazon.com/author/arrudavanderley" target="_blank" rel="noopener noreferrer">Comprar</a>
           <a class="boton boton-claro" href="#fragmento">Leer un fragmento</a>
         </div>
-        <p class="cuando">Ebook en español. Publicado en enero de&nbsp;2027.</p>
+        <p class="cuando">En ebook, tapa blanda y tapa dura. Publicado en enero de&nbsp;2027.</p>
       </div>
     </section>
     <div class="cuerpo">
@@ -908,21 +965,32 @@ html.velada { background: #071329; }
             <img class="portada-blanca" src="assets/portada-gaelylosquesequedan.webp" alt="Portada de Gael y los que se quedan, con las raíces de un roble arriba y su copa abajo" width="720" height="1080" loading="lazy" decoding="async">
           </div>
           <div>
+            <p class="publicado">En español. Publicado en enero de&nbsp;2027.</p>
             <ul class="formatos">
               <li>
-                <div>
-                  <b class="letra-titulo">Ebook</b>
-                  <span>En español. Publicado en enero de&nbsp;2027. <span class="junto">ISBN 978-65-02-61723-6.</span></span>
-                </div>
-                <a class="boton" href="https://amazon.com/author/arrudavanderley" target="_blank" rel="noopener noreferrer">Comprar</a>
+                <div><b class="letra-titulo">Ebook</b><span><span class="junto">ISBN 978-65-02-61723-6</span></span></div>
+                <a class="boton" href="https://amazon.com/author/arrudavanderley" aria-label="Comprar en ebook" target="_blank" rel="noopener noreferrer">Comprar</a>
               </li>
-              <li><div><b class="letra-titulo">En papel</b><span>Tapa blanda y tapa dura, más adelante.</span></div></li>
+              <li>
+                <div>
+                  <b class="letra-titulo">Tapa blanda</b>
+                  <span>448 páginas. <span class="junto">ISBN 978-65-02-62536-1</span></span>
+                </div>
+                <a class="boton" href="https://amazon.com/author/arrudavanderley" aria-label="Comprar en tapa blanda" target="_blank" rel="noopener noreferrer">Comprar</a>
+              </li>
+              <li>
+                <div>
+                  <b class="letra-titulo">Tapa dura</b>
+                  <span>542 páginas. <span class="junto">ISBN 978-65-02-62716-7</span></span>
+                </div>
+                <a class="boton" href="https://amazon.com/author/arrudavanderley" aria-label="Comprar en tapa dura" target="_blank" rel="noopener noreferrer">Comprar</a>
+              </li>
             </ul>
             <div class="pregunta">
               <img class="portada" src="assets/portada-gael.webp" alt="Portada de Gael, de Arruda Van der Ley" width="700" height="1092" loading="lazy" decoding="async">
               <div>
                 <h3 class="titulo-menor letra-titulo">¿Puedo leerlo sin conocer “Gael”?</h3>
-                <p>Sí. Es una historia completa y se entiende por sí sola. Si prefieres empezar por el principio, la primera novela es <a href="gael.html">“Gael”</a>.</p>
+                <p>Sí. Es una historia completa y se entiende por sí sola. Si prefieres empezar por el principio, lee antes <a href="gael.html">“Gael”</a>.</p>
               </div>
             </div>
           </div>
