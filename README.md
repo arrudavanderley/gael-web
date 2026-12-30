@@ -24,7 +24,7 @@ Este repo contiene el código fuente de la web oficial. Es una web editorial, cl
 - **`gael.html`** — «Gael», en [/gael](https://arrudavanderley.com/gael). Sinopsis, primeras páginas, reseñas, compra y edición impresa.
 - **`gaelylosquesequedan.html`** — «Gael y los que se quedan», en [/gaelylosquesequedan](https://arrudavanderley.com/gaelylosquesequedan). Sinopsis, fragmento, compra y autor. Solo en español, como el libro.
 - **`universogael.html`** — Universo Gael. El viaje, los nueve temas con su mapa de estrellas y una pregunta para el lector en cada uno, la mirada del autor, cuatro tarjetas que se amontonan y llevan a los dos libros, a Aventuras Introspectivas y a Robot Literario, y las tarjetas de compra.
-- **`aventurasintrospectivas.html`** — Aventuras Introspectivas. Una noche que baja y entra, con tres experiencias. En El Cielo Nocturno, la luna se llena y las estrellas dibujan una de 31 figuras, cada una con un fragmento de «Gael». En El Pozo de los Tocafondos se deja un objeto en un pozo que comparten todas las visitas. En La Correspondencia se escribe una carta desde dentro de tres años, y vuelve en el momento en una hoja que se puede guardar.
+- **`aventurasintrospectivas.html`** — Aventuras Introspectivas. Una noche que baja y entra, con cuatro experiencias. En La Pregunta de la Tarde se deja la mano en el tronco de un roble y sus raíces dibujan una de 31 figuras, cada una con un texto de «Gael y los que se quedan». Se puede contestar también por otra persona. En El Cielo Nocturno, la luna se llena y las estrellas dibujan una de 31 figuras, cada una con un fragmento de «Gael». En El Pozo de los Tocafondos se deja un objeto en un pozo que comparten todas las visitas. En La Correspondencia se escribe una carta desde dentro de tres años, y vuelve en el momento en una hoja que se puede guardar.
 - **`accesibilidad.html`** — Declaración de accesibilidad. La luz de un faro se abre y se convierte en la página, y cada dibujo enseña lo que dice su apartado.
 - **`contacto.html`** — Formulario de contacto directo con el autor. Es una carta apoyada en la rama de un roble, a la hora en que se encienden las ventanas. Cuando el mensaje llega, un pájaro lo lleva al otro lado del mar y se enciende la ventana de la casa de la orilla.
 - **`robot-literario.html`** — Robot Literario. Herramienta en el navegador para revisar un texto. Es un taller, de noche: el texto es una tela que cuelga de un telar y lo que encuentra sale en hilos de seis colores. Señala palabras repetidas, frases largas, muletillas, frases que empiezan igual, ritmo y puntuación. Sin servidor y sin cookies. Solo en español.
@@ -64,6 +64,9 @@ Los mensajes llegan por [Formspree](https://formspree.io), a la dirección que e
 
 ### Aventuras Introspectivas
 
+- Las 31 respuestas del roble están en la lista `respuestas` del script. En cada una, `raices` tiene los trazos de la figura, en una caja de 200 x 200, con el grosor de cada uno. Debajo están el nombre y el texto en los tres idiomas. `crecer` les pone raicillas y estrellas, y `dibujarRaices` las pinta en el lienzo.
+- El nombre de la persona por la que se contesta no se envía ni se guarda. Vive en la lista `nombres` hasta que se cierra la página.
+- `SE_QUEDA` dice cuánto hay que dejar la mano. Quien no pueda hacerlo tiene «Contestar con un solo toque».
 - Las figuras del cielo están en la lista `figuras` del script. En cada una, `estrellas` dice dónde está cada estrella, en una caja de 100 x 100, y `trazos`, qué estrellas se unen. Debajo están el nombre, el fragmento y la reflexión en los tres idiomas.
 - Las cincuenta reflexiones del pozo están en `reflexiones`: diez cosas que se dejan por cinco formas.
 - Los objetos, las formas y los talismanes son dibujos SVG que están al principio del HTML, cada uno con su `id` (`dib-...`).
@@ -150,6 +153,7 @@ GitHub Pages enseña `404.html` cuando alguien abre una dirección que no existe
 │   ├── mapa-estrellas.webp         # El aro del mapa, en Aventuras Introspectivas
 │   ├── plaza*.webp, pozo*.webp     # La plaza, el pozo desde arriba y desde el fondo
 │   ├── gruta*.webp                 # La gruta de La Correspondencia
+│   ├── tarde*.webp                 # El roble junto al mar, la mano de luz y el círculo de la entrada
 │   ├── taller*.webp               # El taller de Robot Literario, con el libro abierto
 │   ├── nudo.webp, cordon.webp, lazada.webp, varilla.webp, lino.webp # La tela y de dónde cuelga
 │   ├── carretes.webp               # Los seis carretes, con cuatro cantidades de hilo cada uno
