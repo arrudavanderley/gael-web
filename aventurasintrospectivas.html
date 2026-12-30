@@ -1391,7 +1391,7 @@ textarea.carta-papel {
   .tarde { --x: 70%; --u: clamp(4.5px, .33vw, max(5.4px, .213vw)); min-height: calc(240*var(--u)); }
   .roble { position: absolute; inset: 0 0 auto; }
   .tarde-texto, .respuesta { z-index: 1; pointer-events: none; }
-  .tarde-texto { padding: calc(11*var(--u)) 0 0; min-height: calc(142*var(--u)); }
+  .tarde-texto { padding: calc(7.5*var(--u)) 0 0; min-height: calc(142*var(--u)); }
   .tarde-texto::before {
     opacity: 1;
     background: radial-gradient(62% 80% at 18% 46%, rgba(28, 16, 80, .56), rgba(28, 16, 80, 0));
@@ -1405,9 +1405,9 @@ textarea.carta-papel {
     scroll-margin-top: calc(3*var(--u));
   }
   .web .pista .letra-titulo { max-width: none; }
-  .web .tarde-texto .titulo-seccion { font-size: min(64px, 4.6vw); }
+  .web .tarde-texto .titulo-seccion { max-width: none; font-size: min(64px, 4.6vw); }
   .tarde-texto .texto { font-size: min(22px, 1.8vw); }
-  .web .pregunta { margin-top: 30px; font-size: min(68px, 4.8vw); text-align: left; }
+  .web .pregunta { margin-top: 22px; font-size: min(68px, 4.8vw); text-align: left; }
   .web .nombres { font-size: 34px; text-align: left; }
   .respuesta { margin-top: 0; padding-bottom: 90px; }
   .respuesta>.ancho { max-width: none; }
@@ -2179,7 +2179,7 @@ textarea.carta-papel {
       <div class="tarde-texto">
         <div class="ancho">
           <h2 class="titulo-seccion letra-titulo" id="tarde-titulo" data-i18n="tarde-h2">La Pregunta de la Tarde</h2>
-          <p class="texto" data-i18n="tarde-intro">Al principio nada se quedaba. Los ríos cambiaban de cauce cada noche. Las orillas se corrían, y el mundo parecía no haber decidido todavía dónde ponerse. Los árboles caminaban. Y cada atardecer el viento hacía una pregunta.</p>
+          <p class="texto" data-i18n="tarde-intro">Hace mucho, todo estaba de paso. Los ríos cambiaban de cauce cada noche. Las orillas se corrían, y el mundo parecía no haber decidido todavía dónde ponerse. Hasta los árboles caminaban de un sitio a otro, sin atarse a ninguno. Y cada atardecer el viento hacía una pregunta. Hoy contesta todo lo que tiene raíz. Pero empiezan a faltar voces.</p>
           <p class="pregunta letra-titulo" id="la-pregunta" data-i18n="tarde-pregunta">¿Quién se queda?</p>
           <p class="nombres letra-titulo" id="tarde-nombres"></p>
         </div>
@@ -3072,7 +3072,7 @@ const traducciones = {
     "corr-solo-tu": "You are the only one who has this letter. It hasn’t been sent anywhere, so save it before you go.",
     "corr-dejar-frase": "Share my line",
     "tarde-h2": "The Evening Question",
-    "tarde-intro": "In the beginning nothing stayed. Rivers changed their beds every night. The shores shifted, and the world seemed not to have decided yet where to settle. Trees walked. And every evening the wind asked a question.",
+    "tarde-intro": "Long ago, everything was just passing through. Rivers changed their beds every night. The shores shifted, and the world seemed not to have decided yet where to settle. Even the trees walked from one place to another, without tying themselves to any. And every evening the wind asked a question. Today everything that has roots answers. But voices are beginning to go missing.",
     "tarde-pregunta": "Who stays?",
     "tarde-toca": "Rest your finger on the trunk and leave it there",
     "tarde-un-toque": "Answer with a single tap",
@@ -3265,7 +3265,7 @@ const traducciones = {
     "corr-solo-tu": "Só você tem esta carta. Ela não foi enviada a lugar nenhum, então guarde-a antes de ir embora.",
     "corr-dejar-frase": "Compartilhar minha frase",
     "tarde-h2": "A Pergunta do Entardecer",
-    "tarde-intro": "No princípio nada ficava. Os rios mudavam de leito toda noite. As margens se deslocavam, e o mundo parecia ainda não ter decidido onde se pôr. As árvores caminhavam. E a cada entardecer o vento fazia uma pergunta.",
+    "tarde-intro": "Há muito tempo, tudo estava de passagem. Os rios mudavam de leito toda noite. As margens se deslocavam, e o mundo parecia ainda não ter decidido onde se pôr. Até as árvores caminhavam de um lugar para outro, sem se prender a nenhum. E a cada entardecer o vento fazia uma pergunta. Hoje tudo o que tem raiz responde. Mas começam a faltar vozes.",
     "tarde-pregunta": "Quem fica?",
     "tarde-toca": "Encoste o dedo no tronco e deixe-o aí",
     "tarde-un-toque": "Responder com um só toque",
