@@ -397,6 +397,7 @@ a, button { -webkit-tap-highlight-color: rgba(127, 127, 127, .25); }
   bottom: 60px;
   border-left: 1.5px dashed rgba(246, 226, 184, .55);
 }
+.hilera { display: none; }
 .puerta {
   position: relative;
   display: grid;
@@ -1319,17 +1320,25 @@ textarea.carta-papel {
   }
   .web .titulo-pagina { font-size: min(92px, 6.9vw); }
   .entrada { margin-top: 26px; font-size: 23px; }
-  .tres-puertas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; align-items: start; }
-  .tres-puertas::before {
-    left: 14%;
-    right: 9%;
-    top: 50px;
-    bottom: auto;
-    height: 150px;
-    border-left: 0;
-    border-top: 1.5px dashed rgba(246, 226, 184, .55);
-    border-radius: 50% 50% 0 0/100% 100% 0 0;
-    transform: rotate(21deg);
+  .tres-puertas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0;
+    align-items: start;
+    isolation: isolate;
+  }
+  .tres-puertas::before { content: none; }
+  .hilera {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    left: calc((100% - 42px)/8);
+    top: min(74px, 5.15vw);
+    width: calc((100% - 42px)*.75 + 42px);
+    height: 186px;
+    stroke: rgba(246, 226, 184, .55);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
   }
   .puerta { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 18px; text-align: center; }
   .puerta:nth-child(2) { margin-top: 62px; }
@@ -1337,6 +1346,7 @@ textarea.carta-papel {
   .puerta:nth-child(4) { margin-top: 186px; }
   .puerta b { font-size: min(23px, 1.8vw); }
   .ojo { width: min(148px, 10.3vw); height: min(148px, 10.3vw); }
+  .ojo-gruta, .ojo-roble { box-shadow: 0 0 0 1.5px rgba(246, 226, 184, .28), 0 0 0 1.5px #18103F; }
   .cielo { padding: 90px 0 110px; }
   .cielo-columnas {
     display: grid;
@@ -2170,6 +2180,7 @@ textarea.carta-papel {
             </span>
             <b class="letra-titulo" data-i18n="ai-nav-correspondencia">La Correspondencia</b>
           </a>
+          <svg class="hilera" aria-hidden="true"><line x2="100%" y2="100%"></line></svg>
         </nav>
       </div>
     </section>
