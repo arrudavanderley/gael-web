@@ -3868,13 +3868,16 @@ function medirLienzo() {
 function pasoDeRaiz(ahora) {
   const t = Math.min(50, Math.max(0, ahora - ultimoPaso)), quieto = sinMovimiento.matches; // el primer fotograma puede llevar una hora anterior al toque
   ultimoPaso = ahora;
+  let llegan = false; // las raíces llegan abajo solo si estaban bajando
   if (retira) {
     caida = Math.max(0, caida - (quieto ? 1 : t / 900));
     if (!caida) { retira = false; nuevaRaiz(); }
-  } else if (apoyada || sola) caida = Math.min(1, caida + t / (quieto ? 900 : SE_QUEDA));
-  else caida = Math.max(0, caida - (quieto ? 1 : t / (otra ? 1700 : 2400)));
+  } else if (apoyada || sola) {
+    caida = Math.min(1, caida + t / (quieto ? 900 : SE_QUEDA));
+    llegan = caida === 1;
+  } else caida = Math.max(0, caida - (quieto ? 1 : t / (otra ? 1700 : 2400)));
   if (!quieto || !caida) pintarRaices(0);
-  if (caida === 1) { bajando = false; contestada(); }
+  if (llegan) { bajando = false; contestada(); }
   else if (caida || apoyada || sola || retira) requestAnimationFrame(pasoDeRaiz);
   else { bajando = false; vuelveLaTarde(); }
 }
