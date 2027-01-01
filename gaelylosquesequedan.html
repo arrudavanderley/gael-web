@@ -348,7 +348,7 @@ html.velada { background: #071329; }
   --aviso: #2D5124;
   --aviso-t: #F6F4F2;
 }
-.pagina { background: #F3F1F0; color: #20281C; }
+.pagina { --len: 38px; background: #F3F1F0; color: #20281C; }
 
 /* ----- Entrada: las raíces ----- */
 .inicio { position: relative; padding-bottom: 64px; }
@@ -363,13 +363,13 @@ html.velada { background: #071329; }
 .raices {
   position: absolute;
   left: 50%;
-  top: 67px;
+  top: calc(67px + var(--len));
   width: 780px;
   height: auto;
   max-width: none;
   margin-left: -390px;
 }
-.presentacion { position: relative; z-index: 2; text-align: center; padding-top: 274px; }
+.presentacion { position: relative; z-index: 2; text-align: center; padding-top: calc(274px + var(--len)); }
 .web .nombre { font-size: 22px; color: #7A4E14; }
 .web .libro-titulo { margin-top: 8px; }
 .logo { width: min(296px, 78vw); height: auto; margin-inline: auto; }
@@ -413,7 +413,7 @@ html.velada { background: #071329; }
 .nudo[data-suelto] { transform: rotate(0) scale(.34, .6); opacity: .4; }
 .cuerpo .ancho { width: calc(100% - 58px); margin-left: 34px; }
 
-/* ----- Sinopsis y fragmento ----- */
+/* ----- Sinopsis y primeras páginas ----- */
 .sinopsis { padding: 26px 0 74px; }
 .sinopsis .titulo-seccion, .zona-lectura .titulo-seccion, .comprar .titulo-seccion {
   color: #2D5124;
@@ -437,6 +437,8 @@ html.velada { background: #071329; }
 .web .parte { color: #2D5124; }
 .pagina[data-modo=velada] { --num: #F3DCB0; }
 .web .pagina[data-modo=velada] .parte { color: #F6F1E6; }
+.nota-muestra { margin-bottom: 22px; font-size: 18px; color: #4A5A3F; }
+.pagina[data-modo=velada] .nota-muestra { display: none; }
 .lectura { font-size: 20px; line-height: 1.66; max-width: 34em; }
 .lectura p+p { margin-top: .95em; }
 .resto { margin-top: .95em; }
@@ -491,6 +493,7 @@ html.velada { background: #071329; }
   padding: 20px 0;
   border-bottom: 1px solid var(--raya);
 }
+.formatos li>div { flex: 1 1 178px; line-height: 1.35; }
 .formatos b { display: block; font-size: 25px; }
 .formatos span { font-size: 18px; line-height: 1.35; }
 .pregunta {
@@ -595,9 +598,10 @@ html.velada { background: #071329; }
 
 /* ----- Ordenador ----- */
 @media (min-width: 900px) {
+  .pagina { --len: 0px; }
   .inicio { padding-bottom: 96px; }
-  .raices { width: 1200px; margin-left: -600px; top: 83px; }
-  .presentacion { padding-top: 408px; }
+  .raices { width: 1200px; margin-left: -600px; top: calc(83px + var(--len)); }
+  .presentacion { padding-top: calc(408px + var(--len)); }
   .web .nombre { font-size: 29px; }
   .logo { width: 410px; }
   .libro-titulo span { font-size: 38px; margin-top: 14px; }
@@ -651,12 +655,13 @@ html.velada { background: #071329; }
 /* ----- Detalles ----- */
 .junto { white-space: nowrap; }
 .derechos { margin-top: 14px; }
+.fin-muestra { text-align: center; }
 .pagina[data-modo=velada] .lectura .botones { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
 </style>
-<noscript><style>#menu[hidden], #resto[hidden] { display: block !important } #boton-menu, #seguir, #velar, #compartir, .idiomas, .lenguas, .controles, .guia, .elegir-libro { display: none !important }</style></noscript>
+<noscript><style>#menu[hidden], #resto[hidden] { display: block !important } #boton-menu, #seguir, #velar, #compartir, .idiomas, .lenguas, .controles, .guia, .elegir-libro { display: none !important } .cabecera { position: relative } .pagina { --len: -67px !important } @media (min-width: 900px) { .pagina { --len: -83px !important } } @media (min-width: 900px) { #menu[hidden] { display: none !important } }</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -778,30 +783,39 @@ html.velada { background: #071329; }
 </head>
 <body class="web">
 <div class="pagina" data-modo="pagina">
-  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <a class="saltar" href="#contenido" data-i18n="saltar">Saltar al contenido</a>
   <div class="cabecera" id="cabecera" data-abierto="no">
+    <div class="lenguas ancho" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
+      <button type="button" lang="es" data-idioma="es" aria-pressed="true">Español</button>
+      <button type="button" lang="en" data-idioma="en" aria-pressed="false">English</button>
+      <button type="button" lang="pt" data-idioma="pt" aria-pressed="false">Português</button>
+    </div>
     <header class="cabecera-barra ancho">
-      <a class="marca" href="index.html" aria-label="Arruda Van der Ley, inicio">
+      <a class="marca" href="index.html" aria-label="Arruda Van der Ley, inicio" data-i18n-aria="a-inicio">
         <img src="assets/marca-autor.webp" alt="" width="300" height="110">
       </a>
-      <nav class="navegacion letra-titulo" aria-label="Principal">
+      <nav class="navegacion letra-titulo" aria-label="Principal" data-i18n-aria="a-principal">
         <a href="gael.html">Gael</a>
-        <a href="gaelylosquesequedan.html" aria-current="page">Los que se quedan</a>
-        <a href="universogael.html">Universo Gael</a>
-        <a href="#autor">El autor</a>
+        <a href="gaelylosquesequedan.html" aria-current="page" lang="es">Los que se quedan</a>
+        <a href="universogael.html" data-i18n="nav-universo">Universo Gael</a>
+        <a href="#autor" data-i18n="nav-autor">El autor</a>
       </nav>
-      <button class="boton-menu letra-titulo" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
+        <button type="button" data-idioma="es" aria-pressed="true" aria-label="Español">ES</button>
+        <button type="button" data-idioma="en" aria-pressed="false" aria-label="English">EN</button>
+        <button type="button" data-idioma="pt" aria-pressed="false" aria-label="Português">PT</button>
+      </div>
+      <button class="boton-menu letra-titulo" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu" data-i18n="menu-abrir">Menú</button>
     </header>
     <div class="menu ancho" id="menu" hidden>
-      <nav class="letra-titulo" aria-label="Menú">
+      <nav class="letra-titulo" aria-label="Menú" data-i18n-aria="a-menu">
         <a href="gael.html">Gael</a>
-        <a href="gaelylosquesequedan.html" aria-current="page">Los que se quedan</a>
-        <a href="universogael.html">Universo Gael</a>
-        <a href="#autor">El autor</a>
-        <a href="contacto.html">Contacto</a>
+        <a href="gaelylosquesequedan.html" aria-current="page" lang="es">Los que se quedan</a>
+        <a href="universogael.html" data-i18n="nav-universo">Universo Gael</a>
+        <a href="#autor" data-i18n="nav-autor">El autor</a>
+        <a href="contacto.html" data-i18n="contacto">Contacto</a>
       </nav>
     </div>
-    <div class="ancho" id="aviso-idioma" hidden><p class="aviso"></p></div>
   </div>
   <main id="contenido" tabindex="-1">
 
@@ -816,14 +830,14 @@ html.velada { background: #071329; }
         <p class="nombre letra-titulo">Arruda Van der Ley</p>
         <h1 class="libro-titulo letra-titulo">
           <img class="logo" src="assets/logo-gael.webp" alt="Gael" width="1040" height="331" fetchpriority="high">
-          <span>Y Los Que Se Quedan</span>
+          <span lang="es">Y Los Que Se Quedan</span>
         </h1>
-        <p class="gancho letra-titulo">Cada atardecer, el mundo pasa lista.</p>
+        <p class="gancho letra-titulo" data-i18n="gancho">Cada atardecer, el mundo pasa lista.</p>
         <div class="botones">
-          <a class="boton" href="#comprar">Comprar</a>
-          <a class="boton boton-claro" href="#fragmento">Leer un fragmento</a>
+          <a class="boton" href="#comprar" data-i18n="comprar">Comprar</a>
+          <a class="boton boton-claro" href="#fragmento" data-i18n="leer-primeras">Leer las primeras páginas</a>
         </div>
-        <p class="cuando">En ebook, tapa blanda y tapa dura. Publicado en enero de&nbsp;2027.</p>
+        <p class="cuando" data-i18n="formatos">En ebook, tapa blanda y tapa dura. Publicado en enero de&nbsp;2027.</p>
       </div>
     </section>
     <div class="cuerpo">
@@ -831,13 +845,13 @@ html.velada { background: #071329; }
 
       <!-- Sinopsis -->
       <section class="sinopsis ancho solo-pagina" id="sinopsis">
-        <h2 class="titulo-seccion letra-titulo">Sinopsis</h2>
+        <h2 class="titulo-seccion letra-titulo" data-i18n="sinopsis">Sinopsis</h2>
         <div class="texto">
-          <p>Es una pregunta que cruza el mar, roza los tejados y se posa en los árboles. ¿Quién se queda? Pocos la oyen. Todo lo que tiene raíz contesta.</p>
-          <p>Pero cada vez faltan más voces. Primero calló un lago. Después, un bosque. Una tarde, el roble de una plaza, delante de todo un pueblo.</p>
-          <p>En los huertos de los que huyeron de la guerra, nada da fruto. Las raíces tiran todas hacia el mismo lado, como si algo las llamara.</p>
-          <p>Gael sabe escuchar. Ahora tendrá que aprender a contestar. Ata noventa nudos en una cuerda, uno por cada amanecer que le queda antes de la asamblea que lo decidirá todo, y sale en busca de respuestas.</p>
-          <p>Donde se acaban los mapas, hay alguien que lleva demasiado tiempo llamando. La abuela de Gael decía que para contestar basta con una palabra. Es tan pequeña que cabe en el pico de un pájaro y tan grande que puede sostener el mundo.</p>
+          <p data-i18n="sinopsis-1">Es una pregunta que cruza el mar, roza los tejados y se posa en los árboles. ¿Quién se queda? Pocos la oyen. Todo lo que tiene raíz contesta.</p>
+          <p data-i18n="sinopsis-2">Pero cada vez faltan más voces. Primero calló un lago. Después, un bosque. Una tarde, el roble de una plaza, delante de todo un pueblo.</p>
+          <p data-i18n="sinopsis-3">En los huertos de los que huyeron de la guerra, nada da fruto. Las raíces tiran todas hacia el mismo lado, como si algo las llamara.</p>
+          <p data-i18n="sinopsis-4">Gael sabe escuchar. Ahora tendrá que aprender a contestar. Ata noventa nudos en una cuerda, uno por cada amanecer que le queda antes de la asamblea que lo decidirá todo, y sale en busca de respuestas.</p>
+          <p data-i18n="sinopsis-5">Donde se acaban los mapas, hay alguien que lleva demasiado tiempo llamando. La abuela de Gael decía que para contestar basta con una palabra. Es tan pequeña que cabe en el pico de un pájaro y tan grande que puede sostener el mundo.</p>
         </div>
       </section>
 
@@ -846,36 +860,96 @@ html.velada { background: #071329; }
         <svg class="ola" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C230 2 450 2 700 32C960 62 1200 58 1440 22V80H0Z" fill="#2D5124"></path></svg>
         <svg class="ola" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V40C1200 74 960 76 700 48C450 20 220 22 0 58Z" fill="#2D5124"></path></svg>
         <div class="ancho">
-          <p class="cierre letra-titulo">Nadie se va del todo mientras alguien conteste por él.</p>
-          <p>“Gael y los que se quedan” es una novela de realismo mágico y fantasía. Una historia sobre el hogar, la memoria y los lazos que nos salvan.</p>
+          <p class="cierre letra-titulo" data-i18n="cierre">Nadie se va del todo mientras alguien conteste por él.</p>
+          <p data-i18n="que-es">“Gael y los que se quedan” es una novela de realismo mágico y fantasía. Una historia sobre el hogar, la memoria y los lazos que nos salvan.</p>
         </div>
       </section>
 
-      <!-- El fragmento -->
+      <!-- Las primeras páginas -->
       <section class="zona-lectura" id="fragmento">
-        <div class="barra-velada ancho" role="group" aria-label="Modo Velada">
-          <p class="letra-titulo">Modo Velada</p>
-          <button class="letra-titulo" id="letra-menos" type="button" aria-label="Letra más pequeña">A−</button>
-          <button class="letra-titulo" id="letra-mas" type="button" aria-label="Letra más grande">A+</button>
-          <button class="letra-titulo" id="cerrar-velada" type="button">Cerrar</button>
+        <div class="barra-velada ancho" role="group" aria-label="Modo Velada" data-i18n-aria="a-velada">
+          <p class="letra-titulo" data-i18n="velada">Modo Velada</p>
+          <button class="letra-titulo" id="letra-menos" type="button" aria-label="Letra más pequeña" data-i18n-aria="a-letra-menos">A−</button>
+          <button class="letra-titulo" id="letra-mas" type="button" aria-label="Letra más grande" data-i18n-aria="a-letra-mas">A+</button>
+          <button class="letra-titulo" id="cerrar-velada" type="button" data-i18n="velada-cerrar">Cerrar</button>
         </div>
         <div class="ancho dos-columnas">
-          <h2 class="titulo-seccion letra-titulo">Un fragmento</h2>
+          <h2 class="titulo-seccion letra-titulo" data-i18n="primeras">Las primeras páginas</h2>
           <div class="lectura">
+            <p class="nota-muestra" id="nota-muestra" data-i18n="nota-muestra" hidden></p>
             <div class="muestra" lang="es">
               <p class="capitulo letra-titulo">Capítulo 1</p>
               <h3 class="parte letra-titulo">I. Tierra Nueva</h3>
-              <p>(…)</p>
-              <p>Entonces oyó el ruido.</p>
-              <p>Un raspar de uñas contra la piedra, cerca de los cubos de basura del almacén. Gael escuchó. Volvió a oírlo. Demasiado pesado para ser una rata. Demasiado torpe.</p>
-              <p>Se levantó con el pan bajo el brazo y rodeó la esquina.</p>
-              <p>El perro estaba pegado a la pared, entre dos cubos. Tenía el cuerpo encogido. Intentaba ocupar el menor espacio posible del mundo. Era de un color indefinido, entre tierra y ceniza. El pelo se le apelmazaba en algunas zonas. En otras, no tenía pelo. Una de las orejas le colgaba torcida, mal curada. Las costillas se le marcaban bajo la piel con una claridad que a Gael le dolió mirar.</p>
-              <p>El animal levantó la cabeza al verlo y se encogió más. No gruñó. No ladró. Solo esperó. Tenía los ojos fijos en Gael. El cuerpo entero parecía listo para salir corriendo en cualquier dirección menos hacia él.</p>
-              <p>Gael no se movió.</p>
-              <p>Esperó también, de pie, a una distancia que le pareció prudente. El perro esperó con él. Pasó así un buen rato, los dos quietos, midiéndose.</p>
-              <p>—No voy a hacerte nada —dijo Gael, en voz baja.</p>
-              <p>Se agachó, despacio, hasta quedar sentado en el suelo. Sacó el pan de Denar de debajo del brazo y arrancó un trozo pequeño. Lo dejó a mitad de camino entre los dos.</p>
+              <p>Cinco años después de la guerra, Maceibreth ya no sonaba igual.</p>
+              <p>Se oían más idiomas en la plaza que antes. Se oían martillos casi todo el día, porque siempre quedaba un tejado o una pared por terminar. Y los sábados se oía el mercado entero a la vez. Gente vendiendo. Gente regateando. Niños que corrían entre las piernas de los adultos sin mirar por dónde iban.</p>
+              <p>Gael llevaba media mañana caminando entre todo ese ruido. Tenía una lista de reparaciones para el almacén doblada en el bolsillo. Y un pan a medio comprar en la cabeza.</p>
+              <p>El mercado olía a especias que antes no existían aquí. Comino. Algo dulce que aún no tenía nombre. La comida nueva se ganó su sitio a base de aparecer cada sábado, hasta que dejó de ser nueva.</p>
+              <p>Denar tenía el puesto de siempre, el tercero desde la fuente.</p>
+              <p>—Gael. —Levantó la mano sin dejar de amasar—. ¿Vienes por el pan o por las tablas que te debo?</p>
+              <p>—Por las dos cosas.</p>
+              <p>Denar hablaba el idioma de Maceibreth casi sin acento. Solo se le notaba en las erres, un poco más largas de lo común. A veces buscaba una palabra y la encontraba tarde. Llevaba cosida en la esquina del delantal una pequeña espiral roja. Al principio la gente la miraba. Ya no.</p>
               <div class="resto" id="resto" hidden>
+                <p>Su hijo Toma corría entre los puestos con otros dos niños del pueblo. Ninguno de los tres parecía fijarse en quién venía de dónde. Toma tenía ocho años. Llegó a Maceibreth tan pequeño que no recordaba otro lugar. Hablaba mejor que su padre.</p>
+                <p>—Toma no quiere aprender la lengua de Ossveil —dijo Denar, bajando la voz—. Dice que no le hace falta.</p>
+                <p>Gael miró al niño. Le estaba robando una manzana a su amigo. Se reía demasiado alto para ser inocente.</p>
+                <p>—Se le pasará —dijo, sin estar muy seguro.</p>
+                <p>Denar sonrió. Fue una sonrisa corta.</p>
+                <p>—Eso espero. —Envolvió el pan en un paño—. A veces pienso que se le va a pasar tan bien que un día no quedará nada de allí. Solo esto. —Se señaló la barba, con las manos manchadas de harina.</p>
+                <p>A dos puestos de distancia, Talia pesaba pescado con una sola mano. Apoyaba la balanza contra el muñón del otro brazo, con un movimiento que ya no necesitaba pensar. Perdió el brazo en la guerra con Argyll. Los mayores ya no le preguntaban. Los niños sí, a veces. Ella les dejaba tocar la cicatriz si prometían no salpicarse de pescado antes.</p>
+                <p>—Ese pescado de ahí no es tan fresco como dices —le susurró Gael de pasada.</p>
+                <p>—Lo sé —dijo Talia, sin bajar la voz—. Por eso lo he puesto a mitad de precio, para que se venda antes de que huela. Tú a lo tuyo, tejedor de tablas.</p>
+                <p>Gael sonrió y siguió andando.</p>
+                <p>Más adelante estaba el puesto de Yara, con sus cebollas y sus ajos en filas perfectas. Yara llevaba en Maceibreth más tiempo que casi cualquier otra familia de Ossveil. Su puesto era el más grande de esa punta del mercado.</p>
+                <p>—Gael —dijo Yara, sin mirarlo—. Dile a tu gente del concejo que ya está bien de preguntar lo mismo.</p>
+                <p>—¿Qué te han preguntado?</p>
+                <p>—Si tengo el sello de asentamiento en regla. Otra vez. —Fue poniendo las cebollas en fila, sin prisa—. Llevo aquí cinco inviernos y hablo mejor que la mitad de este mercado. Y siguen preguntando.</p>
+                <p>Gael no supo qué responder. Anotó el nombre de Yara en su lista, debajo de las tablas del tejado. Y siguió.</p>
+                <p>Cerca de allí, la hija del maestro Kjartany vendía tartas de fresa junto a un joven de Ossveil. Marga se reía de algo que el chico acababa de decir. Él ordenaba unas tartas que ya estaban en orden. Ninguno de los dos veía que medio mercado los miraba con curiosidad amable. Hacía cinco años, esa misma escena habría parado el mercado entero. Ahora casi nadie se giraba dos veces.</p>
+                <p>Casi.</p>
+                <p>Gael siguió hasta el borde del mercado, donde los puestos se acababan y empezaban los huertos nuevos. Esa tierra se la dieron a algunas de las familias de Ossveil el primer año, cuando llegaron sin nada. Todas plantaron algo.</p>
+                <p>Creció muy poco.</p>
+                <p>Gael se agachó junto a una hilera de tomateras. Las hojas estaban sanas. Los tallos, fuertes. Pero ni una sola planta le pasaba de la rodilla. Ninguna daba fruto.</p>
+                <p>—Llevamos cinco siembras —dijo una voz detrás de él.</p>
+                <p>Era Doru, el marido de Yara. Tenía las manos manchadas de tierra hasta la muñeca.</p>
+                <p>—Cambiamos la semilla. Cambiamos el riego. Un vecino de Maceibreth nos prestó su abono. —Se agachó junto a Gael y tocó una hoja con dos dedos—. Todo crece. Nada da fruto.</p>
+                <p>—¿Y en los otros huertos?</p>
+                <p>—En los otros huertos todo va bien. —Doru se limpió las manos en el pantalón—. Solo aquí. Solo en esta tierra que nos dieron a nosotros.</p>
+                <p>Gael miró las tomateras un rato largo. No tenía nada que decir.</p>
+                <p>Salió del mercado con las tablas, el pan bajo el brazo y una lista más larga que al entrar. Caminó sin prisa. El ruido se fue quedando atrás.</p>
+                <p>Pasó, como cada día, por la calle de su abuela Presente.</p>
+                <p>La casa seguía cerrada. Alguien arregló la valla del huerto esa primavera. Nadie decía quién. Las judías seguían dando. Gael se paró junto a la cerca, sin entrar. Arrancó dos hierbajos que crecían entre las lechugas y siguió camino. Lo hacía a menudo. No lo pensaba mucho.</p>
+                <p>El barco de raíces había atracado esa misma mañana. Gael lo supo por el olor a savia que flotaba sobre el puerto, mezclado con el habitual de sal y pescado seco. Encontró a Erám sentado en los escalones del almacén esperándolo, con sal en las botas y el morral sin abrir a su lado.</p>
+                <p>—No sabía que el barco llegaba hoy —dijo Gael.</p>
+                <p>—Ni yo pensaba subirme a él tan pronto. —Erám se levantó y le dio un abrazo rápido, de los suyos—. Pero Lio insistió.</p>
+                <p>Se sentaron juntos en el escalón. Erám ya no tenía el aspecto del muchacho flaco que compartió celda con Gael. Los años en el Santuario le habían puesto algo de peso en los hombros. También algunas canas tempranas, que él enseñaba con orgullo.</p>
+                <p>—Lio me pidió que te trajera esto —dijo Erám, sacando un pliego doblado del morral.</p>
+                <p>Era un mapa. Gael lo reconoció enseguida por la letra pequeña y apretada de Lio. Le importaba cada camino que dibujaba.</p>
+                <p>—Dice que hay algo raro —continuó Erám—. Cada primavera vuelve a medir el camino entre el Santuario y el borde del Bosque Esmeralda. Este año le sale más largo que el año pasado. Casi doscientos pasos más.</p>
+                <p>—¿Se ha equivocado?</p>
+                <p>—Lio no se equivoca en eso. Lleva años midiendo los alrededores del Santuario. —Erám quiso quitarle importancia. La cara no le ayudó—. Dice que el bosque está creciendo hacia dentro. Que se está haciendo más grande por dentro sin hacerse más grande por fuera. No sé qué quiere decir con eso. Él tampoco.</p>
+                <p>Gael desplegó el mapa. Ahí estaba el Santuario. El lago. La línea del sendero que llevaba hacia el corazón del bosque. Más allá, donde se acababa el dibujo, Lio había escrito una nota pequeña. Casi ilegible.</p>
+                <p>“Aquí el camino no termina donde debería.”</p>
+                <p>Ninguno de los dos dijo el nombre de Presente.</p>
+                <p>—¿Habéis visto algo, allí dentro? —preguntó Gael al fin—. ¿Luces, o algo así?</p>
+                <p>—Nada que se pueda contar sin que suene a cuento. —Erám lo miró de reojo—. Aunque dos de los Guardianes Silentes llevan semanas sin moverse del borde del lago. Ni para comer. Orín dice que están escuchando algo.</p>
+                <p>—¿Y tú qué crees?</p>
+                <p>—Creo que el bosque está esperando algo. —Erám se puso de pie y se sacudió el pantalón—. O a alguien.</p>
+                <p>Miraron el mapa en silencio.</p>
+                <p>—Ven a cenar esta noche —dijo Erám, cambiando de tono con esa facilidad suya de siempre—. He pasado por casa de tu madre. Está probando una receta nueva con las especias del mercado. Dice que si sale bien, se la vende a Denar.</p>
+                <p>Cada vez que el barco traía a Erám de vuelta, Ainara le abría la puerta y seguía con lo que estaba haciendo. Le tenía preparado el cuarto que antes era despensa, con una manta doblada sobre la cama. Erám nunca lo pidió. Ella nunca lo ofreció en voz alta.</p>
+                <p>Gael se sonrió.</p>
+                <p>—Ahí estaré.</p>
+                <p>Erám se fue calle abajo, silbando algo que Gael no reconoció. Sería una canción de Silvia. Últimamente cantaba mientras cocinaba. Antes no cantaba.</p>
+                <p>Gael dobló el mapa de Lio y se lo guardó bajo la chaqueta. Tenía que meter las tablas en el almacén. Siguió sentado en el escalón, con el pan de Denar enfriándose a su lado.</p>
+                <p>Entonces oyó el ruido.</p>
+                <p>Un raspar de uñas contra la piedra, cerca de los cubos de basura del almacén. Gael escuchó. Volvió a oírlo. Demasiado pesado para ser una rata. Demasiado torpe.</p>
+                <p>Se levantó con el pan bajo el brazo y rodeó la esquina.</p>
+                <p>El perro estaba pegado a la pared, entre dos cubos. Tenía el cuerpo encogido. Intentaba ocupar el menor espacio posible del mundo. Era de un color indefinido, entre tierra y ceniza. El pelo se le apelmazaba en algunas zonas. En otras, no tenía pelo. Una de las orejas le colgaba torcida, mal curada. Las costillas se le marcaban bajo la piel con una claridad que a Gael le dolió mirar.</p>
+                <p>El animal levantó la cabeza al verlo y se encogió más. No gruñó. No ladró. Solo esperó. Tenía los ojos fijos en Gael. El cuerpo entero parecía listo para salir corriendo en cualquier dirección menos hacia él.</p>
+                <p>Gael no se movió.</p>
+                <p>Esperó también, de pie, a una distancia que le pareció prudente. El perro esperó con él. Pasó así un buen rato, los dos quietos, midiéndose.</p>
+                <p>—No voy a hacerte nada —dijo Gael, en voz baja.</p>
+                <p>Se agachó, despacio, hasta quedar sentado en el suelo. Sacó el pan de Denar de debajo del brazo y arrancó un trozo pequeño. Lo dejó a mitad de camino entre los dos.</p>
                 <p>El perro no se movió. Miraba el pan. Miraba a Gael. Miraba otra vez el pan.</p>
                 <p>Cuando por fin se acercó, lo hizo arrastrando el cuerpo más que caminando. Tenía una pata trasera que no apoyaba del todo. Cogió el trozo de pan de un bocado rápido. Retrocedió enseguida a su rincón entre los cubos y esperó el castigo.</p>
                 <p>No llegó ningún castigo.</p>
@@ -891,11 +965,12 @@ html.velada { background: #071329; }
                 <p>—¿Qué nombre te pongo, pequeño guerrero?</p>
                 <p>El perro ladeó la cabeza. La oreja torcida le cayó sobre un ojo.</p>
                 <p>Gael sonrió. Ya habría tiempo para eso.</p>
+                <p class="fin-muestra" data-i18n="fin-muestra">— Fin de la muestra —</p>
               </div>
             </div>
             <div class="botones">
-              <button class="boton" id="seguir" type="button" aria-expanded="false" aria-controls="resto">Seguir leyendo</button>
-              <button class="boton boton-claro boton-velada" id="velar" type="button">Modo Velada</button>
+              <button class="boton" id="seguir" type="button" aria-expanded="false" aria-controls="resto" data-i18n="leer-mas">Continuar leyendo</button>
+              <button class="boton boton-claro boton-velada" id="velar" type="button" data-i18n="velada">Modo Velada</button>
             </div>
           </div>
         </div>
@@ -903,7 +978,7 @@ html.velada { background: #071329; }
 
       <!-- Tres tarjetas que se apilan, con frases del capítulo 13 -->
       <section class="quien-se-queda ancho solo-pagina" aria-labelledby="quien">
-        <h2 class="titulo-seccion letra-titulo" id="quien">¿Quién se queda?</h2>
+        <h2 class="titulo-seccion letra-titulo" id="quien" data-i18n="quien">¿Quién se queda?</h2>
         <div class="pila">
           <article class="tarjeta irse">
             <svg class="escena" viewBox="0 0 680 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
@@ -915,8 +990,8 @@ html.velada { background: #071329; }
               <path d="M262 174V112" stroke="#4A2126" stroke-width="4" stroke-linecap="round"></path>
               <path d="M267 114C292 126 300 146 297 164H267Z" fill="#6E343A"></path>
             </svg>
-            <h3 class="tarjeta-titulo letra-titulo">Irse</h3>
-            <blockquote>“Toda mi vida creí que había que elegir entre irse y quedarse. Llevo la tarde entera mirando el mar. Se&nbsp;va, vuelve, y sigue&nbsp;aquí.”</blockquote>
+            <h3 class="tarjeta-titulo letra-titulo" data-i18n="irse">Irse</h3>
+            <blockquote data-i18n="irse-frase">“Toda mi vida creí que había que elegir entre irse y quedarse. Llevo la tarde entera mirando el mar. Se&nbsp;va, vuelve, y sigue&nbsp;aquí.”</blockquote>
           </article>
           <article class="tarjeta espera">
             <svg class="escena" viewBox="0 0 680 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
@@ -942,8 +1017,8 @@ html.velada { background: #071329; }
               <path d="M500 146V172M489 159H511" stroke="#050E20" stroke-width="2.4"></path>
               <path d="M0 262C130 262 300 232 470 244C560 250 630 240 680 230V300H0Z" fill="#050E20"></path>
             </svg>
-            <h3 class="tarjeta-titulo letra-titulo">Esperar</h3>
-            <blockquote>“Lo que me asusta de noche lo dejo llegar a la mañana.”</blockquote>
+            <h3 class="tarjeta-titulo letra-titulo" data-i18n="esperar">Esperar</h3>
+            <blockquote data-i18n="esperar-frase">“Lo que me asusta de noche lo dejo llegar a la mañana.”</blockquote>
           </article>
           <article class="tarjeta queda">
             <picture>
@@ -951,46 +1026,55 @@ html.velada { background: #071329; }
               <source type="image/avif" srcset="assets/roble.avif">
               <img src="assets/roble.webp" alt="" width="1300" height="1495" srcset="assets/roble-960.webp 960w, assets/roble.webp 1300w" sizes="(max-width: 899px) 380px, 600px" loading="lazy" decoding="async">
             </picture>
-            <h3 class="tarjeta-titulo letra-titulo">Quedarse</h3>
-            <blockquote>“La puerta se abría hacia mí. Tuve que dar un paso atrás. Desde entonces amo así, un paso más atrás y quedándome.”</blockquote>
+            <h3 class="tarjeta-titulo letra-titulo" data-i18n="quedarse">Quedarse</h3>
+            <blockquote data-i18n="quedarse-frase">“La puerta se abría hacia mí. Tuve que dar un paso atrás. Desde entonces amo así, un paso más atrás y quedándome.”</blockquote>
           </article>
         </div>
       </section>
 
       <!-- Compra -->
       <section class="comprar ancho solo-pagina" id="comprar">
-        <h2 class="titulo-seccion letra-titulo">Consigue tu ejemplar</h2>
+        <h2 class="titulo-seccion letra-titulo" data-i18n="consigue">Consigue tu ejemplar</h2>
         <div class="comprar-columnas">
           <div class="comprar-portada">
-            <img class="portada-blanca" src="assets/portada-gaelylosquesequedan.webp" alt="Portada de Gael y los que se quedan, con las raíces de un roble arriba y su copa abajo" width="720" height="1080" loading="lazy" decoding="async">
+            <img class="portada-blanca" src="assets/portada-gaelylosquesequedan.webp" alt="Portada de Gael y los que se quedan, con las raíces de un roble arriba y su copa abajo" width="720" height="1080" loading="lazy" decoding="async" data-i18n-alt="a-tapa">
           </div>
           <div>
-            <p class="publicado">En español. Publicado en enero de&nbsp;2027.</p>
+            <p class="publicado" data-i18n="en-espanol">En español. Publicado en enero de&nbsp;2027.</p>
             <ul class="formatos">
               <li>
-                <div><b class="letra-titulo">Ebook</b><span><span class="junto">ISBN 978-65-02-61723-6</span></span></div>
-                <a class="boton" href="https://www.amazon.es/dp/B0HXMFP68Z" aria-label="Comprar en ebook" target="_blank" rel="noopener noreferrer">Comprar</a>
+                <div>
+                  <b class="letra-titulo" data-i18n="formato-ebook">Ebook</b>
+                  <span><span class="junto">ISBN 978-65-02-61723-6</span></span>
+                </div>
+                <a class="boton" href="https://www.amazon.es/dp/B0HXMFP68Z" aria-label="Comprar en ebook" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="a-comprar-ebook">Comprar</a>
               </li>
               <li>
                 <div>
-                  <b class="letra-titulo">Tapa blanda</b>
-                  <span>448 páginas. <span class="junto">ISBN 978-65-02-62536-1</span></span>
+                  <b class="letra-titulo" data-i18n="tapa-blanda">Tapa blanda</b>
+                  <span>
+                    <span data-i18n="paginas-blanda">448 páginas.</span>
+                    <span class="junto">ISBN 978-65-02-62536-1</span>
+                  </span>
                 </div>
-                <a class="boton" href="https://amazon.com/author/arrudavanderley" aria-label="Comprar en tapa blanda" target="_blank" rel="noopener noreferrer">Comprar</a>
+                <a class="boton" href="https://amazon.com/author/arrudavanderley" aria-label="Comprar en tapa blanda" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="a-comprar-blanda">Comprar</a>
               </li>
               <li>
                 <div>
-                  <b class="letra-titulo">Tapa dura</b>
-                  <span>542 páginas. <span class="junto">ISBN 978-65-02-62716-7</span></span>
+                  <b class="letra-titulo" data-i18n="tapa-dura">Tapa dura</b>
+                  <span>
+                    <span data-i18n="paginas-dura">542 páginas.</span>
+                    <span class="junto">ISBN 978-65-02-62716-7</span>
+                  </span>
                 </div>
-                <a class="boton" href="https://amazon.com/author/arrudavanderley" aria-label="Comprar en tapa dura" target="_blank" rel="noopener noreferrer">Comprar</a>
+                <a class="boton" href="https://amazon.com/author/arrudavanderley" aria-label="Comprar en tapa dura" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="a-comprar-dura">Comprar</a>
               </li>
             </ul>
             <div class="pregunta">
-              <img class="portada" src="assets/portada-gael.webp" alt="Portada de Gael, de Arruda Van der Ley" width="700" height="1092" loading="lazy" decoding="async">
+              <img class="portada" src="assets/portada-gael.webp" alt="Portada de Gael, de Arruda Van der Ley" width="700" height="1092" loading="lazy" decoding="async" data-i18n-alt="a-portada">
               <div>
-                <h3 class="titulo-menor letra-titulo">¿Puedo leerlo sin conocer “Gael”?</h3>
-                <p>Sí. Es una historia completa y se entiende por sí sola. Si prefieres empezar por el principio, lee antes <a href="gael.html">“Gael”</a>.</p>
+                <h3 class="titulo-menor letra-titulo" data-i18n="suelto">¿Puedo leerlo sin conocer “Gael”?</h3>
+                <p><span data-i18n="suelto-texto">Sí. Es una historia completa y se entiende por sí sola. Si prefieres empezar por el principio, lee antes</span> <a href="gael.html">“Gael”</a>.</p>
               </div>
             </div>
           </div>
@@ -999,12 +1083,12 @@ html.velada { background: #071329; }
 
       <!-- El autor -->
       <section class="autor ancho solo-pagina" id="autor">
-        <img class="autor-foto foto-redonda" src="assets/autor.jpg" alt="Retrato de Arruda Van der Ley" width="800" height="800" loading="lazy" decoding="async">
+        <img class="autor-foto foto-redonda" src="assets/autor.jpg" alt="Retrato de Arruda Van der Ley" width="800" height="800" loading="lazy" decoding="async" data-i18n-alt="a-autor">
         <div>
-          <h2 class="titulo-seccion letra-titulo">Sobre el autor</h2>
-          <p>Arruda Van der Ley (Brasil, 1990) es escritor y educador social. Su primera novela, “Gael”, se publicó en 2026 y puede leerse en seis idiomas. Ahora vuelve para contar la historia de los que se quedan. Encuentra su mayor inspiración en la naturaleza, los vínculos humanos y la filosofía budista. En un mundo que nos empuja a correr y a olvidar, sus historias son humildes invitaciones a detenerse, respirar y escuchar la armonía interior.</p>
+          <h2 class="titulo-seccion letra-titulo" data-i18n="sobre-autor">Sobre el autor</h2>
+          <p data-i18n="autor-texto">Arruda Van der Ley (Brasil, 1990) es escritor y educador social. Su primera novela, “Gael”, se publicó en 2026 y puede leerse en seis idiomas. Ahora vuelve para contar la historia de los que se quedan. Encuentra su mayor inspiración en la naturaleza, los vínculos humanos y la filosofía budista. En un mundo que nos empuja a correr y a olvidar, sus historias son humildes invitaciones a detenerse, respirar y escuchar la armonía interior.</p>
           <p class="enlace">
-            <a href="https://amazon.com/author/arrudavanderley" target="_blank" rel="noopener noreferrer">Página de autor en Amazon</a>
+            <a href="https://amazon.com/author/arrudavanderley" target="_blank" rel="noopener noreferrer" data-i18n="pagina-amazon">Página de autor en Amazon</a>
           </p>
           <p class="isni">ISNI 0000 0005 3060 7185</p>
         </div>
@@ -1014,37 +1098,216 @@ html.velada { background: #071329; }
       <picture>
         <source type="image/avif" srcset="assets/copa-1300.avif" media="(max-width: 899px)">
         <source type="image/avif" srcset="assets/copa.avif">
-        <img src="assets/copa.webp" alt="La copa de un roble" width="1900" height="1188" srcset="assets/copa-1300.webp 1300w, assets/copa.webp 1900w" sizes="(max-width: 899px) 480px, 100vw" loading="lazy" decoding="async">
+        <img src="assets/copa.webp" alt="La copa de un roble" width="1900" height="1188" srcset="assets/copa-1300.webp 1300w, assets/copa.webp 1900w" sizes="(max-width: 899px) 480px, 100vw" loading="lazy" decoding="async" data-i18n-alt="a-copa">
       </picture>
     </div>
   </main>
   <footer class="pie">
     <div class="ancho pie-columnas">
       <div>
-        <a class="pie-inicio" href="index.html" aria-label="Arruda Van der Ley, inicio">
+        <a class="pie-inicio" href="index.html" aria-label="Arruda Van der Ley, inicio" data-i18n-aria="a-inicio">
           <img class="pie-marca" src="assets/marca-autor.webp" alt="" width="300" height="110">
         </a>
-        <button class="compartir letra-titulo" id="compartir" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 10.7L15.7 6.5M8.3 13.3L15.7 17.5"></path><circle cx="6" cy="12" r="2.8"></circle><circle cx="18" cy="5.2" r="2.8"></circle><circle cx="18" cy="18.8" r="2.8"></circle></svg>Compartir esta página</button>
+        <button class="compartir letra-titulo" id="compartir" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 10.7L15.7 6.5M8.3 13.3L15.7 17.5"></path><circle cx="6" cy="12" r="2.8"></circle><circle cx="18" cy="5.2" r="2.8"></circle><circle cx="18" cy="18.8" r="2.8"></circle></svg>
+          <span data-i18n="compartir">Compartir esta página</span>
+        </button>
         <p class="aviso" id="compartir-aviso" role="status" hidden></p>
       </div>
       <div>
         <ul class="letra-titulo">
           <li><a href="gael.html">Gael</a></li>
-          <li><a href="gaelylosquesequedan.html">Los que se quedan</a></li>
-          <li><a href="universogael.html">Universo Gael</a></li>
-          <li><a href="aventurasintrospectivas.html">Aventuras Introspectivas</a></li>
-          <li><a href="robot-literario.html">Robot Literario</a></li>
-          <li><a href="contacto.html">Contacto</a></li>
-          <li><a href="accesibilidad.html">Accesibilidad</a></li>
-          <li><a href="privacidad.html">Privacidad</a></li>
+          <li><a href="gaelylosquesequedan.html" lang="es">Los que se quedan</a></li>
+          <li><a href="universogael.html" data-i18n="nav-universo">Universo Gael</a></li>
+          <li><a href="aventurasintrospectivas.html" data-i18n="aventuras">Aventuras Introspectivas</a></li>
+          <li><a href="robot-literario.html" data-i18n="robot">Robot Literario</a></li>
+          <li><a href="contacto.html" data-i18n="contacto">Contacto</a></li>
+          <li><a href="accesibilidad.html" data-i18n="accesibilidad">Accesibilidad</a></li>
+          <li><a href="privacidad.html" data-i18n="privacidad">Privacidad</a></li>
         </ul>
-        <p class="derechos">© 2026<span id="anio"></span> Arruda Van der Ley. Todos los derechos reservados.</p>
+        <div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="a-idioma">
+          <button type="button" data-idioma="es" aria-pressed="true" aria-label="Español">ES</button>
+          <button type="button" data-idioma="en" aria-pressed="false" aria-label="English">EN</button>
+          <button type="button" data-idioma="pt" aria-pressed="false" aria-label="Português">PT</button>
+        </div>
+        <p class="derechos">© 2026<span id="anio"></span> Arruda Van der Ley. <span data-i18n="derechos">Todos los derechos reservados.</span></p>
       </div>
     </div>
   </footer>
 </div>
 
 <script>
+// ===== Idiomas =====
+// El español está escrito en la propia página. Aquí van el inglés y el portugués.
+// Cada texto se une con su traducción por la clave que lleva en data-i18n.
+const traducciones = {
+  es: {
+    "titulo": "Gael y los que se quedan — Arruda Van der Ley",
+    "menu-cerrar": "Cerrar",
+    "leer-menos": "Mostrar menos",
+    "copiado": "Enlace copiado",
+  },
+  en: {
+    "titulo": "Gael y los que se quedan — Arruda Van der Ley",
+    "menu-cerrar": "Close",
+    "leer-menos": "Show less",
+    "copiado": "Link copied",
+    "nota-muestra": "This sample is currently available in Spanish only.",
+    "fin-muestra": "— End of sample —",
+    "saltar": "Skip to content",
+    "menu-abrir": "Menu",
+    "nav-universo": "Gael Universe",
+    "nav-autor": "The author",
+    "aventuras": "Introspective Adventures",
+    "robot": "Literary Robot",
+    "contacto": "Contact",
+    "accesibilidad": "Accessibility",
+    "privacidad": "Privacy",
+    "compartir": "Share this page",
+    "derechos": "All rights reserved.",
+    "leer-primeras": "Read the first pages",
+    "gancho": "Every sunset, the world calls the roll.",
+    "comprar": "Buy",
+    "formatos": "Ebook, paperback, and hardcover, in Spanish. Published January 2027.",
+    "sinopsis": "Synopsis",
+    "sinopsis-1": "It is a question that crosses the sea, brushes the rooftops, and settles in the trees. Who stays? Few hear it. Everything that has roots answers.",
+    "sinopsis-2": "But more and more voices are missing. First, a lake fell silent. Then, a forest. One evening, the oak in a square, in front of a whole village.",
+    "sinopsis-3": "In the gardens of those who fled the war, nothing bears fruit. The roots all pull in the same direction, as if something were calling them.",
+    "sinopsis-4": "Gael knows how to listen. Now he will have to learn to answer. He ties ninety knots in a rope, one for each dawn left before the assembly that will decide everything, and sets out in search of answers.",
+    "sinopsis-5": "Where the maps end, someone has been calling for far too long. Gael’s grandmother used to say that one word is enough to answer. It is so small that it fits in a bird’s beak, and so great that it can hold up the world.",
+    "cierre": "No one is ever entirely gone while someone answers for them.",
+    "que-es": "“Gael y los que se quedan” is a novel of magical realism and fantasy. A story about home, memory, and the bonds that save us.",
+    "quien": "Who stays?",
+    "irse": "Leaving",
+    "irse-frase": "“All my life I thought you had to choose between leaving and staying. I have spent the whole afternoon watching the sea. It leaves, it comes back, and it is still\u00a0here.”",
+    "esperar": "Waiting",
+    "esperar-frase": "“What frightens me at night, I let it reach the morning.”",
+    "quedarse": "Staying",
+    "quedarse-frase": "“The door opened toward me. I had to take a step back. That is how I have loved ever since, one step further back, and staying.”",
+    "en-espanol": "In Spanish. Published January 2027.",
+    "tapa-blanda": "Paperback",
+    "tapa-dura": "Hardcover",
+    "formato-ebook": "Ebook",
+    "paginas-blanda": "448 pages.",
+    "paginas-dura": "542 pages.",
+    "suelto": "Can I read it if I haven’t read “Gael”?",
+    "suelto-texto": "Yes. It is a complete story and it stands on its own. If you would rather begin at the beginning, start with",
+    "sobre-autor": "About the author",
+    "velada": "Velada Mode",
+    "velada-cerrar": "Close",
+    "primeras": "The first pages",
+    "leer-mas": "Continue reading",
+    "consigue": "Get your copy",
+    "autor-texto": "Arruda Van der Ley (Brazil, 1990) is a writer and social educator. His first novel, “Gael”, was published in 2026 and can be read in six languages. Now he returns to tell the story of those who stay. He finds his greatest inspiration in nature, human bonds, and Buddhist philosophy. In a world that pushes us to rush and to forget, his stories are humble invitations to pause, breathe, and listen to inner harmony.",
+    "pagina-amazon": "Author page on Amazon",
+    "a-principal": "Main",
+    "a-menu": "Menu",
+    "a-idioma": "Language",
+    "a-tapa": "Cover of Gael y los que se quedan, with the roots of an oak above and its crown below",
+    "a-portada": "Cover of Gael, by Arruda Van der Ley",
+    "a-autor": "Portrait of Arruda Van der Ley",
+    "a-inicio": "Arruda Van der Ley, home",
+    "a-letra-menos": "Smaller text",
+    "a-letra-mas": "Larger text",
+    "a-velada": "Velada Mode",
+    "a-copa": "The crown of an oak",
+    "a-comprar-ebook": "Buy the ebook",
+    "a-comprar-blanda": "Buy the paperback",
+    "a-comprar-dura": "Buy the hardcover",
+  },
+  pt: {
+    "titulo": "Gael y los que se quedan — Arruda Van der Ley",
+    "menu-cerrar": "Fechar",
+    "leer-menos": "Mostrar menos",
+    "copiado": "Link copiado",
+    "nota-muestra": "Esta amostra está disponível apenas em espanhol, por enquanto.",
+    "fin-muestra": "— Fim da amostra —",
+    "saltar": "Pular para o conteúdo",
+    "menu-abrir": "Menu",
+    "nav-universo": "Universo Gael",
+    "nav-autor": "O autor",
+    "aventuras": "Aventuras Introspectivas",
+    "robot": "Robot Literario",
+    "contacto": "Contato",
+    "accesibilidad": "Acessibilidade",
+    "privacidad": "Privacidade",
+    "compartir": "Compartilhar esta página",
+    "derechos": "Todos os direitos reservados.",
+    "leer-primeras": "Ler as primeiras páginas",
+    "gancho": "A cada entardecer, o mundo faz a chamada.",
+    "comprar": "Comprar",
+    "formatos": "Ebook, capa comum e capa dura, em espanhol. Publicado em janeiro de\u00a02027.",
+    "sinopsis": "Sinopse",
+    "sinopsis-1": "É uma pergunta que atravessa o mar, roça os telhados e pousa nas árvores. Quem fica? Poucos a ouvem. Tudo o que tem raiz responde.",
+    "sinopsis-2": "Mas faltam cada vez mais vozes. Primeiro, calou-se um lago. Depois, um bosque. Certa tarde, o carvalho de uma praça, diante de um povoado inteiro.",
+    "sinopsis-3": "Nas hortas dos que fugiram da guerra, nada dá fruto. As raízes puxam todas para o mesmo lado, como se algo as chamasse.",
+    "sinopsis-4": "Gael sabe escutar. Agora terá que aprender a responder. Dá noventa nós em uma corda, um para cada amanhecer que lhe resta antes da assembleia que decidirá tudo, e sai em busca de respostas.",
+    "sinopsis-5": "Onde os mapas acabam, alguém chama há tempo demais. A avó de Gael dizia que para responder basta uma palavra. É tão pequena que cabe no bico de um pássaro e tão grande que pode sustentar o mundo.",
+    "cierre": "Ninguém vai embora por completo enquanto alguém responder por ele.",
+    "que-es": "“Gael y los que se quedan” é um romance de realismo mágico e fantasia. Uma história sobre o lar, a memória e os laços que nos salvam.",
+    "quien": "Quem fica?",
+    "irse": "Partir",
+    "irse-frase": "“A vida inteira acreditei que era preciso escolher entre partir e ficar. Passei a tarde toda olhando o mar. Ele\u00a0vai, volta, e continua\u00a0aqui.”",
+    "esperar": "Esperar",
+    "esperar-frase": "“O que me assusta à noite, deixo chegar até a manhã.”",
+    "quedarse": "Ficar",
+    "quedarse-frase": "“A porta se abria para o meu lado. Tive que dar um passo atrás. Desde então amo assim, um passo mais atrás e ficando.”",
+    "en-espanol": "Em espanhol. Publicado em janeiro de\u00a02027.",
+    "tapa-blanda": "Capa comum",
+    "tapa-dura": "Capa dura",
+    "formato-ebook": "Ebook",
+    "paginas-blanda": "448 páginas.",
+    "paginas-dura": "542 páginas.",
+    "suelto": "Posso ler sem conhecer “Gael”?",
+    "suelto-texto": "Sim. É uma história completa e se entende por si só. Se você preferir começar do começo, leia antes",
+    "sobre-autor": "Sobre o autor",
+    "velada": "Modo Velada",
+    "velada-cerrar": "Fechar",
+    "primeras": "As primeiras páginas",
+    "leer-mas": "Continuar lendo",
+    "consigue": "Garanta seu exemplar",
+    "autor-texto": "Arruda Van der Ley (Brasil, 1990) é escritor e educador social. Seu primeiro romance, “Gael”, foi publicado em 2026 e pode ser lido em seis idiomas. Agora volta para contar a história dos que ficam. Encontra sua maior inspiração na natureza, nos vínculos humanos e na filosofia budista. Em um mundo que nos empurra a correr e a esquecer, suas histórias são humildes convites a parar, respirar e escutar a harmonia interior.",
+    "pagina-amazon": "Página de autor na Amazon",
+    "a-principal": "Principal",
+    "a-menu": "Menu",
+    "a-idioma": "Idioma",
+    "a-tapa": "Capa de Gael y los que se quedan, com as raízes de um carvalho em cima e sua copa embaixo",
+    "a-portada": "Capa de Gael, de Arruda Van der Ley",
+    "a-autor": "Retrato de Arruda Van der Ley",
+    "a-inicio": "Arruda Van der Ley, início",
+    "a-letra-menos": "Letra menor",
+    "a-letra-mas": "Letra maior",
+    "a-velada": "Modo Velada",
+    "a-copa": "A copa de um carvalho",
+    "a-comprar-ebook": "Comprar em ebook",
+    "a-comprar-blanda": "Comprar em capa comum",
+    "a-comprar-dura": "Comprar em capa dura",
+  },
+};
+
+const guardar = (clave, valor) => { try { localStorage.setItem(clave, valor); } catch (e) {} };
+const guardado = clave => { try { return localStorage.getItem(clave); } catch (e) { return null; } };
+document.querySelectorAll('[data-i18n]').forEach(e => { traducciones.es[e.dataset.i18n] = e.textContent; });
+document.querySelectorAll('[data-i18n-alt]').forEach(e => { traducciones.es[e.dataset.i18nAlt] = e.alt; });
+document.querySelectorAll('[data-i18n-aria]').forEach(e => { traducciones.es[e.dataset.i18nAria] = e.getAttribute('aria-label'); });
+
+let idioma = 'es';
+const texto = clave => traducciones[idioma][clave] || traducciones.es[clave] || '';
+const poner = (elemento, clave) => { elemento.dataset.i18n = clave; elemento.textContent = texto(clave); };
+
+function aplicarIdioma(nuevo) {
+  idioma = traducciones[nuevo] ? nuevo : 'es';
+  document.documentElement.lang = idioma;
+  document.title = texto('titulo');
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = texto(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(e => { e.alt = texto(e.dataset.i18nAlt); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', texto(e.dataset.i18nAria)); });
+  document.querySelectorAll('[data-idioma]').forEach(b => b.setAttribute('aria-pressed', b.dataset.idioma === idioma));
+  document.getElementById('nota-muestra').hidden = idioma === 'es';
+  guardar('gael-lang', idioma);
+}
+document.querySelectorAll('[data-idioma]').forEach(b => b.addEventListener('click', () => aplicarIdioma(b.dataset.idioma)));
+
 // ===== Menú del teléfono =====
 const cabecera = document.getElementById('cabecera');
 const botonMenu = document.getElementById('boton-menu');
@@ -1054,7 +1317,7 @@ function ponerMenu(abierto) {
   menu.hidden = !abierto;
   cabecera.dataset.abierto = abierto ? 'si' : 'no';
   botonMenu.setAttribute('aria-expanded', abierto);
-  if (abierto) botonMenu.textContent = 'Cerrar'; else botonMenu.textContent = 'Menú';
+  if (abierto) poner(botonMenu, 'menu-cerrar'); else poner(botonMenu, 'menu-abrir');
 }
 botonMenu.addEventListener('click', () => ponerMenu(menu.hidden));
 menu.addEventListener('click', e => { if (e.target.closest('a')) ponerMenu(false); });
@@ -1065,9 +1328,11 @@ window.addEventListener('resize', () => { if (window.innerWidth >= 900 && !menu.
 
 
 // ===== Compartir =====
+// Quien lee en inglés o en portugués comparte la puerta de su idioma: /en/ o /pt/
+const enSuIdioma = direccion => idioma === 'es' ? direccion : direccion.replace('.com/', `.com/${idioma}/`);
 const avisoCompartir = document.getElementById('compartir-aviso');
 document.getElementById('compartir').addEventListener('click', async () => {
-  const direccion = document.querySelector('link[rel="canonical"]').href;
+  const direccion = enSuIdioma(document.querySelector('link[rel="canonical"]').href);
   if (navigator.share) {
     try { await navigator.share({ title: document.title, url: direccion }); } catch (e) {}
     return;
@@ -1075,7 +1340,7 @@ document.getElementById('compartir').addEventListener('click', async () => {
   avisoCompartir.hidden = false;
   try {
     await navigator.clipboard.writeText(direccion);
-    avisoCompartir.textContent = 'Enlace copiado';
+    poner(avisoCompartir, 'copiado');
   } catch (e) {
     avisoCompartir.textContent = direccion;
   }
@@ -1101,7 +1366,7 @@ let letra = 21;
 function mostrarResto(ver) {
   resto.hidden = !ver;
   botonSeguir.setAttribute('aria-expanded', ver);
-  if (ver) botonSeguir.textContent = 'Mostrar menos'; else botonSeguir.textContent = 'Seguir leyendo';
+  if (ver) poner(botonSeguir, 'leer-menos'); else poner(botonSeguir, 'leer-mas');
 }
 function irAlFragmento() {
   document.documentElement.style.scrollBehavior = 'auto'; // sin animación
@@ -1132,6 +1397,11 @@ function cerrarVelada() {
   irAlFragmento();
   botonVelada.focus({ preventScroll: true });
 }
+// La raya de diálogo no se separa de su palabra al cambiar de renglón. Se pone un signo que no se ve, U+2060
+const conRayas = t => t.replace(/(^|\s)—(?=\S)/g, '$1—\u2060').replace(/(\S)—(?=[\s.,;:?!]|$)/g, '$1\u2060—\u2060');
+const renglones = document.createTreeWalker(document.querySelector('.muestra'), NodeFilter.SHOW_TEXT);
+while (renglones.nextNode()) renglones.currentNode.nodeValue = conRayas(renglones.currentNode.nodeValue);
+
 botonSeguir.addEventListener('click', () => mostrarResto(resto.hidden));
 botonVelada.addEventListener('click', abrirVelada);
 document.getElementById('cerrar-velada').addEventListener('click', cerrarVelada);
@@ -1172,20 +1442,8 @@ window.addEventListener('scroll', alBajar, { passive: true });
 window.addEventListener('resize', alBajar);
 alBajar();
 
-// ===== Aviso para quien navega en inglés o en portugués =====
-// Esta página está solo en español, igual que el libro.
-const avisos = {
-  en: 'This page is in Spanish, like the book.',
-  pt: 'Esta página está em espanhol, como o livro.'
-};
-let idiomaElegido = 'es';
-try { idiomaElegido = localStorage.getItem('gael-lang') || 'es'; } catch (e) {}
-if (avisos[idiomaElegido]) {
-  const aviso = document.getElementById('aviso-idioma');
-  aviso.lang = idiomaElegido;
-  aviso.firstElementChild.textContent = avisos[idiomaElegido];
-  aviso.hidden = false;
-}
+
+aplicarIdioma(guardado('gael-lang') || 'es');
 </script>
 </body>
 </html>

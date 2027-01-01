@@ -22,7 +22,7 @@ Este repo contiene el código fuente de la web oficial. Es una web editorial, cl
 
 - **`index.html`** — Página principal. Los dos libros, Universo Gael, frases y el autor.
 - **`gael.html`** — «Gael», en [/gael](https://arrudavanderley.com/gael). Sinopsis, primeras páginas, reseñas, compra y edición impresa.
-- **`gaelylosquesequedan.html`** — «Gael y los que se quedan», en [/gaelylosquesequedan](https://arrudavanderley.com/gaelylosquesequedan). Sinopsis, fragmento, compra y autor. Solo en español, como el libro.
+- **`gaelylosquesequedan.html`** — «Gael y los que se quedan», en [/gaelylosquesequedan](https://arrudavanderley.com/gaelylosquesequedan). Sinopsis, primeras páginas, compra y autor.
 - **`universogael.html`** — Universo Gael. El viaje, los nueve temas con su mapa de estrellas y una pregunta para el lector en cada uno, la mirada del autor, cuatro tarjetas que se amontonan y llevan a los dos libros, a Aventuras Introspectivas y a Robot Literario, y las tarjetas de compra.
 - **`aventurasintrospectivas.html`** — Aventuras Introspectivas. Una noche que baja y entra, con cuatro experiencias. En La Pregunta de la Tarde se deja la mano en el tronco de un roble y sus raíces dibujan una de 31 figuras, cada una con un texto de «Gael y los que se quedan». Se puede contestar también por otra persona. En El Cielo Nocturno, la luna se llena y las estrellas dibujan una de 31 figuras, cada una con un fragmento de «Gael». En El Pozo de los Tocafondos se deja un objeto en un pozo que comparten todas las visitas. En La Correspondencia se escribe una carta desde dentro de tres años, y vuelve en el momento en una hoja que se puede guardar.
 - **`accesibilidad.html`** — Declaración de accesibilidad. La luz de un faro se abre y se convierte en la página, y cada dibujo enseña lo que dice su apartado.
@@ -36,8 +36,8 @@ Todas estas páginas, menos `404.html`, están incluidas en el `sitemap.xml`. To
 ### Características
 
 - Contenido editorial completo y organizado por secciones
-- Soporte trilingüe ES / EN / PT con selector persistente, excepto `gaelylosquesequedan.html` y `robot-literario.html`, que son solo en español
-- En `index.html`, `gael.html`, `universogael.html`, `accesibilidad.html`, `contacto.html`, `aventurasintrospectivas.html`, `privacidad.html` y `404.html` el español está escrito en la propia página, y el inglés y el portugués, en la lista `traducciones` del final. Cada texto se une con los suyos por su clave `data-i18n`
+- Soporte trilingüe ES / EN / PT con selector persistente, excepto `robot-literario.html`, que es solo en español. Las primeras páginas de los dos libros se leen solo en español
+- En `index.html`, `gael.html`, `gaelylosquesequedan.html`, `universogael.html`, `accesibilidad.html`, `contacto.html`, `aventurasintrospectivas.html`, `privacidad.html` y `404.html` el español está escrito en la propia página, y el inglés y el portugués, en la lista `traducciones` del final. Cada texto se une con los suyos por su clave `data-i18n`
 - Accesibilidad cuidada. Navegación por teclado, enlace de salto al contenido, textos alternativos, contraste, respeto a `prefers-reduced-motion`, zoom del navegador y selector de idioma con `aria-pressed`
 - Pie de página con la marca de autor, año automático desde 2026 y línea de derechos reservados
 - Optimizada para SEO y para compartir. Meta tags, Open Graph, `sitemap.xml`, `robots.txt` y URL canónica

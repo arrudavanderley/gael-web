@@ -581,7 +581,7 @@ html.velada { background: #071329; }
   html { scroll-behavior: auto; }
 }
 </style>
-<noscript><style>#menu[hidden], #resto[hidden] { display: block !important } #boton-menu, #seguir, #velar, #compartir, .idiomas, .lenguas, .controles, .guia, .elegir-libro { display: none !important }</style></noscript>
+<noscript><style>#menu[hidden], #resto[hidden] { display: block !important } #boton-menu, #seguir, #velar, #compartir, .idiomas, .lenguas, .controles, .guia, .elegir-libro { display: none !important } @media (min-width: 900px) { #menu[hidden] { display: none !important } }</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1411,6 +1411,11 @@ function cerrarVelada() {
   irAlFragmento();
   botonVelada.focus({ preventScroll: true });
 }
+// La raya de diálogo no se separa de su palabra al cambiar de renglón. Se pone un signo que no se ve, U+2060
+const conRayas = t => t.replace(/(^|\s)—(?=\S)/g, '$1—\u2060').replace(/(\S)—(?=[\s.,;:?!]|$)/g, '$1\u2060—\u2060');
+const renglones = document.createTreeWalker(document.querySelector('.muestra'), NodeFilter.SHOW_TEXT);
+while (renglones.nextNode()) renglones.currentNode.nodeValue = conRayas(renglones.currentNode.nodeValue);
+
 botonSeguir.addEventListener('click', () => mostrarResto(resto.hidden));
 botonVelada.addEventListener('click', abrirVelada);
 document.getElementById('cerrar-velada').addEventListener('click', cerrarVelada);
