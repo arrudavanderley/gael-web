@@ -336,6 +336,35 @@ html.velada { background: #071329; }
   .punto::after { transition: none; }
 }
 
+/* ----- Los ebooks: una ventana por idioma ----- */
+.ebooks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+.ebook { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; }
+.ebook img { width: 100%; height: auto; transition: transform .5s ease; }
+.web .ebook .lengua { position: relative; padding: 2px 12px 0; font-size: 25px; line-height: 1.1; }
+.ebook p+p { position: relative; padding: 2px 12px 0; font-size: 16.8px; line-height: 1.18; text-wrap: balance; }
+.web .ebook .boton { position: static; min-height: 46px; margin: auto 12px 12px; padding: 5px 10px 8px; }
+.ebook p:nth-last-child(2) { margin-bottom: 12px; }
+.ebook .boton::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
+.web .ebook .boton:hover {
+  filter: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .18em;
+}
+@media (hover:hover) {
+  .ebook:hover img { transform: scale(1.05); }
+}
+@media (min-width: 560px) {
+  .ebooks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 16px; }
+}
+@media (max-width: 1099px) and (min-width: 900px) {
+  .ebooks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ebook img { transition: none; }
+  .ebook:hover img { transform: none; }
+}
+
 /* ----- Colores de «Gael» ----- */
 .web {
   --num: #F3DCB0;
@@ -429,14 +458,12 @@ html.velada { background: #071329; }
 .comprar-portada { width: min(236px, 72%); margin: 0 auto; }
 .web .formatos h3 { margin: 0 0 10px; }
 .formatos h3+p { margin: -4px 0 14px; font-size: 18px; }
-.ebooks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.web .ebooks .boton {
-  padding: 7px 10px 10px;
-  background: transparent;
+.formatos h3+ul { margin-top: 14px; }
+.ebook {
+  background: #081530;
   color: #F6F1E6;
-  border-color: rgba(243, 220, 176, .6);
+  box-shadow: 0 0 0 1.5px rgba(150, 182, 222, .38), 0 18px 28px -14px rgba(2, 6, 16, .8);
 }
-.web .ebooks .boton:hover { background: #F3DCB0; color: #0B1630; filter: none; }
 .formatos>div+div { margin-top: 30px; }
 .impresa { display: grid; gap: 26px; }
 .impresa img { width: min(560px, 100% + 28px); max-width: none; height: auto; margin: -6px -14px 0; }
@@ -558,7 +585,6 @@ html.velada { background: #071329; }
   .ola:nth-child(2) { bottom: -79px; }
   .comprar-columnas { grid-template-columns: 320px minmax(0, 1fr); gap: 72px; align-items: center; }
   .comprar-portada { width: 100%; }
-  .ebooks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .impresa { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: center; }
   .impresa img { width: calc(100% + 40px); margin: 0 0 0 -40px; }
   .sigue { margin-top: 90px; }
@@ -1022,14 +1048,38 @@ html.velada { background: #071329; }
               </div>
               <div>
                 <h3 class="titulo-menor letra-titulo" data-i18n="ebook">En ebook</h3>
-                <div class="ebooks">
-                  <a class="boton" href="https://mybook.to/gaelebook" lang="es" target="_blank" rel="noopener noreferrer">Español</a>
-                  <a class="boton" href="https://mybook.to/gaelebookenglish" lang="en" target="_blank" rel="noopener noreferrer">English</a>
-                  <a class="boton" href="https://mybook.to/GaelEbookPt" lang="pt" target="_blank" rel="noopener noreferrer">Português</a>
-                  <a class="boton" href="https://mybook.to/GaelEbookFr" lang="fr" target="_blank" rel="noopener noreferrer">Français</a>
-                  <a class="boton" href="https://mybook.to/GaelEbookDe" lang="de" target="_blank" rel="noopener noreferrer">Deutsch</a>
-                  <a class="boton" href="https://mybook.to/GaelEbookIt" lang="it" target="_blank" rel="noopener noreferrer">Italiano</a>
-                </div>
+                <ul class="ebooks">
+                  <li class="ebook">
+                    <img src="assets/ebook-noche-es.webp" alt="" width="546" height="390" loading="lazy" decoding="async">
+                    <p class="lengua letra-titulo" lang="es" translate="no">Español</p>
+                    <a class="boton" href="https://mybook.to/gaelebook" aria-label="Comprar Gael, ebook en español" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-gael-ebook-es">Comprar</a>
+                  </li>
+                  <li class="ebook">
+                    <img src="assets/ebook-noche-en.webp" alt="" width="546" height="390" loading="lazy" decoding="async">
+                    <p class="lengua letra-titulo" lang="en" translate="no">English</p>
+                    <a class="boton" href="https://mybook.to/gaelebookenglish" aria-label="Comprar Gael, ebook en inglés" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-gael-ebook-en">Comprar</a>
+                  </li>
+                  <li class="ebook">
+                    <img src="assets/ebook-noche-pt.webp" alt="" width="546" height="390" loading="lazy" decoding="async">
+                    <p class="lengua letra-titulo" lang="pt" translate="no">Português</p>
+                    <a class="boton" href="https://mybook.to/GaelEbookPt" aria-label="Comprar Gael, ebook en portugués" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-gael-ebook-pt">Comprar</a>
+                  </li>
+                  <li class="ebook">
+                    <img src="assets/ebook-noche-fr.webp" alt="" width="546" height="390" loading="lazy" decoding="async">
+                    <p class="lengua letra-titulo" lang="fr" translate="no">Français</p>
+                    <a class="boton" href="https://mybook.to/GaelEbookFr" aria-label="Comprar Gael, ebook en francés" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-gael-ebook-fr">Comprar</a>
+                  </li>
+                  <li class="ebook">
+                    <img src="assets/ebook-noche-de.webp" alt="" width="546" height="390" loading="lazy" decoding="async">
+                    <p class="lengua letra-titulo" lang="de" translate="no">Deutsch</p>
+                    <a class="boton" href="https://mybook.to/GaelEbookDe" aria-label="Comprar Gael, ebook en alemán" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-gael-ebook-de">Comprar</a>
+                  </li>
+                  <li class="ebook">
+                    <img src="assets/ebook-noche-it.webp" alt="" width="546" height="390" loading="lazy" decoding="async">
+                    <p class="lengua letra-titulo" lang="it" translate="no">Italiano</p>
+                    <a class="boton" href="https://mybook.to/GaelEbookIt" aria-label="Comprar Gael, ebook en italiano" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-gael-ebook-it">Comprar</a>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
@@ -1196,6 +1246,12 @@ const traducciones = {
     "a-resena-3": "Review 3 of 4",
     "a-resena-4": "Review 4 of 4",
     "a-libro": "An open book. Letters rise from its pages, turn into stars and draw a whale",
+    "comprar-gael-ebook-es": "Buy Gael, ebook in Spanish",
+    "comprar-gael-ebook-en": "Buy Gael, ebook in English",
+    "comprar-gael-ebook-pt": "Buy Gael, ebook in Portuguese",
+    "comprar-gael-ebook-fr": "Buy Gael, ebook in French",
+    "comprar-gael-ebook-de": "Buy Gael, ebook in German",
+    "comprar-gael-ebook-it": "Buy Gael, ebook in Italian",
   },
   pt: {
     "titulo": "Gael — Arruda Van der Ley",
@@ -1272,6 +1328,12 @@ const traducciones = {
     "a-resena-3": "Resenha 3 de 4",
     "a-resena-4": "Resenha 4 de 4",
     "a-libro": "Um livro aberto. As letras sobem das páginas, viram estrelas e desenham uma baleia",
+    "comprar-gael-ebook-es": "Comprar Gael, ebook em espanhol",
+    "comprar-gael-ebook-en": "Comprar Gael, ebook em inglês",
+    "comprar-gael-ebook-pt": "Comprar Gael, ebook em português",
+    "comprar-gael-ebook-fr": "Comprar Gael, ebook em francês",
+    "comprar-gael-ebook-de": "Comprar Gael, ebook em alemão",
+    "comprar-gael-ebook-it": "Comprar Gael, ebook em italiano",
   },
 };
 

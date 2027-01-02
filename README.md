@@ -54,7 +54,7 @@ Las tarjetas están en `index.html` y en `universogael.html`, dentro de `<ul cla
 
 Las tarjetas dan la vuelta: después de la última viene otra vez la primera. Eso lo hace el script al abrir la página, así que en el HTML cada edición se escribe una sola vez.
 
-Los ebooks están también en la página de cada libro, dentro de `<div class="ebooks">`, con un botón por idioma. En `gaelylosquesequedan.html`, cada botón lleva debajo el título de esa edición, y `translate="no"` evita que se traduzca.
+Los ebooks están también en la página de cada libro, dentro de `<ul class="ebooks">`, con una ventana por idioma. El dibujo de cada una es `ebook-dia-*.webp` o `ebook-noche-*.webp`. En `gaelylosquesequedan.html`, cada ventana lleva además el título de esa edición, y `translate="no"` evita que se traduzca.
 
 ### El formulario de contacto
 
@@ -145,6 +145,7 @@ GitHub Pages enseña `404.html` cuando alguien abre una dirección que no existe
 │   ├── estrellas.webp, ballena.svg # Cielo
 │   ├── libro-abierto.webp          # Libro abierto de «Gael»
 │   ├── paisaje-*.webp              # Paisajes de las tarjetas de compra, de noche y de día
+│   ├── ebook-*.webp                # Un lugar por idioma, en los ebooks de la página de cada libro
 │   ├── noche*.webp, amanecer*.webp # El mismo lugar a dos horas, en Universo Gael
 │   ├── luna.webp                   # Luna del eclipse, en Universo Gael
 │   ├── puerta-*.webp               # Dibujos de las tarjetas que se amontonan, en Universo Gael

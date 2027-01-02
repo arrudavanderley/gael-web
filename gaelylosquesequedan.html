@@ -337,6 +337,37 @@ html.velada { background: #071329; }
   .punto::after { transition: none; }
 }
 
+/* ----- Los ebooks: una ventana por idioma ----- */
+.ebooks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+.ebook { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; }
+.ebook img { width: 100%; height: auto; transition: transform .5s ease; }
+.web .ebook .lengua { position: relative; padding: 2px 12px 0; font-size: 25px; line-height: 1.1; }
+.ebook p+p { position: relative; padding: 2px 12px 0; font-size: 16.8px; line-height: 1.18; text-wrap: balance; }
+.web .ebook .boton { position: static; min-height: 46px; margin: auto 12px 12px; padding: 5px 10px 8px; }
+.ebook p:nth-last-child(2) { margin-bottom: 12px; }
+.ebook .boton::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
+.web .ebook .boton:hover {
+  filter: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .18em;
+}
+@media (hover:hover) {
+  .ebook:hover img { transform: scale(1.05); }
+}
+
+/* ----- Tarjetas en pantallas medianas ----- */
+@media (min-width: 560px) {
+  .ebooks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 16px; }
+}
+@media (max-width: 1099px) and (min-width: 900px) {
+  .ebooks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ebook img { transition: none; }
+  .ebook:hover img { transform: none; }
+}
+
 /* ----- Colores de «Gael y los que se quedan» ----- */
 .web {
   --num: #7A4E14;
@@ -384,7 +415,6 @@ html.velada { background: #071329; }
 }
 .web .gancho { font-size: 25px; line-height: 1.2; margin: 24px auto 22px; max-width: 15em; }
 .presentacion .botones { justify-content: center; }
-.cuando { margin-top: 16px; font-size: 18px; text-wrap: balance; }
 .cuerpo { position: relative; }
 
 /* ----- La cuerda de noventa nudos ----- */
@@ -487,20 +517,16 @@ html.velada { background: #071329; }
 .web .comprar-formato .titulo-menor { font-size: 30px; line-height: 1.1; margin-bottom: 5px; color: #2D5124; }
 .comprar-formato p { font-size: 18px; line-height: 1.35; }
 .comprar-formato h3+p { margin-bottom: 14px; }
-.ebooks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.web .ebooks .boton {
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 3px;
-  padding: 9px 8px 12px;
-  background: transparent;
-  color: #20281C;
-  border-color: rgba(45, 81, 36, .55);
+.comprar-formato h3+ul { margin-top: 16px; }
+.ebook {
+  --boton: #F6F4F2;
+  --boton-t: #23421B;
+  --foco: #F6F4F2;
+  background: #2D5124;
+  color: #F6F4F2;
+  box-shadow: 0 18px 28px -16px rgba(30, 56, 24, .68);
 }
-.web .ebooks .boton:hover { background: #2D5124; color: #F6F4F2; filter: none; }
-.ebooks b { font-size: 21px; font-weight: 400; }
-.ebooks span { font-family: 'EB Garamond', Georgia, serif; font-size: 17px; line-height: 1.15; text-wrap: balance; }
-.ebooks+p { margin-top: 14px; }
+.ebooks+p { margin-top: 18px; }
 .formatos { border-top: 1px solid var(--raya); }
 .formatos li {
   display: flex;
@@ -599,8 +625,6 @@ html.velada { background: #071329; }
   padding: 0 12px;
   cursor: pointer;
 }
-
-/* ----- Tarjetas en pantallas medianas ----- */
 @media (min-width: 560px) {
   .tarjeta { --e: .8; }
   .escena { left: auto; right: 0; width: calc(680px*var(--e)); height: calc(300px*var(--e)); }
@@ -985,7 +1009,6 @@ html.velada { background: #071329; }
           <a class="boton" href="#comprar" data-i18n="comprar">Comprar</a>
           <a class="boton boton-claro" href="#fragmento" data-i18n="leer-primeras">Leer las primeras páginas</a>
         </div>
-        <p class="cuando" data-i18n="formatos">Ebook en seis idiomas. Tapa blanda y tapa dura, en español. Publicado en enero de&nbsp;2027.</p>
       </div>
     </section>
     <div class="cuerpo">
@@ -1217,33 +1240,44 @@ html.velada { background: #071329; }
             </div>
             <div class="comprar-formato">
               <h3 class="titulo-menor letra-titulo" data-i18n="ebook">En ebook</h3>
-              <p data-i18n="ebook-lenguas">En seis idiomas.</p>
-              <div class="ebooks" translate="no">
-                <a class="boton" href="https://mybook.to/GaelylosquesequedanES" lang="es" target="_blank" rel="noopener noreferrer">
-                  <b class="letra-titulo">Español</b>
-                  <span>Gael y los que se quedan</span>
-                </a>
-                <a class="boton" href="https://mybook.to/GaelandThoseWhoStay" lang="en" target="_blank" rel="noopener noreferrer">
-                  <b class="letra-titulo">English</b>
-                  <span>Gael and Those Who Stay</span>
-                </a>
-                <a class="boton" href="https://mybook.to/Gaeleosqueficam" lang="pt" target="_blank" rel="noopener noreferrer">
-                  <b class="letra-titulo">Português</b>
-                  <span>Gael e os que ficam</span>
-                </a>
-                <a class="boton" href="https://mybook.to/Gaeletceuxquirestent" lang="fr" target="_blank" rel="noopener noreferrer">
-                  <b class="letra-titulo">Français</b>
-                  <span>Gael et ceux qui restent</span>
-                </a>
-                <a class="boton" href="https://mybook.to/Gaelunddiediebleiben" lang="de" target="_blank" rel="noopener noreferrer">
-                  <b class="letra-titulo">Deutsch</b>
-                  <span>Gael und die, die bleiben</span>
-                </a>
-                <a class="boton" href="https://mybook.to/Gaelequellicherestano" lang="it" target="_blank" rel="noopener noreferrer">
-                  <b class="letra-titulo">Italiano</b>
-                  <span>Gael e quelli che restano</span>
-                </a>
-              </div>
+              <ul class="ebooks">
+                <li class="ebook">
+                  <img src="assets/ebook-dia-es.webp" alt="" width="546" height="390" loading="lazy" decoding="async">
+                  <p class="lengua letra-titulo" lang="es" translate="no">Español</p>
+                  <p lang="es" translate="no">Gael y los que se quedan</p>
+                  <a class="boton" href="https://mybook.to/GaelylosquesequedanES" aria-label="Comprar Gael y los que se quedan, ebook en español" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-quedan-ebook-es">Comprar</a>
+                </li>
+                <li class="ebook">
+                  <img src="assets/ebook-dia-en.webp" alt="" width="546" height="390" loading="lazy" decoding="async">
+                  <p class="lengua letra-titulo" lang="en" translate="no">English</p>
+                  <p lang="en" translate="no">Gael and Those Who Stay</p>
+                  <a class="boton" href="https://mybook.to/GaelandThoseWhoStay" aria-label="Comprar Gael y los que se quedan, ebook en inglés" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-quedan-ebook-en">Comprar</a>
+                </li>
+                <li class="ebook">
+                  <img src="assets/ebook-dia-pt.webp" alt="" width="546" height="390" loading="lazy" decoding="async">
+                  <p class="lengua letra-titulo" lang="pt" translate="no">Português</p>
+                  <p lang="pt" translate="no">Gael e os que ficam</p>
+                  <a class="boton" href="https://mybook.to/Gaeleosqueficam" aria-label="Comprar Gael y los que se quedan, ebook en portugués" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-quedan-ebook-pt">Comprar</a>
+                </li>
+                <li class="ebook">
+                  <img src="assets/ebook-dia-fr.webp" alt="" width="546" height="390" loading="lazy" decoding="async">
+                  <p class="lengua letra-titulo" lang="fr" translate="no">Français</p>
+                  <p lang="fr" translate="no">Gael et ceux qui restent</p>
+                  <a class="boton" href="https://mybook.to/Gaeletceuxquirestent" aria-label="Comprar Gael y los que se quedan, ebook en francés" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-quedan-ebook-fr">Comprar</a>
+                </li>
+                <li class="ebook">
+                  <img src="assets/ebook-dia-de.webp" alt="" width="546" height="390" loading="lazy" decoding="async">
+                  <p class="lengua letra-titulo" lang="de" translate="no">Deutsch</p>
+                  <p lang="de" translate="no">Gael und die, die bleiben</p>
+                  <a class="boton" href="https://mybook.to/Gaelunddiediebleiben" aria-label="Comprar Gael y los que se quedan, ebook en alemán" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-quedan-ebook-de">Comprar</a>
+                </li>
+                <li class="ebook">
+                  <img src="assets/ebook-dia-it.webp" alt="" width="546" height="390" loading="lazy" decoding="async">
+                  <p class="lengua letra-titulo" lang="it" translate="no">Italiano</p>
+                  <p lang="it" translate="no">Gael e quelli che restano</p>
+                  <a class="boton" href="https://mybook.to/Gaelequellicherestano" aria-label="Comprar Gael y los que se quedan, ebook en italiano" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="comprar-quedan-ebook-it">Comprar</a>
+                </li>
+              </ul>
               <p><span data-i18n="ebook-isbn">La edición en español lleva el</span> <span class="junto">ISBN 978-65-02-61723-6</span>.</p>
             </div>
             <div class="pregunta">
@@ -1346,7 +1380,6 @@ const traducciones = {
     "gancho": "Every sunset, the world calls the roll.",
     "comprar": "Buy",
     "titulo-entrada": "And Those Who Stay",
-    "formatos": "Ebook in six languages. Paperback and hardcover, in Spanish. Published January 2027.",
     "sinopsis": "Synopsis",
     "sinopsis-1": "It is a question that crosses the sea, brushes the rooftops, and settles in the trees. Who stays? Few hear it. Everything that has roots answers.",
     "sinopsis-2": "But more and more voices are missing. First, a lake fell silent. Then, a forest. One evening, the oak in a square, in front of a whole village.",
@@ -1364,7 +1397,6 @@ const traducciones = {
     "quedarse-frase": "“The door opened toward me. I had to take a step back. That is how I have loved ever since, one step further back, and staying.”",
     "publicado": "Published January 2027.",
     "papel-lengua": "In Spanish.",
-    "ebook-lenguas": "In six languages.",
     "ebook-isbn": "The Spanish edition has",
     "tapa-blanda": "Paperback",
     "tapa-dura": "Hardcover",
@@ -1392,6 +1424,12 @@ const traducciones = {
     "a-letra-menos": "Smaller text",
     "a-letra-mas": "Larger text",
     "a-velada": "Velada Mode",
+    "comprar-quedan-ebook-es": "Buy Gael and Those Who Stay, ebook in Spanish",
+    "comprar-quedan-ebook-en": "Buy Gael and Those Who Stay, ebook in English",
+    "comprar-quedan-ebook-pt": "Buy Gael and Those Who Stay, ebook in Portuguese",
+    "comprar-quedan-ebook-fr": "Buy Gael and Those Who Stay, ebook in French",
+    "comprar-quedan-ebook-de": "Buy Gael and Those Who Stay, ebook in German",
+    "comprar-quedan-ebook-it": "Buy Gael and Those Who Stay, ebook in Italian",
     "a-copa": "The crown of an oak",
     "a-comprar-blanda": "Buy the paperback",
     "a-comprar-dura": "Buy the hardcover",
@@ -1419,7 +1457,6 @@ const traducciones = {
     "gancho": "A cada entardecer, o mundo faz a chamada.",
     "comprar": "Comprar",
     "titulo-entrada": "E Os Que Ficam",
-    "formatos": "Ebook em seis idiomas. Capa comum e capa dura, em espanhol. Publicado em janeiro de\u00a02027.",
     "sinopsis": "Sinopse",
     "sinopsis-1": "É uma pergunta que atravessa o mar, roça os telhados e pousa nas árvores. Quem fica? Poucos a ouvem. Tudo o que tem raiz responde.",
     "sinopsis-2": "Mas faltam cada vez mais vozes. Primeiro, calou-se um lago. Depois, um bosque. Certa tarde, o carvalho de uma praça, diante de um povoado inteiro.",
@@ -1437,7 +1474,6 @@ const traducciones = {
     "quedarse-frase": "“A porta se abria para o meu lado. Tive que dar um passo atrás. Desde então amo assim, um passo mais atrás e ficando.”",
     "publicado": "Publicado em janeiro de\u00a02027.",
     "papel-lengua": "Em espanhol.",
-    "ebook-lenguas": "Em seis idiomas.",
     "ebook-isbn": "A edição em espanhol tem o",
     "tapa-blanda": "Capa comum",
     "tapa-dura": "Capa dura",
@@ -1465,6 +1501,12 @@ const traducciones = {
     "a-letra-menos": "Letra menor",
     "a-letra-mas": "Letra maior",
     "a-velada": "Modo Velada",
+    "comprar-quedan-ebook-es": "Comprar Gael e os que ficam, ebook em espanhol",
+    "comprar-quedan-ebook-en": "Comprar Gael e os que ficam, ebook em inglês",
+    "comprar-quedan-ebook-pt": "Comprar Gael e os que ficam, ebook em português",
+    "comprar-quedan-ebook-fr": "Comprar Gael e os que ficam, ebook em francês",
+    "comprar-quedan-ebook-de": "Comprar Gael e os que ficam, ebook em alemão",
+    "comprar-quedan-ebook-it": "Comprar Gael e os que ficam, ebook em italiano",
     "a-copa": "A copa de um carvalho",
     "a-comprar-blanda": "Comprar em capa comum",
     "a-comprar-dura": "Comprar em capa dura",
