@@ -482,7 +482,25 @@ html.velada { background: #071329; }
 .comprar { padding: 0 0 76px; }
 .comprar-columnas { display: grid; gap: 34px; }
 .comprar-portada { width: min(236px, 72%); margin: 0 auto; }
-.publicado { margin-bottom: 16px; }
+.publicado { margin-bottom: 24px; }
+.comprar-formato+.comprar-formato { margin-top: 36px; }
+.web .comprar-formato .titulo-menor { font-size: 30px; line-height: 1.1; margin-bottom: 5px; color: #2D5124; }
+.comprar-formato p { font-size: 18px; line-height: 1.35; }
+.comprar-formato h3+p { margin-bottom: 14px; }
+.ebooks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.web .ebooks .boton {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 3px;
+  padding: 9px 8px 12px;
+  background: transparent;
+  color: #20281C;
+  border-color: rgba(45, 81, 36, .55);
+}
+.web .ebooks .boton:hover { background: #2D5124; color: #F6F4F2; filter: none; }
+.ebooks b { font-size: 21px; font-weight: 400; }
+.ebooks span { font-family: 'EB Garamond', Georgia, serif; font-size: 17px; line-height: 1.15; text-wrap: balance; }
+.ebooks+p { margin-top: 14px; }
 .formatos { border-top: 1px solid var(--raya); }
 .formatos li {
   display: flex;
@@ -494,7 +512,7 @@ html.velada { background: #071329; }
   border-bottom: 1px solid var(--raya);
 }
 .formatos li>div { flex: 1 1 178px; line-height: 1.35; }
-.formatos b { display: block; font-size: 25px; }
+.formatos b { display: block; font-size: 24px; }
 .formatos span { font-size: 18px; line-height: 1.35; }
 .pregunta {
   display: grid;
@@ -776,6 +794,136 @@ html.velada { background: #071329; }
           "url": "https://amazon.com/author/arrudavanderley"
         }
       }
+    },
+    {
+      "@type": "Book",
+      "@id": "https://arrudavanderley.com/gaelylosquesequedan#ebook-en",
+      "name": "Gael and Those Who Stay - Ebook",
+      "bookFormat": "https://schema.org/EBook",
+      "inLanguage": "en",
+      "datePublished": "2027-01-02",
+      "url": "https://arrudavanderley.com/gaelylosquesequedan",
+      "potentialAction": {
+        "@type": "ReadAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://mybook.to/GaelandThoseWhoStay",
+          "actionPlatform": [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/AndroidPlatform",
+            "https://schema.org/IOSPlatform"
+          ]
+        },
+        "expectsAcceptanceOf": {
+          "@type": "Offer",
+          "category": "purchase",
+          "url": "https://mybook.to/GaelandThoseWhoStay"
+        }
+      }
+    },
+    {
+      "@type": "Book",
+      "@id": "https://arrudavanderley.com/gaelylosquesequedan#ebook-pt",
+      "name": "Gael e os que ficam - Ebook",
+      "bookFormat": "https://schema.org/EBook",
+      "inLanguage": "pt",
+      "datePublished": "2027-01-02",
+      "url": "https://arrudavanderley.com/gaelylosquesequedan",
+      "potentialAction": {
+        "@type": "ReadAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://mybook.to/Gaeleosqueficam",
+          "actionPlatform": [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/AndroidPlatform",
+            "https://schema.org/IOSPlatform"
+          ]
+        },
+        "expectsAcceptanceOf": {
+          "@type": "Offer",
+          "category": "purchase",
+          "url": "https://mybook.to/Gaeleosqueficam"
+        }
+      }
+    },
+    {
+      "@type": "Book",
+      "@id": "https://arrudavanderley.com/gaelylosquesequedan#ebook-fr",
+      "name": "Gael et ceux qui restent - Ebook",
+      "bookFormat": "https://schema.org/EBook",
+      "inLanguage": "fr",
+      "datePublished": "2027-01-02",
+      "url": "https://arrudavanderley.com/gaelylosquesequedan",
+      "potentialAction": {
+        "@type": "ReadAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://mybook.to/Gaeletceuxquirestent",
+          "actionPlatform": [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/AndroidPlatform",
+            "https://schema.org/IOSPlatform"
+          ]
+        },
+        "expectsAcceptanceOf": {
+          "@type": "Offer",
+          "category": "purchase",
+          "url": "https://mybook.to/Gaeletceuxquirestent"
+        }
+      }
+    },
+    {
+      "@type": "Book",
+      "@id": "https://arrudavanderley.com/gaelylosquesequedan#ebook-de",
+      "name": "Gael und die, die bleiben - Ebook",
+      "bookFormat": "https://schema.org/EBook",
+      "inLanguage": "de",
+      "datePublished": "2027-01-02",
+      "url": "https://arrudavanderley.com/gaelylosquesequedan",
+      "potentialAction": {
+        "@type": "ReadAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://mybook.to/Gaelunddiediebleiben",
+          "actionPlatform": [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/AndroidPlatform",
+            "https://schema.org/IOSPlatform"
+          ]
+        },
+        "expectsAcceptanceOf": {
+          "@type": "Offer",
+          "category": "purchase",
+          "url": "https://mybook.to/Gaelunddiediebleiben"
+        }
+      }
+    },
+    {
+      "@type": "Book",
+      "@id": "https://arrudavanderley.com/gaelylosquesequedan#ebook-it",
+      "name": "Gael e quelli che restano - Ebook",
+      "bookFormat": "https://schema.org/EBook",
+      "inLanguage": "it",
+      "datePublished": "2027-01-02",
+      "url": "https://arrudavanderley.com/gaelylosquesequedan",
+      "potentialAction": {
+        "@type": "ReadAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://mybook.to/Gaelequellicherestano",
+          "actionPlatform": [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/AndroidPlatform",
+            "https://schema.org/IOSPlatform"
+          ]
+        },
+        "expectsAcceptanceOf": {
+          "@type": "Offer",
+          "category": "purchase",
+          "url": "https://mybook.to/Gaelequellicherestano"
+        }
+      }
     }
   ]
 }
@@ -796,7 +944,7 @@ html.velada { background: #071329; }
       </a>
       <nav class="navegacion letra-titulo" aria-label="Principal" data-i18n-aria="a-principal">
         <a href="gael.html">Gael</a>
-        <a href="gaelylosquesequedan.html" aria-current="page" lang="es">Los que se quedan</a>
+        <a href="gaelylosquesequedan.html" aria-current="page" data-i18n="nav-quedan">Los que se quedan</a>
         <a href="universogael.html" data-i18n="nav-universo">Universo Gael</a>
         <a href="#autor" data-i18n="nav-autor">El autor</a>
       </nav>
@@ -810,7 +958,7 @@ html.velada { background: #071329; }
     <div class="menu ancho" id="menu" hidden>
       <nav class="letra-titulo" aria-label="Menú" data-i18n-aria="a-menu">
         <a href="gael.html">Gael</a>
-        <a href="gaelylosquesequedan.html" aria-current="page" lang="es">Los que se quedan</a>
+        <a href="gaelylosquesequedan.html" aria-current="page" data-i18n="nav-quedan">Los que se quedan</a>
         <a href="universogael.html" data-i18n="nav-universo">Universo Gael</a>
         <a href="#autor" data-i18n="nav-autor">El autor</a>
         <a href="contacto.html" data-i18n="contacto">Contacto</a>
@@ -830,14 +978,14 @@ html.velada { background: #071329; }
         <p class="nombre letra-titulo">Arruda Van der Ley</p>
         <h1 class="libro-titulo letra-titulo">
           <img class="logo" src="assets/logo-gael.webp" alt="Gael" width="1040" height="331" fetchpriority="high">
-          <span lang="es">Y Los Que Se Quedan</span>
+          <span data-i18n="titulo-entrada">Y Los Que Se Quedan</span>
         </h1>
         <p class="gancho letra-titulo" data-i18n="gancho">Cada atardecer, el mundo pasa lista.</p>
         <div class="botones">
           <a class="boton" href="#comprar" data-i18n="comprar">Comprar</a>
           <a class="boton boton-claro" href="#fragmento" data-i18n="leer-primeras">Leer las primeras páginas</a>
         </div>
-        <p class="cuando" data-i18n="formatos">En ebook, tapa blanda y tapa dura. Publicado en enero de&nbsp;2027.</p>
+        <p class="cuando" data-i18n="formatos">Ebook en seis idiomas. Tapa blanda y tapa dura, en español. Publicado en enero de&nbsp;2027.</p>
       </div>
     </section>
     <div class="cuerpo">
@@ -1040,36 +1188,64 @@ html.velada { background: #071329; }
             <img class="portada-blanca" src="assets/portada-gaelylosquesequedan.webp" alt="Portada de Gael y los que se quedan, con las raíces de un roble arriba y su copa abajo" width="720" height="1080" loading="lazy" decoding="async" data-i18n-alt="a-tapa">
           </div>
           <div>
-            <p class="publicado" data-i18n="en-espanol">En español. Publicado en enero de&nbsp;2027.</p>
-            <ul class="formatos">
-              <li>
-                <div>
-                  <b class="letra-titulo" data-i18n="formato-ebook">Ebook</b>
-                  <span><span class="junto">ISBN 978-65-02-61723-6</span></span>
-                </div>
-                <a class="boton" href="https://mybook.to/GaelylosquesequedanES" aria-label="Comprar en ebook" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="a-comprar-ebook">Comprar</a>
-              </li>
-              <li>
-                <div>
-                  <b class="letra-titulo" data-i18n="tapa-blanda">Tapa blanda</b>
-                  <span>
-                    <span data-i18n="paginas-blanda">448 páginas.</span>
-                    <span class="junto">ISBN 978-65-02-62536-1</span>
-                  </span>
-                </div>
-                <a class="boton" href="https://mybook.to/Gaelylosquesequedan" aria-label="Comprar en tapa blanda" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="a-comprar-blanda">Comprar</a>
-              </li>
-              <li>
-                <div>
-                  <b class="letra-titulo" data-i18n="tapa-dura">Tapa dura</b>
-                  <span>
-                    <span data-i18n="paginas-dura">542 páginas.</span>
-                    <span class="junto">ISBN 978-65-02-62716-7</span>
-                  </span>
-                </div>
-                <a class="boton" href="https://amazon.com/author/arrudavanderley" aria-label="Comprar en tapa dura" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="a-comprar-dura">Comprar</a>
-              </li>
-            </ul>
+            <p class="publicado" data-i18n="publicado">Publicado en enero de&nbsp;2027.</p>
+            <div class="comprar-formato">
+              <h3 class="titulo-menor letra-titulo" data-i18n="papel">En papel</h3>
+              <p data-i18n="papel-lengua">En español.</p>
+              <ul class="formatos">
+                <li>
+                  <div>
+                    <b class="letra-titulo" data-i18n="tapa-blanda">Tapa blanda</b>
+                    <span>
+                      <span data-i18n="paginas-blanda">448 páginas.</span>
+                      <span class="junto">ISBN 978-65-02-62536-1</span>
+                    </span>
+                  </div>
+                  <a class="boton" href="https://mybook.to/Gaelylosquesequedan" aria-label="Comprar en tapa blanda" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="a-comprar-blanda">Comprar</a>
+                </li>
+                <li>
+                  <div>
+                    <b class="letra-titulo" data-i18n="tapa-dura">Tapa dura</b>
+                    <span>
+                      <span data-i18n="paginas-dura">542 páginas.</span>
+                      <span class="junto">ISBN 978-65-02-62716-7</span>
+                    </span>
+                  </div>
+                  <a class="boton" href="https://amazon.com/author/arrudavanderley" aria-label="Comprar en tapa dura" target="_blank" rel="noopener noreferrer" data-i18n="comprar" data-i18n-aria="a-comprar-dura">Comprar</a>
+                </li>
+              </ul>
+            </div>
+            <div class="comprar-formato">
+              <h3 class="titulo-menor letra-titulo" data-i18n="ebook">En ebook</h3>
+              <p data-i18n="ebook-lenguas">En seis idiomas.</p>
+              <div class="ebooks" translate="no">
+                <a class="boton" href="https://mybook.to/GaelylosquesequedanES" lang="es" target="_blank" rel="noopener noreferrer">
+                  <b class="letra-titulo">Español</b>
+                  <span>Gael y los que se quedan</span>
+                </a>
+                <a class="boton" href="https://mybook.to/GaelandThoseWhoStay" lang="en" target="_blank" rel="noopener noreferrer">
+                  <b class="letra-titulo">English</b>
+                  <span>Gael and Those Who Stay</span>
+                </a>
+                <a class="boton" href="https://mybook.to/Gaeleosqueficam" lang="pt" target="_blank" rel="noopener noreferrer">
+                  <b class="letra-titulo">Português</b>
+                  <span>Gael e os que ficam</span>
+                </a>
+                <a class="boton" href="https://mybook.to/Gaeletceuxquirestent" lang="fr" target="_blank" rel="noopener noreferrer">
+                  <b class="letra-titulo">Français</b>
+                  <span>Gael et ceux qui restent</span>
+                </a>
+                <a class="boton" href="https://mybook.to/Gaelunddiediebleiben" lang="de" target="_blank" rel="noopener noreferrer">
+                  <b class="letra-titulo">Deutsch</b>
+                  <span>Gael und die, die bleiben</span>
+                </a>
+                <a class="boton" href="https://mybook.to/Gaelequellicherestano" lang="it" target="_blank" rel="noopener noreferrer">
+                  <b class="letra-titulo">Italiano</b>
+                  <span>Gael e quelli che restano</span>
+                </a>
+              </div>
+              <p><span data-i18n="ebook-isbn">La edición en español lleva el</span> <span class="junto">ISBN 978-65-02-61723-6</span>.</p>
+            </div>
             <div class="pregunta">
               <img class="portada" src="assets/portada-gael.webp" alt="Portada de Gael, de Arruda Van der Ley" width="700" height="1092" loading="lazy" decoding="async" data-i18n-alt="a-portada">
               <div>
@@ -1117,7 +1293,7 @@ html.velada { background: #071329; }
       <div>
         <ul class="letra-titulo">
           <li><a href="gael.html">Gael</a></li>
-          <li><a href="gaelylosquesequedan.html" lang="es">Los que se quedan</a></li>
+          <li><a href="gaelylosquesequedan.html" data-i18n="nav-quedan">Los que se quedan</a></li>
           <li><a href="universogael.html" data-i18n="nav-universo">Universo Gael</a></li>
           <li><a href="aventurasintrospectivas.html" data-i18n="aventuras">Aventuras Introspectivas</a></li>
           <li><a href="robot-literario.html" data-i18n="robot">Robot Literario</a></li>
@@ -1148,7 +1324,7 @@ const traducciones = {
     "copiado": "Enlace copiado",
   },
   en: {
-    "titulo": "Gael y los que se quedan — Arruda Van der Ley",
+    "titulo": "Gael and Those Who Stay — Arruda Van der Ley",
     "menu-cerrar": "Close",
     "leer-menos": "Show less",
     "copiado": "Link copied",
@@ -1156,6 +1332,7 @@ const traducciones = {
     "fin-muestra": "— End of sample —",
     "saltar": "Skip to content",
     "menu-abrir": "Menu",
+    "nav-quedan": "Those Who Stay",
     "nav-universo": "Gael Universe",
     "nav-autor": "The author",
     "aventuras": "Introspective Adventures",
@@ -1168,7 +1345,8 @@ const traducciones = {
     "leer-primeras": "Read the first pages",
     "gancho": "Every sunset, the world calls the roll.",
     "comprar": "Buy",
-    "formatos": "Ebook, paperback, and hardcover, in Spanish. Published January 2027.",
+    "titulo-entrada": "And Those Who Stay",
+    "formatos": "Ebook in six languages. Paperback and hardcover, in Spanish. Published January 2027.",
     "sinopsis": "Synopsis",
     "sinopsis-1": "It is a question that crosses the sea, brushes the rooftops, and settles in the trees. Who stays? Few hear it. Everything that has roots answers.",
     "sinopsis-2": "But more and more voices are missing. First, a lake fell silent. Then, a forest. One evening, the oak in a square, in front of a whole village.",
@@ -1176,7 +1354,7 @@ const traducciones = {
     "sinopsis-4": "Gael knows how to listen. Now he will have to learn to answer. He ties ninety knots in a rope, one for each dawn left before the assembly that will decide everything, and sets out in search of answers.",
     "sinopsis-5": "Where the maps end, someone has been calling for far too long. Gael’s grandmother used to say that one word is enough to answer. It is so small that it fits in a bird’s beak, and so great that it can hold up the world.",
     "cierre": "No one is ever entirely gone while someone answers for them.",
-    "que-es": "“Gael y los que se quedan” is a novel of magical realism and fantasy. A story about home, memory, and the bonds that save us.",
+    "que-es": "“Gael and Those Who Stay” is a novel of magical realism and fantasy. A story about home, memory, and the bonds that save us.",
     "quien": "Who stays?",
     "irse": "Leaving",
     "irse-frase": "“All my life I thought you had to choose between leaving and staying. I have spent the whole afternoon watching the sea. It leaves, it comes back, and it is still\u00a0here.”",
@@ -1184,10 +1362,12 @@ const traducciones = {
     "esperar-frase": "“What frightens me at night, I let it reach the morning.”",
     "quedarse": "Staying",
     "quedarse-frase": "“The door opened toward me. I had to take a step back. That is how I have loved ever since, one step further back, and staying.”",
-    "en-espanol": "In Spanish. Published January 2027.",
+    "publicado": "Published January 2027.",
+    "papel-lengua": "In Spanish.",
+    "ebook-lenguas": "In six languages.",
+    "ebook-isbn": "The Spanish edition has",
     "tapa-blanda": "Paperback",
     "tapa-dura": "Hardcover",
-    "formato-ebook": "Ebook",
     "paginas-blanda": "448 pages.",
     "paginas-dura": "542 pages.",
     "suelto": "Can I read it if I haven’t read “Gael”?",
@@ -1198,12 +1378,14 @@ const traducciones = {
     "primeras": "The first pages",
     "leer-mas": "Continue reading",
     "consigue": "Get your copy",
+    "papel": "In print",
+    "ebook": "As an ebook",
     "autor-texto": "Arruda Van der Ley (Brazil, 1990) is a writer and social educator. His first novel, “Gael”, was published in 2026 and can be read in six languages. Now he returns to tell the story of those who stay. He finds his greatest inspiration in nature, human bonds, and Buddhist philosophy. In a world that pushes us to rush and to forget, his stories are humble invitations to pause, breathe, and listen to inner harmony.",
     "pagina-amazon": "Author page on Amazon",
     "a-principal": "Main",
     "a-menu": "Menu",
     "a-idioma": "Language",
-    "a-tapa": "Cover of Gael y los que se quedan, with the roots of an oak above and its crown below",
+    "a-tapa": "Cover of Gael and Those Who Stay, with the roots of an oak above and its crown below",
     "a-portada": "Cover of Gael, by Arruda Van der Ley",
     "a-autor": "Portrait of Arruda Van der Ley",
     "a-inicio": "Arruda Van der Ley, home",
@@ -1211,12 +1393,11 @@ const traducciones = {
     "a-letra-mas": "Larger text",
     "a-velada": "Velada Mode",
     "a-copa": "The crown of an oak",
-    "a-comprar-ebook": "Buy the ebook",
     "a-comprar-blanda": "Buy the paperback",
     "a-comprar-dura": "Buy the hardcover",
   },
   pt: {
-    "titulo": "Gael y los que se quedan — Arruda Van der Ley",
+    "titulo": "Gael e os que ficam — Arruda Van der Ley",
     "menu-cerrar": "Fechar",
     "leer-menos": "Mostrar menos",
     "copiado": "Link copiado",
@@ -1224,6 +1405,7 @@ const traducciones = {
     "fin-muestra": "— Fim da amostra —",
     "saltar": "Pular para o conteúdo",
     "menu-abrir": "Menu",
+    "nav-quedan": "Os que ficam",
     "nav-universo": "Universo Gael",
     "nav-autor": "O autor",
     "aventuras": "Aventuras Introspectivas",
@@ -1236,7 +1418,8 @@ const traducciones = {
     "leer-primeras": "Ler as primeiras páginas",
     "gancho": "A cada entardecer, o mundo faz a chamada.",
     "comprar": "Comprar",
-    "formatos": "Ebook, capa comum e capa dura, em espanhol. Publicado em janeiro de\u00a02027.",
+    "titulo-entrada": "E Os Que Ficam",
+    "formatos": "Ebook em seis idiomas. Capa comum e capa dura, em espanhol. Publicado em janeiro de\u00a02027.",
     "sinopsis": "Sinopse",
     "sinopsis-1": "É uma pergunta que atravessa o mar, roça os telhados e pousa nas árvores. Quem fica? Poucos a ouvem. Tudo o que tem raiz responde.",
     "sinopsis-2": "Mas faltam cada vez mais vozes. Primeiro, calou-se um lago. Depois, um bosque. Certa tarde, o carvalho de uma praça, diante de um povoado inteiro.",
@@ -1244,7 +1427,7 @@ const traducciones = {
     "sinopsis-4": "Gael sabe escutar. Agora terá que aprender a responder. Dá noventa nós em uma corda, um para cada amanhecer que lhe resta antes da assembleia que decidirá tudo, e sai em busca de respostas.",
     "sinopsis-5": "Onde os mapas acabam, alguém chama há tempo demais. A avó de Gael dizia que para responder basta uma palavra. É tão pequena que cabe no bico de um pássaro e tão grande que pode sustentar o mundo.",
     "cierre": "Ninguém vai embora por completo enquanto alguém responder por ele.",
-    "que-es": "“Gael y los que se quedan” é um romance de realismo mágico e fantasia. Uma história sobre o lar, a memória e os laços que nos salvam.",
+    "que-es": "“Gael e os que ficam” é um romance de realismo mágico e fantasia. Uma história sobre o lar, a memória e os laços que nos salvam.",
     "quien": "Quem fica?",
     "irse": "Partir",
     "irse-frase": "“A vida inteira acreditei que era preciso escolher entre partir e ficar. Passei a tarde toda olhando o mar. Ele\u00a0vai, volta, e continua\u00a0aqui.”",
@@ -1252,10 +1435,12 @@ const traducciones = {
     "esperar-frase": "“O que me assusta à noite, deixo chegar até a manhã.”",
     "quedarse": "Ficar",
     "quedarse-frase": "“A porta se abria para o meu lado. Tive que dar um passo atrás. Desde então amo assim, um passo mais atrás e ficando.”",
-    "en-espanol": "Em espanhol. Publicado em janeiro de\u00a02027.",
+    "publicado": "Publicado em janeiro de\u00a02027.",
+    "papel-lengua": "Em espanhol.",
+    "ebook-lenguas": "Em seis idiomas.",
+    "ebook-isbn": "A edição em espanhol tem o",
     "tapa-blanda": "Capa comum",
     "tapa-dura": "Capa dura",
-    "formato-ebook": "Ebook",
     "paginas-blanda": "448 páginas.",
     "paginas-dura": "542 páginas.",
     "suelto": "Posso ler sem conhecer “Gael”?",
@@ -1266,12 +1451,14 @@ const traducciones = {
     "primeras": "As primeiras páginas",
     "leer-mas": "Continuar lendo",
     "consigue": "Garanta seu exemplar",
+    "papel": "Em papel",
+    "ebook": "Em ebook",
     "autor-texto": "Arruda Van der Ley (Brasil, 1990) é escritor e educador social. Seu primeiro romance, “Gael”, foi publicado em 2026 e pode ser lido em seis idiomas. Agora volta para contar a história dos que ficam. Encontra sua maior inspiração na natureza, nos vínculos humanos e na filosofia budista. Em um mundo que nos empurra a correr e a esquecer, suas histórias são humildes convites a parar, respirar e escutar a harmonia interior.",
     "pagina-amazon": "Página de autor na Amazon",
     "a-principal": "Principal",
     "a-menu": "Menu",
     "a-idioma": "Idioma",
-    "a-tapa": "Capa de Gael y los que se quedan, com as raízes de um carvalho em cima e sua copa embaixo",
+    "a-tapa": "Capa de Gael e os que ficam, com as raízes de um carvalho em cima e sua copa embaixo",
     "a-portada": "Capa de Gael, de Arruda Van der Ley",
     "a-autor": "Retrato de Arruda Van der Ley",
     "a-inicio": "Arruda Van der Ley, início",
@@ -1279,7 +1466,6 @@ const traducciones = {
     "a-letra-mas": "Letra maior",
     "a-velada": "Modo Velada",
     "a-copa": "A copa de um carvalho",
-    "a-comprar-ebook": "Comprar em ebook",
     "a-comprar-blanda": "Comprar em capa comum",
     "a-comprar-dura": "Comprar em capa dura",
   },

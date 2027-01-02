@@ -48,11 +48,13 @@ Todas estas páginas, menos `404.html`, están incluidas en el `sitemap.xml`. To
 Las tarjetas están en `index.html` y en `universogael.html`, dentro de `<ul class="estante">`. Son las mismas, así que cada cambio se hace en las dos páginas. Todas son ventanas de un mismo paisaje: de noche para «Gael» y de día para «Gael y los que se quedan».
 
 1. Copia el `<li class="edicion" ...>` de una edición del mismo libro y pégalo debajo.
-2. En `style="--n: 0"` pon el número de la ventana siguiente. El paisaje de día tiene ocho, de la 0 a la 7. La 0, la 1 y la 2 ya están en uso.
+2. En `style="--n: 0"` pon el número de la ventana siguiente. El paisaje de noche tiene siete, de la 0 a la 6, y el de día, ocho, de la 0 a la 7. Ya están todas en uso. Para otra edición, repite una que quede lejos en la fila.
 3. Cambia el idioma, el formato y el enlace. Para un libro en papel usa `ejemplar papel`, y para un ebook, `ejemplar lector`.
 4. Cambia `aria-label` y la clave de `data-i18n-aria`, y añade esa clave en inglés y portugués a la lista `traducciones`.
 
 Las tarjetas dan la vuelta: después de la última viene otra vez la primera. Eso lo hace el script al abrir la página, así que en el HTML cada edición se escribe una sola vez.
+
+Los ebooks están también en la página de cada libro, dentro de `<div class="ebooks">`, con un botón por idioma. En `gaelylosquesequedan.html`, cada botón lleva debajo el título de esa edición, y `translate="no"` evita que se traduzca.
 
 ### El formulario de contacto
 
